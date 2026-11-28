@@ -15,7 +15,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-11-28"
+  last_verified: "2026-11-29"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   excluded_repos:
@@ -230,6 +230,18 @@ projects:
     name: "Lewsnetter"
     about: "A Rails email-marketing app: newsletters over SES, subscriptions, bounces and stats."
     prs:
+      - number: 112
+        merged: "2026-11-28"
+        title: "fix(campaigns): preserve subscriber company in preview_as"
+      - number: 110
+        merged: "2026-11-28"
+        title: "fix(ses): provision default sender when SES domain is already verified"
+      - number: 109
+        merged: "2026-11-28"
+        title: "fix(senders): nullify idle campaigns and keep senders needed for delivery"
+      - number: 108
+        merged: "2026-11-28"
+        title: "fix(sequences): keep omitted fields on partial updates"
       - number: 103
         merged: "2026-11-24"
         title: "fix(email-images): keep cached image redirects valid"
@@ -441,6 +453,34 @@ projects:
       - number: 503
         merged: "2026-09-29"
         title: "Fix RubyLLM tool-call replay and structured output; require ruby_llm 1.x"
+  - repo: "modelcontextprotocol/ruby-sdk"
+    name: "MCP Ruby SDK"
+    about: "The official Ruby SDK for the Model Context Protocol servers and clients."
+    prs:
+      - number: 714
+        merged: "2026-11-28"
+        title: "fix: unseal requestState tokens sealed with a fractional ttl"
+      - number: 707
+        merged: "2026-11-25"
+        title: "fix: honor cancellation throughout the legacy input_required shim"
+      - number: 709
+        merged: "2026-11-23"
+        title: "fix: cancel a terminated session's requests before closing its streams"
+      - number: 705
+        merged: "2026-11-22"
+        title: "fix: refuse a request whose session ends while it is admitted"
+      - number: 699
+        merged: "2026-11-21"
+        title: "fix: refuse a duplicate SSE request that loses the stream claim"
+      - number: 698
+        merged: "2026-11-21"
+        title: "fix: cancel a request that reaches a session as it ends"
+      - number: 697
+        merged: "2026-11-21"
+        title: "fix: send no error response to a cancelled request"
+      - number: 692
+        merged: "2026-11-20"
+        title: "fix: cancel in-flight requests when their session ends"
   - repo: "shakacode/react_on_rails"
     name: "React on Rails"
     about: "React components in Rails, with server rendering."
@@ -481,31 +521,6 @@ projects:
         merged: "2015-12-01"
         title: "#133 unnecessary gem if not server rendering"
         summary: "Drop an unnecessary gem when server rendering is off"
-  - repo: "modelcontextprotocol/ruby-sdk"
-    name: "MCP Ruby SDK"
-    about: "The official Ruby SDK for the Model Context Protocol servers and clients."
-    prs:
-      - number: 707
-        merged: "2026-11-25"
-        title: "fix: honor cancellation throughout the legacy input_required shim"
-      - number: 709
-        merged: "2026-11-23"
-        title: "fix: cancel a terminated session's requests before closing its streams"
-      - number: 705
-        merged: "2026-11-22"
-        title: "fix: refuse a request whose session ends while it is admitted"
-      - number: 699
-        merged: "2026-11-21"
-        title: "fix: refuse a duplicate SSE request that loses the stream claim"
-      - number: 698
-        merged: "2026-11-21"
-        title: "fix: cancel a request that reaches a session as it ends"
-      - number: 697
-        merged: "2026-11-21"
-        title: "fix: send no error response to a cancelled request"
-      - number: 692
-        merged: "2026-11-20"
-        title: "fix: cancel in-flight requests when their session ends"
   - repo: "SourceLabsLLC/administrate_batch_actions"
     name: "Administrate Batch Actions"
     about: "Batch actions for Administrate admin dashboards."
@@ -599,6 +614,13 @@ projects:
         merged: "2021-12-14"
         title: "Add rails 7 version specific fix for AttachmentSizeValidator"
         summary: "Rails 7 fix for AttachmentSizeValidator"
+  - repo: "o19s/quepid"
+    name: "quepid"
+    about: "Improve your OpenSearch, Elasticsearch, Solr, Vectara, Algolia and Custom Search search quality."
+    prs:
+      - number: 1918
+        merged: "2026-11-28"
+        title: "fix: recognize JudgementFinalizer out-of-scale annotations in Judgement#unrateable_reason"
   - repo: "patterns-ai-core/langchainrb"
     name: "Langchain.rb"
     about: "Build LLM-powered applications in Ruby."
