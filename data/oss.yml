@@ -26,6 +26,12 @@ projects:
     name: "RubyLLM"
     about: "One Ruby API for OpenAI, Anthropic, Gemini and other providers, with Rails persistence built in."
     prs:
+      - number: 1867
+        merged: "2026-11-28"
+        title: "Normalize source MIME types on attachments"
+      - number: 1866
+        merged: "2026-11-28"
+        title: "Merge Converse user turns after dropped assistant turns"
       - number: 1825
         merged: "2026-11-26"
         title: "Refuse a file over a folder in memory and Rails stores"
@@ -555,6 +561,12 @@ projects:
         title: "Fix Ractor proxy savepoint rollback after before_commit"
         summary: "Fix savepoint rollback through the Ractor connection proxy after `before_commit`"
         featured: true
+  - repo: "Coolhand-Labs/squishling"
+    name: "squishling"
+    prs:
+      - number: 135
+        merged: "2026-11-28"
+        title: "Handle non-object schemas in DisagreementError and Judge#verdict"
   - repo: "Studiosity/carmen-rails"
     name: "carmen-rails"
     about: "Country and region select helpers for Rails."
