@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditing my site for WCAG 2.2 AA — Andy Wang</title>
+<meta name="description" content="Auditing my site across 10 pages and 3 themes: 5 contrast failures, 6 missing landmarks, keyboard and motion gaps, and the structural checks added to CI.">
+<meta name="author" content="Andy Wang">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="alternate" type="application/atom+xml" title="Andy Wang — Blog" href="/blog/feed.xml">
+<link rel="alternate" type="text/markdown" title="This post in Markdown, for AI tools" href="/blog/auditing-my-own-site-for-wcag-2-2-aa.md">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Andy Wang">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa">
+<meta property="og:title" content="Auditing my own site for WCAG 2.2 AA — and what scanners miss">
+<meta property="og:description" content="Auditing my site across 10 pages and 3 themes: 5 contrast failures, 6 missing landmarks, keyboard and motion gaps, and the structural checks added to CI.">
+<meta property="og:image" content="https://www.wangyaodi.com/assets/og/blog-auditing-my-own-site-for-wcag-2-2-aa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Auditing my own site for WCAG 2.2 AA: 5 failing contrast pairs across 2 of 3 themes, 6 missing landmarks, keyboard and motion gaps, and a CI gate">
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:author" content="https://www.wangyaodi.com/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Auditing my own site for WCAG 2.2 AA — and what scanners miss">
+<meta name="twitter:description" content="Auditing my site across 10 pages and 3 themes: 5 contrast failures, 6 missing landmarks, keyboard and motion gaps, and the structural checks added to CI.">
+<meta name="twitter:image" content="https://www.wangyaodi.com/assets/og/blog-auditing-my-own-site-for-wcag-2-2-aa.jpg">
+<meta name="twitter:site" content="@yorzi">
+<meta name="twitter:creator" content="@yorzi">
+<meta name="twitter:image:alt" content="Auditing my own site for WCAG 2.2 AA: 5 failing contrast pairs across 2 of 3 themes, 6 missing landmarks, keyboard and motion gaps, and a CI gate">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa#post",
+      "url": "https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa",
+      "mainEntityOfPage": "https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa",
+      "headline": "Auditing my own site for WCAG 2.2 AA — and what scanners miss",
+      "description": "Auditing my site across 10 pages and 3 themes: 5 contrast failures, 6 missing landmarks, keyboard and motion gaps, and the structural checks added to CI.",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "image": [
+        "https://www.wangyaodi.com/assets/og/blog-auditing-my-own-site-for-wcag-2-2-aa.jpg",
+        "https://www.wangyaodi.com/assets/blog/auditing-my-own-site-for-wcag-2-2-aa/summary.jpg"
+      ],
+      "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "text/markdown",
+        "contentUrl": "https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa.md"
+      },
+      "keywords": ["accessibility", "WCAG 2.2 AA", "color contrast", "keyboard navigation", "HTML semantics", "prefers-reduced-motion"],
+      "author": { "@id": "https://www.wangyaodi.com/#person" },
+      "publisher": { "@id": "https://www.wangyaodi.com/#person" },
+      "isPartOf": { "@id": "https://www.wangyaodi.com/blog/#blog" },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+(() => {
+  if (location.origin !== 'https://www.wangyaodi.com') return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-10DB1YDXR8', { content_group: 'blog' });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-10DB1YDXR8';
+  document.head.append(tag);
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Montserrat:wght@500;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<!-- theme & reading mode: set before the page draws, so neither flashes -->
+<script>(()=>{document.documentElement.classList.add('js');try{var t=localStorage.getItem('wyd_theme_v1');if(t!=='paper'&&t!=='ink'&&t!=='terminal')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';document.documentElement.setAttribute('data-theme',t);var m=new URLSearchParams(location.search).get('read')||localStorage.getItem('wyd_read_mode');if(m==='brief')document.documentElement.setAttribute('data-read','brief');}catch(e){}})();</script>
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+
+<a id="top"></a>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ─────────────────────────  NAV  ───────────────────────── -->
+<nav class="nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <div class="brand-wrap">
+      <a href="/" class="brand"><span class="dot" aria-hidden="true"></span><strong>Andy Wang</strong><span>— senior rails &amp; ai product engineer</span></a>
+      <a href="/hire-me" class="nav-hire">hire me</a>
+    </div>
+    <div style="display:flex; align-items:center; gap:18px;">
+      <div class="nav-links">
+        <a href="/#work">work</a>
+        <a href="/#services">services</a>
+        <a href="/oss">oss</a>
+        <a href="/blog/" class="active">blog</a>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-term" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4 17 10 11 4 5"></polyline>
+          <line x1="12" y1="19" x2="20" y2="19"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+
+
+<!-- ─────────────────────────  ARTICLE  ───────────────────────── -->
+<main id="main">
+<article class="post">
+  <div class="wrap">
+    <header class="post-head">
+      <p class="post-meta">
+        <a href="/blog/">← Blog</a><span class="sep">/</span>
+        <time datetime="2026-11-29">29 Nov 2026</time><span class="sep">·</span>
+        <span data-reading-time>11 min read</span><span class="sep">·</span>
+        <a class="post-made" href="#how-this-was-made" title="Written with AI from my WCAG 2.2 AA audit of wangyaodi.com in commit 4ada289">Written with AI</a><span class="sep">·</span>
+        <span class="post-tags" aria-label="Topics"><span>#Accessibility</span><span>#WCAG</span><span>#HTML</span><span>#CSS</span><span>#Engineering</span></span>
+      </p>
+      <h1>Auditing my own site for <em>WCAG 2.2 AA</em> — and what scanners miss</h1>
+      <div class="read-mode" role="group" aria-label="Reading mode">
+        <button type="button" data-read-mode="full" aria-pressed="true"><b>Full post</b><span data-read-time="full"></span></button>
+        <button type="button" data-read-mode="brief" aria-pressed="false"><b>Brief</b><span data-read-time="brief"></span></button>
+      </div>
+      <p class="dek">On 25 November 2026 this site had ten HTML pages, including its 404 page, and three color themes. Two edits to muted text colors fixed five failing token pairs. The keyboard and theme controls needed separate checks.</p>
+    </header>
+
+    <div class="post-layout">
+    <aside class="post-rail" aria-label="On this page">
+      <div class="post-rail-inner">
+        <details class="toc">
+          <summary>On this page</summary>
+          <p class="rail-label">On this page</p>
+          <ol data-toc></ol>
+        </details>
+        <div class="rail-block">
+          <p class="rail-label">Share</p>
+          <div class="rail-share">
+            <a class="icon-btn" href="https://x.com/intent/post?text=Auditing%20my%20own%20site%20for%20WCAG%202.2%20AA%20%E2%80%94%20and%20what%20scanners%20miss.%20By%20%40yorzi&amp;url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fauditing-my-own-site-for-wcag-2-2-aa" target="_blank" rel="noopener" data-share="x" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+            <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fauditing-my-own-site-for-wcag-2-2-aa" target="_blank" rel="noopener" data-share="linkedin" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </div>
+        <div class="rail-block">
+          <p class="rail-label">Read with AI</p>
+          <div class="rail-actions">
+            <a class="pill" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fauditing-my-own-site-for-wcag-2-2-aa.md%20and%20help%20me%20apply%20its%20WCAG%202.2%20AA%20checklist%20to%20my%20own%20site." target="_blank" rel="noopener" data-ai="claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask Claude</a>
+            <a class="pill" href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fauditing-my-own-site-for-wcag-2-2-aa.md%20and%20help%20me%20apply%20its%20WCAG%202.2%20AA%20checklist%20to%20my%20own%20site." target="_blank" rel="noopener" data-ai="chatgpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask ChatGPT</a>
+            <button class="pill" type="button" data-copy-url="/blog/auditing-my-own-site-for-wcag-2-2-aa.md" data-ai="copy_markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-label>Copy Markdown</span></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="post-main">
+    <div class="prose">
+<!-- Shared SVG markers and fills, referenced by the diagrams below. -->
+<svg class="figure-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="d-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" class="m-mute"/>
+    </marker>
+    <marker id="d-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" class="m-accent"/>
+    </marker>
+    <pattern id="d-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" class="hatch-line"/>
+    </pattern>
+  </defs>
+</svg>
+      <p>I offer an <a href="/accessibility">accessibility audit and remediation service</a> on this site. When I actually inspected <code>wangyaodi.com</code> itself against WCAG 2.2 AA—across all 10 HTML pages and all 3 color themes—I found real accessibility bugs on my own front door.</p>
+
+      <p>Five foreground-and-background color pairs failed the 4.5:1 contrast threshold. Six of ten pages had no <code>&lt;main&gt;</code> landmark. Two pages had no <code>&lt;h1&gt;</code> at all. None had a skip link. The change also introduced a shared <code>:focus-visible</code> style. Scroll-reveal sections stayed invisible without JavaScript and ignored <code>prefers-reduced-motion</code>. And the theme switcher cycled through three themes while showing only two icons and announcing a static label.</p>
+
+      <p>None of those bugs are unusual. They are the exact issues that sneak into clean, handcrafted developer sites and modern SaaS marketing pages alike. This post walks through what I found, the accessibility changes in <a href="https://github.com/yorzi/wangyaodi.com/commit/4ada289a021349f79caecc00ad0029f2d7eba41d">commit 4ada289</a>, what I could check from code, and what still needs manual assistive-tech testing before I would call the job complete.</p>
+
+      <p class="brief-only">Auditing wangyaodi.com across 10 pages and 3 themes turned up 5 failing contrast pairs, 6 missing <code>&lt;main&gt;</code> landmarks, 2 pages without an <code>&lt;h1&gt;</code>, and keyboard, motion, and toggle-state gaps that single-page scans miss. The token edits address contrast. Six lines in <code>bin/check-site</code> check for three structural regressions, while manual VoiceOver/NVDA testing remains the next step.</p>
+
+      <div class="facts" data-brief>
+        <div><b>10</b><span>pages + post template audited across 3 color themes</span></div>
+        <div><b>5 → 0</b><span>failing contrast pairs (all 36 pairs now ≥ 4.5:1)</span></div>
+        <div><b>6</b><span>pages given a missing <code>&lt;main&gt;</code> landmark</span></div>
+        <div><b>6 lines</b><span>added to <code>bin/check-site</code> so structural fixes stay locked in</span></div>
+      </div>
+
+      <p class="summary-lead" data-brief>If you only have a minute, this image is the whole post:</p>
+
+      <figure class="summary" data-brief>
+        <a href="/assets/blog/auditing-my-own-site-for-wcag-2-2-aa/summary.jpg" target="_blank" rel="noopener">
+          <img src="/assets/blog/auditing-my-own-site-for-wcag-2-2-aa/summary.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="Summary of the post. Auditing my own site for WCAG 2.2 AA and what scanners miss. Stats: 36/36 theme contrast pairs at least 4.5 to 1 (was 31/36), 6 pages given a missing main landmark, 2 pages promoted from h2 to h1, 6 lines added to bin/check-site. Pass 1 caught 5 failing contrast pairs in Paper and Terminal, 6 missing main landmarks, and 2 missing h1 headings. Pass 2 caught missing skip link and reliance on default focus styling, scroll-reveal hidden without JS or reduced-motion support, and a 3-theme button with only 2 icons and a static aria-label. CI gate locks landmarks and skip links in place while noting manual keyboard, 200% zoom, and VoiceOver/NVDA checks still come next.">
+        </a>
+        <figcaption>The post in one image. <a href="/assets/blog/auditing-my-own-site-for-wcag-2-2-aa/summary.jpg" target="_blank" rel="noopener">Open it full size</a> to save or share it.</figcaption>
+      </figure>
+
+      <h2 id="two-passes">Why an automated scan is only half the audit</h2>
+
+      <p>I started with two things I could count from the source: contrast between solid color tokens and the pages with a main landmark and top-level heading. Then I read the keyboard, theme, and motion code. A scan of one rendered page in one theme samples only one of those states.</p>
+
+      <p class="brief-only">Automated math and DOM checks caught failing contrast tokens, missing <code>&lt;main&gt;</code> landmarks, and missing <code>&lt;h1&gt;</code> headings; source inspection identified skip-link, focus-style, reduced-motion, no-JS, and control-announcement gaps.</p>
+
+      <figure class="diagram" data-brief>
+        <div class="canvas">
+          <svg viewBox="0 0 760 278" role="img" aria-labelledby="fig1-title fig1-desc">
+            <title id="fig1-title">What automated checks caught vs. what code and keyboard review caught</title>
+            <desc id="fig1-desc">Two columns showing the two audit passes on wangyaodi.com. Pass 1 (Automated math and DOM checks) caught 5 failing contrast pairs across Paper and Terminal themes, 6 pages missing a main landmark, and 2 pages with zero h1 headings. Pass 2 (Code, keyboard, and preference review) found missing skip links, reliance on default focus indicators, scroll-reveal content hidden without JS or reduced-motion support, a 3-theme toggle with 2 icons and a static label, and late theme selection.</desc>
+
+            <rect class="box" x="14" y="14" width="352" height="250" rx="8"/>
+            <text class="t-label" x="30" y="38">PASS 1 · MATH &amp; DOM CHECKS</text>
+            <text class="t-head" x="30" y="59">Caught fast by contrast math &amp; linting</text>
+            <line class="rule" x1="30" y1="70" x2="350" y2="70"/>
+
+            <rect class="box-soft" x="30" y="84" width="320" height="48" rx="6"/>
+            <text class="t-strong" x="42" y="104">5/36 theme contrast pairs &lt; 4.5:1</text>
+            <text class="t-soft t-mono" x="42" y="122">paper --ink-mute (3) · terminal --ink-mute (2)</text>
+
+            <rect class="box-soft" x="30" y="142" width="320" height="48" rx="6"/>
+            <text class="t-strong" x="42" y="162">6/10 pages missing &lt;main&gt; landmark</text>
+            <text class="t-soft t-mono" x="42" y="180">index, oss, products, 3 service pages</text>
+
+            <rect class="box-soft" x="30" y="200" width="320" height="48" rx="6"/>
+            <text class="t-strong" x="42" y="220">2/10 pages with zero &lt;h1&gt; elements</text>
+            <text class="t-soft t-mono" x="42" y="238">oss.html &amp; products.html used &lt;h2&gt; for title</text>
+
+            <rect class="box-accent" x="394" y="14" width="352" height="250" rx="8"/>
+            <text class="t-label t-accent" x="410" y="38">PASS 2 · KEYBOARD, MOTION &amp; STATE</text>
+            <text class="t-head" x="410" y="59">Often missed by single-page scans</text>
+            <line class="rule" x1="410" y1="70" x2="730" y2="70"/>
+
+            <rect class="box" x="410" y="84" width="320" height="36" rx="6"/>
+            <text class="t-strong" x="422" y="106">No skip link &amp; no custom :focus-visible ring</text>
+
+            <rect class="box" x="410" y="128" width="320" height="42" rx="6"/>
+            <text class="t-strong" x="422" y="147">.reveal hid content with JS off</text>
+            <text class="t-soft t-mono" x="422" y="163">and ignored prefers-reduced-motion</text>
+
+            <rect class="box" x="410" y="178" width="320" height="42" rx="6"/>
+            <text class="t-strong" x="422" y="197">3-state theme toggle had 2 icons</text>
+            <text class="t-soft t-mono" x="422" y="213">static aria-label never named current/next</text>
+
+            <rect class="box" x="410" y="228" width="320" height="26" rx="6"/>
+            <text class="t-soft t-mono" x="422" y="245">Late theme switch + daily rotation</text>
+          </svg>
+        </div>
+        <figcaption>Figure 1. Both passes were necessary: contrast math and DOM checks found broken tokens and landmarks, while inspecting keyboard, motion, and control state found the usability gaps.</figcaption>
+      </figure>
+
+      <p>The Terminal theme illustrates the sampling problem. Even within that theme, muted text passes on the page background and fails on the old card color. A passing measurement on the homepage tells you little about text inside that card.</p>
+
+      <h2 id="pass-1-contrast-and-landmarks">Pass 1: What contrast math and structural checks caught</h2>
+
+      <h3 id="muted-text">1. Five failing contrast pairs hidden behind two muted tokens</h3>
+
+      <p>This site ships three themes—<code>paper</code> (light), <code>ink</code> (dark warm), and <code>terminal</code> (dark green)—each defining four foreground tokens (<code>--ink</code>, <code>--ink-soft</code>, <code>--ink-mute</code>, <code>--accent</code>) rendered on three background surfaces (<code>--bg</code>, <code>--bg-soft</code>, <code>--card</code>). The matrix uses plain token values from that revision. That is 36 foreground-on-background combinations to verify against WCAG 2.2 SC 1.4.3 (<code>4.5:1</code> minimum for normal text).</p>
+
+      <p>Running the W3C relative luminance formula across all 36 pairs showed that primary body copy, secondary copy, and accent links passed on all three tested surfaces in each theme. Every single failure came from <code>--ink-mute</code>—the token used for timestamps, metadata labels, eyebrows, and table hints:</p>
+
+      <ul>
+        <li>In <strong>Paper</strong>, <code>--ink-mute</code> was <code>#84848d</code>. Against <code>--bg</code> (<code>#f4f1ea</code>) it scored <strong>3.29:1</strong>; against <code>--bg-soft</code> (<code>#ebe7dd</code>), <strong>3.00:1</strong>; against <code>--card</code> (<code>#faf8f2</code>), <strong>3.49:1</strong>. All three surfaces failed 4.5:1.</li>
+        <li>In <strong>Terminal</strong>, <code>--ink-mute</code> was <code>#6a8a78</code>. Against <code>--bg</code> (<code>#0c1a14</code>) it barely scraped by at <strong>4.70:1</strong>, but on <code>--bg-soft</code> (<code>#102219</code>, <strong>4.36:1</strong>) and <code>--card</code> (<code>#0f2118</code>, <strong>4.41:1</strong>) it dropped below 4.5:1.</li>
+        <li>In <strong>Ink</strong>, <code>--ink-mute</code> (<code>#8a857a</code>) already passed all three surfaces: <code>5.13:1</code> on <code>--bg</code>, <code>4.72:1</code> on <code>--bg-soft</code>, and <code>4.86:1</code> on <code>--card</code>.</li>
+      </ul>
+
+      <p>Fixing all five failures took changing exactly two hex values across the stylesheets: <code>#84848d</code> → <code>#5f5f68</code> in Paper, and <code>#6a8a78</code> → <code>#7ea18d</code> in Terminal. Both stayed visually muted relative to body text while clearing 4.5:1 on every surface.</p>
+
+      <p class="brief-only">Darkening Paper's <code>--ink-mute</code> from <code>#84848d</code> to <code>#5f5f68</code> and brightening Terminal's from <code>#6a8a78</code> to <code>#7ea18d</code> took the site from 31/36 passing contrast pairs to 36/36 (lowest changed pair rounds to 5.12:1).</p>
+
+      <figure class="diagram" data-brief>
+        <div class="legend">
+          <span><i style="background:var(--ink-mute)"></i>Before (commit before 4ada289)</span>
+          <span><i style="background:var(--accent)"></i>After (commit 4ada289)</span>
+          <span><i style="background:transparent; border:1px dashed var(--ink-mute)"></i>WCAG 2.2 AA threshold (4.5:1)</span>
+        </div>
+        <div class="canvas">
+          <svg viewBox="0 0 760 330" role="img" aria-labelledby="fig2-title fig2-desc">
+            <title id="fig2-title">WCAG 2.2 AA contrast ratios for muted text tokens before and after commit 4ada289</title>
+            <desc id="fig2-desc">Horizontal grouped bar chart comparing contrast ratios before and after commit 4ada289 against the 4.5 to 1 WCAG 2.2 AA threshold. Paper on --bg moved from 3.29 to 5.60; Paper on --bg-soft from 3.00 to 5.12; Paper on --card from 3.49 to 5.95; Terminal on --bg-soft from 4.36 to 5.83; Terminal on --card from 4.41 to 5.89; Terminal on --bg from 4.70 to 6.28. All six pairs now exceed 4.5 to 1.</desc>
+
+            <!-- Scale: x=220 is 0:1, x=690 is 7.0:1 -> 67.14px per ratio unit. 4.5:1 is at x=220 + 4.5*67.14 = 522.1 -->
+            <text class="t-label" x="20" y="24">MUTED TEXT / SURFACE</text>
+            <text class="t-label" x="220" y="24">0:1</text>
+            <text class="t-label t-mid" x="421" y="24">3:1</text>
+            <text class="t-label t-mid t-accent" x="522" y="24">4.5:1 AA</text>
+            <text class="t-label t-end" x="690" y="24">7:1</text>
+
+            <line class="rule" x1="220" y1="34" x2="690" y2="34"/>
+            <line class="line-dash" x1="522" y1="34" x2="522" y2="306"/>
+
+            <!-- Row 1: Paper / --bg: 3.29 -> 5.60 -->
+            <g class="row">
+              <rect class="hit" x="12" y="42" width="736" height="40" rx="4"/>
+              <text class="t-strong" x="20" y="60">Paper · --bg</text>
+              <text class="t-mute t-mono" x="20" y="75">#84848d → #5f5f68</text>
+              <rect class="bar-b" x="220" y="48" width="221" height="12" rx="2"/>
+              <text class="t-soft t-mono" x="448" y="58">3.29 fail</text>
+              <rect class="bar-a" x="220" y="64" width="376" height="12" rx="2"/>
+              <text class="t-accent t-mono t-strong" x="603" y="74">5.60 pass</text>
+            </g>
+
+            <!-- Row 2: Paper / --bg-soft: 3.00 -> 5.12 -->
+            <g class="row">
+              <rect class="hit" x="12" y="86" width="736" height="40" rx="4"/>
+              <text class="t-strong" x="20" y="104">Paper · --bg-soft</text>
+              <text class="t-mute t-mono" x="20" y="119">on #ebe7dd</text>
+              <rect class="bar-b" x="220" y="92" width="201" height="12" rx="2"/>
+              <text class="t-soft t-mono" x="428" y="102">3.00 fail</text>
+              <rect class="bar-a" x="220" y="108" width="344" height="12" rx="2"/>
+              <text class="t-accent t-mono t-strong" x="571" y="118">5.12 pass</text>
+            </g>
+
+            <!-- Row 3: Paper / --card: 3.49 -> 5.95 -->
+            <g class="row">
+              <rect class="hit" x="12" y="130" width="736" height="40" rx="4"/>
+              <text class="t-strong" x="20" y="148">Paper · --card</text>
+              <text class="t-mute t-mono" x="20" y="163">on #faf8f2</text>
+              <rect class="bar-b" x="220" y="136" width="234" height="12" rx="2"/>
+              <text class="t-soft t-mono" x="461" y="146">3.49 fail</text>
+              <rect class="bar-a" x="220" y="152" width="399" height="12" rx="2"/>
+              <text class="t-accent t-mono t-strong" x="626" y="162">5.95 pass</text>
+            </g>
+
+            <!-- Row 4: Terminal / --bg-soft: 4.36 -> 5.83 -->
+            <g class="row">
+              <rect class="hit" x="12" y="174" width="736" height="40" rx="4"/>
+              <text class="t-strong" x="20" y="192">Terminal · --bg-soft</text>
+              <text class="t-mute t-mono" x="20" y="207">#6a8a78 → #7ea18d</text>
+              <rect class="bar-b" x="220" y="180" width="293" height="12" rx="2"/>
+              <text class="t-soft t-mono" x="530" y="190">4.36 fail</text>
+              <rect class="bar-a" x="220" y="196" width="391" height="12" rx="2"/>
+              <text class="t-accent t-mono t-strong" x="618" y="206">5.83 pass</text>
+            </g>
+
+            <!-- Row 5: Terminal / --card: 4.41 -> 5.89 -->
+            <g class="row">
+              <rect class="hit" x="12" y="218" width="736" height="40" rx="4"/>
+              <text class="t-strong" x="20" y="236">Terminal · --card</text>
+              <text class="t-mute t-mono" x="20" y="251">on #0f2118</text>
+              <rect class="bar-b" x="220" y="224" width="296" height="12" rx="2"/>
+              <text class="t-soft t-mono" x="530" y="234">4.41 fail</text>
+              <rect class="bar-a" x="220" y="240" width="395" height="12" rx="2"/>
+              <text class="t-accent t-mono t-strong" x="622" y="250">5.89 pass</text>
+            </g>
+
+            <!-- Row 6: Terminal / --bg: 4.70 -> 6.28 -->
+            <g class="row">
+              <rect class="hit" x="12" y="262" width="736" height="40" rx="4"/>
+              <text class="t-strong" x="20" y="280">Terminal · --bg</text>
+              <text class="t-mute t-mono" x="20" y="295">on #0c1a14</text>
+              <rect class="bar-b" x="220" y="268" width="316" height="12" rx="2"/>
+              <text class="t-soft t-mono" x="543" y="278">4.70 pass</text>
+              <rect class="bar-a" x="220" y="284" width="422" height="12" rx="2"/>
+              <text class="t-accent t-mono t-strong" x="649" y="294">6.28 pass</text>
+            </g>
+
+            <text class="t-mute t-mono" x="20" y="322">Ink --ink-mute (#8a857a) already passed all 3 surfaces: 5.13 (--bg), 4.72 (--bg-soft), 4.86 (--card).</text>
+          </svg>
+        </div>
+        <details>
+          <summary>Read exact contrast table</summary>
+          <table>
+            <thead><tr><th>Theme</th><th>Surface</th><th>Background</th><th>Before</th><th>After</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Paper</td><td><code>--bg</code></td><td><code>#f4f1ea</code></td><td>3.29:1 (<code>#84848d</code>)</td><td>5.60:1 (<code>#5f5f68</code>)</td><td>Pass (≥ 4.5:1)</td></tr>
+              <tr><td>Paper</td><td><code>--bg-soft</code></td><td><code>#ebe7dd</code></td><td>3.00:1 (<code>#84848d</code>)</td><td>5.12:1 (<code>#5f5f68</code>)</td><td>Pass (≥ 4.5:1)</td></tr>
+              <tr><td>Paper</td><td><code>--card</code></td><td><code>#faf8f2</code></td><td>3.49:1 (<code>#84848d</code>)</td><td>5.95:1 (<code>#5f5f68</code>)</td><td>Pass (≥ 4.5:1)</td></tr>
+              <tr><td>Terminal</td><td><code>--bg-soft</code></td><td><code>#102219</code></td><td>4.36:1 (<code>#6a8a78</code>)</td><td>5.83:1 (<code>#7ea18d</code>)</td><td>Pass (≥ 4.5:1)</td></tr>
+              <tr><td>Terminal</td><td><code>--card</code></td><td><code>#0f2118</code></td><td>4.41:1 (<code>#6a8a78</code>)</td><td>5.89:1 (<code>#7ea18d</code>)</td><td>Pass (≥ 4.5:1)</td></tr>
+              <tr><td>Terminal</td><td><code>--bg</code></td><td><code>#0c1a14</code></td><td>4.70:1 (<code>#6a8a78</code>)</td><td>6.28:1 (<code>#7ea18d</code>)</td><td>Pass (≥ 4.5:1)</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <figcaption>Figure 2. Two token edits eliminated all five contrast failures across the site's light and dark palettes in the tested solid-color palette.</figcaption>
+      </figure>
+
+      <p>Notice one subtle lesson from the Terminal row: testing only against <code>--bg</code> would have marked <code>#6a8a78</code> as passing (4.70:1), completely missing that the exact same token failed inside cards (4.41:1) and tinted sections (4.36:1). Always check every text token against every surface token it can sit on.</p>
+
+      <h3 id="landmarks">2. Six pages missing <code>&lt;main&gt;</code>, and two pages missing <code>&lt;h1&gt;</code></h3>
+
+      <p>Checking document landmarks and heading outlines across all 10 pages surfaced two classic template-drift bugs:</p>
+
+      <ul>
+        <li><strong>Missing <code>&lt;main&gt;</code> landmark:</strong> The blog pages had <code>&lt;main&gt;</code>, while six standalone pages (<code>index.html</code>, <code>oss.html</code>, <code>products.html</code>, <code>rails-maintenance.html</code>, <code>vibecare.html</code>, and <code>accessibility.html</code>) placed <code>&lt;header&gt;</code> and <code>&lt;section&gt;</code> elements directly inside <code>&lt;body&gt;</code>. Screen-reader users jumping by landmark had no main region to jump to.</li>
+        <li><strong>Zero <code>&lt;h1&gt;</code> elements on two pages:</strong> Both <code>oss.html</code> and <code>products.html</code> used <code>&lt;h2 class="display"&gt;</code> for the page title. Visually, the font size looked identical to an <code>&lt;h1&gt;</code>; semantically, the page had no top-level heading.</li>
+      </ul>
+
+      <p>After the commit, the ten pages and <code>templates/post.html</code> each contained one main landmark with <code>id="main"</code> and one <code>&lt;h1&gt;</code>.</p>
+
+      <h2 id="pass-2-what-scanners-miss">Pass 2: What automated scanners miss or under-explain</h2>
+
+      <p>The next pass followed the markup and scripts from page entry to theme selection. These findings come from the source diff. A keyboard or screen-reader walkthrough would test how the changes feel in use.</p>
+
+      <p class="brief-only">Pass 2 fixed four real usability bugs that automated scans rarely flag clearly: adding a skip link and visible <code>:focus-visible</code> ring, making <code>.reveal</code> safe for no-JS and <code>prefers-reduced-motion</code>, giving the 3-theme button 3 icons plus a dynamic <code>aria-label</code>, and choosing the initial theme before paint.</p>
+
+      <h3 id="keyboard-entry">1. Keyboard bypass and visible focus (WCAG 2.4.1 &amp; 2.4.7)</h3>
+
+      <p>With no skip link, keyboard users following the tab order had to traverse repeated navigation. The old CSS relied on browser defaults for focus. The change made focus styling explicit across themes.</p>
+
+      <p>In commit <code>4ada289</code>, every page gained a visually hidden <code>&lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;</code> that slides into view on focus, paired with a consistent 2px accent outline (CSS excerpt):</p>
+
+      <pre data-lang="css"><code>:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { border-radius: 4px; }
+.theme-btn:focus-visible, .pill:focus-visible { border-radius: 999px; }
+
+.skip-link {
+  position: fixed; top: 12px; left: 12px; z-index: 100;
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--ink); color: var(--bg);
+  transform: translateY(-140%); transition: transform .15s ease;
+}
+.skip-link:focus, .skip-link:focus-visible { transform: none; }</code></pre>
+
+      <h3 id="theme-button">2. A three-state control with two icons and a mute label (WCAG 4.1.2)</h3>
+
+      <p>The theme toggle cycles through three states: <code>paper</code> → <code>ink</code> → <code>terminal</code>. Before this audit, the button only contained two SVG icons (sun and moon—so both dark themes looked identical) and had a static accessible name (for example, <code>Toggle theme</code> on the homepage). The button’s name gave no indication of its current or next theme.</p>
+
+      <p>The fix added a third icon (<code>&gt;_</code> for Terminal) and updated <code>apply(t)</code> in <code>blog.js</code> (and each standalone page's script) to keep <code>aria-label</code> and <code>title</code> synchronized with state:</p>
+
+      <pre data-lang="javascript"><code>const order = ['paper', 'ink', 'terminal'];
+const names = { paper: 'Paper', ink: 'Ink', terminal: 'Terminal' };
+
+function apply(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  if (btn) {
+    const next = order[(order.indexOf(t) + 1) % order.length];
+    const msg = `Theme: ${names[t]}. Switch to ${names[next]}`;
+    btn.setAttribute('aria-label', msg);
+    btn.setAttribute('title', msg);
+  }
+}</code></pre>
+
+      <figure class="diagram" data-brief>
+        <div class="canvas">
+          <svg viewBox="0 0 760 226" role="img" aria-labelledby="fig3-title fig3-desc">
+            <title id="fig3-title">Keyboard Tab path, focus ring, and 3-state theme toggle announcements</title>
+            <desc id="fig3-desc">Top flow shows keyboard navigation: The first Tab focuses the skip link. Enter follows it to the main landmark, bypassing repeated navigation. Every focusable element uses a 2px accent focus-visible ring. Bottom strip shows the 3-state theme button cycle: Paper with sun icon announcing Theme: Paper. Switch to Ink; Ink with moon icon announcing Theme: Ink. Switch to Terminal; Terminal with prompt icon announcing Theme: Terminal. Switch to Paper.</desc>
+
+            <text class="t-label" x="20" y="24">KEYBOARD ENTRY &amp; BYPASS PATH</text>
+
+            <rect class="box-accent" x="20" y="38" width="176" height="52" rx="6"/>
+            <text class="t-strong t-mid" x="108" y="60">Tab 1: Skip link</text>
+            <text class="t-soft t-mono t-mid" x="108" y="78">href="#main"</text>
+
+            <line class="line-accent" x1="196" y1="64" x2="250" y2="64" marker-end="url(#d-arr-a)"/>
+            <text class="t-accent t-mono t-mid" x="223" y="54">Enter</text>
+
+            <rect class="box-accent" x="256" y="38" width="184" height="52" rx="6"/>
+            <text class="t-strong t-mid" x="348" y="60">&lt;main id="main"&gt;</text>
+            <text class="t-soft t-mono t-mid" x="348" y="78">1 &lt;h1&gt; · page content</text>
+
+            <rect class="box-ghost" x="478" y="38" width="262" height="52" rx="6"/>
+            <text class="t-soft t-mid" x="609" y="60">Repeated navigation bypassed:</text>
+            <text class="t-mute t-mono t-mid" x="609" y="78">brand, nav links, theme button</text>
+
+            <line class="rule" x1="20" y1="112" x2="740" y2="112"/>
+            <text class="t-label" x="20" y="134">3-STATE THEME TOGGLE · ICON + ACCESSIBLE NAME STAY IN SYNC</text>
+
+            <rect class="box" x="20" y="148" width="218" height="64" rx="6"/>
+            <text class="t-strong" x="34" y="170">☀ Paper</text>
+            <text class="t-soft t-mono" x="34" y="189">aria-label: "Theme: Paper.</text>
+            <text class="t-soft t-mono" x="34" y="203">Switch to Ink"</text>
+
+            <line class="line" x1="238" y1="180" x2="266" y2="180" marker-end="url(#d-arr)"/>
+
+            <rect class="box" x="271" y="148" width="218" height="64" rx="6"/>
+            <text class="t-strong" x="285" y="170">☾ Ink</text>
+            <text class="t-soft t-mono" x="285" y="189">aria-label: "Theme: Ink.</text>
+            <text class="t-soft t-mono" x="285" y="203">Switch to Terminal"</text>
+
+            <line class="line" x1="489" y1="180" x2="517" y2="180" marker-end="url(#d-arr)"/>
+
+            <rect class="box" x="522" y="148" width="218" height="64" rx="6"/>
+            <text class="t-strong" x="536" y="170">&gt;_ Terminal</text>
+            <text class="t-soft t-mono" x="536" y="189">aria-label: "Theme: Terminal.</text>
+            <text class="t-soft t-mono" x="536" y="203">Switch to Paper"</text>
+          </svg>
+        </div>
+        <figcaption>Figure 3. Activating the skip link jumps straight to <code>&lt;main id="main"&gt;</code>, and every theme state pairs a distinct icon with an explicit accessible name.</figcaption>
+      </figure>
+
+      <h3 id="motion">3. Scroll-reveal opacity traps and motion preferences (SC 2.3.3, Level AAA)</h3>
+
+      <p>The original stylesheet had a common progressive-enhancement bug:</p>
+
+      <pre data-lang="css"><code>/* Before: if JS fails or is blocked, every .reveal section stays invisible */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }</code></pre>
+
+      <p>With JavaScript disabled, the old rule kept unenhanced content transparent. With JavaScript enabled, the scroll and reveal effects ignored the reader’s reduced-motion preference.</p>
+
+      <p>This covers JavaScript being disabled. A script error after the head adds <code>.js</code> can still leave content hidden. Scoping the hidden state behind <code>.js</code> (added synchronously in <code>&lt;head&gt;</code>) and short-circuiting both CSS and the <code>IntersectionObserver</code> when <code>prefers-reduced-motion: reduce</code> matches addressed the no-JavaScript and reduced-motion cases:</p>
+
+      <pre data-lang="css"><code>/* After: visible by default without JS, and instant when reduced motion is set */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}</code></pre>
+
+      <h3 id="first-paint">4. Theme selection before paint and OS preference alignment</h3>
+
+      <p>A visitor without a saved preference got a theme selected by UTC day. Applying it in a script near the end of the page could show the light theme briefly before the chosen colors appeared.</p>
+
+      <p>The new head script applies a saved choice first, otherwise choosing Ink or Paper from the OS preference. This lets the first paint use the intended colors.</p>
+
+      <figure class="diagram">
+        <div class="canvas">
+          <svg viewBox="0 0 760 198" role="img" aria-labelledby="fig4-title fig4-desc">
+            <title id="fig4-title">How progressive enhancement, reduced motion, and head theme initialization guard first paint</title>
+            <desc id="fig4-desc">Three parallel paths from browser environment to safe rendering. Path 1: No JavaScript means html lacks the .js class, so .reveal stays visible at opacity 1. Path 2: prefers-reduced-motion set to reduce disables smooth scrolling and reveal translation in CSS and skips IntersectionObserver in JS. Path 3: Inline head script reads saved theme or prefers-color-scheme before first paint, so the chosen theme is available at first paint.</desc>
+
+            <rect class="box" x="18" y="18" width="224" height="162" rx="8"/>
+            <text class="t-label" x="32" y="42">NO JAVASCRIPT</text>
+            <text class="t-head" x="32" y="64">Readable by default</text>
+            <line class="rule" x1="32" y1="76" x2="228" y2="76"/>
+            <text class="t-soft" x="32" y="98">No &lt;html class="js"&gt; added.</text>
+            <text class="t-soft" x="32" y="118">.js .reveal never matches.</text>
+            <rect class="box-soft" x="32" y="134" width="196" height="32" rx="5"/>
+            <text class="t-strong t-mono t-mid" x="130" y="155">Reveal content visible</text>
+
+            <rect class="box" x="268" y="18" width="224" height="162" rx="8"/>
+            <text class="t-label" x="282" y="42">REDUCED MOTION</text>
+            <text class="t-head" x="282" y="64">Skip reveal animation</text>
+            <line class="rule" x1="282" y1="76" x2="478" y2="76"/>
+            <text class="t-soft" x="282" y="98">CSS resets scroll-behavior</text>
+            <text class="t-soft" x="282" y="118">and JS skips observer.</text>
+            <rect class="box-soft" x="282" y="134" width="196" height="32" rx="5"/>
+            <text class="t-strong t-mono t-mid" x="380" y="155">No slide, fade, or glide</text>
+
+            <rect class="box-accent" x="518" y="18" width="224" height="162" rx="8"/>
+            <text class="t-label t-accent" x="532" y="42">PRE-PAINT THEME</text>
+            <text class="t-head" x="532" y="64">Respects OS polarity</text>
+            <line class="rule" x1="532" y1="76" x2="728" y2="76"/>
+            <text class="t-soft" x="532" y="98">&lt;head&gt; reads storage or</text>
+            <text class="t-soft" x="532" y="118">prefers-color-scheme.</text>
+            <rect class="box" x="532" y="134" width="196" height="32" rx="5"/>
+            <text class="t-accent t-mono t-strong t-mid" x="630" y="155">Set theme before paint</text>
+          </svg>
+        </div>
+        <figcaption>Figure 4. Guarding reveal CSS behind <code>.js</code>, honoring <code>prefers-reduced-motion</code>, and resolving theme polarity in <code>&lt;head&gt;</code> keep content visible without JavaScript, suppress reveal motion on request, and apply the chosen theme before paint.</figcaption>
+      </figure>
+
+      <h2 id="locking-the-baseline">Locking the baseline into CI so fixes do not regress</h2>
+
+      <p>One-off accessibility cleanups decay the moment you copy a page or add a new blog post. Because this site already runs a dependency-free Python check script (<code>bin/check-site</code>) on pushes to main and on pull requests, locking in the structural baseline took six lines:</p>
+
+      <p class="brief-only">Six lines in <code>bin/check-site</code> now fail the build if any page loses its single <code>&lt;h1&gt;</code>, its <code>&lt;main&gt;</code> landmark, or its <code>skip-link</code>.</p>
+
+      <pre data-lang="python"><code>if len(re.findall(r"&lt;h1\b", source)) != 1:
+    err(where, "expected exactly one &lt;h1&gt;")
+if "&lt;main" not in source:
+    err(where, "missing &lt;main&gt; landmark")
+if 'class="skip-link"' not in source:
+    err(where, "missing skip-to-content link")</code></pre>
+
+      <p>These six lines inspect HTML source for the site’s conventions. The existing fragment checker separately verifies that a referenced local ID exists. A skip link could still point to the wrong existing ID, and text matching cannot establish that focus moves correctly. Activate it with the keyboard to check where the next Tab lands.</p>
+
+      <h2 id="summary-table">Before and after, mapped to WCAG 2.2</h2>
+
+      <p class="brief-only">Only SC 1.4.3 was assessed numerically here. The other rows link implementation choices to relevant criteria. A single h1 and a main landmark are site conventions. The reduced-motion change goes beyond AA.</p>
+
+      <table data-brief>
+        <thead><tr><th>WCAG 2.2 criterion</th><th>Observation before the change</th><th>What changed (<code>4ada289</code>)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1.4.3 Contrast (Minimum)</strong></td><td>5 of 36 theme token pairs scored <code>3.00:1</code>–<code>4.41:1</code></td><td>Updated Paper <code>--ink-mute</code> to <code>#5f5f68</code> and Terminal <code>--ink-mute</code> to <code>#7ea18d</code>; all 36 pairs passed, with a minimum of 4.72:1 rounded</td></tr>
+          <tr><td><strong>1.3.1 Info and Relationships</strong></td><td>6 pages lacked <code>&lt;main&gt;</code>; <code>oss.html</code> and <code>products.html</code> had zero <code>&lt;h1&gt;</code></td><td>Added <code>&lt;main id="main"&gt;</code> across all 10 pages + template; promoted page titles to <code>&lt;h1&gt;</code>; enforced in <code>bin/check-site</code></td></tr>
+          <tr><td><strong>2.4.1 Bypass Blocks</strong></td><td>No skip link on any page</td><td>Added <code>Skip to main content</code> (<code>.skip-link</code>) targeting <code>#main</code> on every page; enforced in <code>bin/check-site</code></td></tr>
+          <tr><td><strong>2.4.7 Focus Visible</strong></td><td>Focus styling relied on browser defaults</td><td>Added consistent <code>2px solid var(--accent)</code> <code>:focus-visible</code> outline with <code>3px</code> offset</td></tr>
+          <tr><td><strong>4.1.2 Name, Role, Value</strong></td><td>3-theme button had 2 icons and static accessible name</td><td>Added Terminal <code>&gt;_</code> icon and dynamic <code>aria-label</code> / <code>title</code> announcing current and next theme</td></tr>
+          <tr><td><strong>2.3.3 Animation from Interactions (AAA)</strong></td><td><code>.reveal</code> animated regardless of OS motion setting and stayed hidden without JS</td><td>Scoped hidden state behind <code>.js</code> and disabled smooth scroll + reveal transitions under <code>prefers-reduced-motion: reduce</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="limits">Limits worth knowing — and what isn't done yet</h2>
+
+      <p>The historical commit records source changes. The checks below still matter on the rendered site.</p>
+
+      <p class="brief-only">This pass covered contrast math, DOM semantics, CSS/JS keyboard and motion guards, and CI checks. It is not a compliance certificate, legal sign-off, or a substitute for manual VoiceOver/NVDA screen-reader and 200% zoom testing.</p>
+
+      <ul>
+        <li><strong>Scope of the result:</strong> The passing figures cover 36 solid token pairs at this commit. A WCAG 2.2 AA conformance claim would require evaluation of all applicable Level A and AA criteria on the pages in scope.</li>
+        <li><strong>Manual assistive-tech pass is still required:</strong> The contrast figures use solid CSS colors. Gradients, images, alpha blending, component states, and actual spoken output need rendered checks. Before claiming screen-reader verification on any site—including this one—I still want a live manual pass with keyboard-only Tab traversal, 200% browser zoom, and VoiceOver/NVDA on the rendered pages.</li>
+        <li><strong>Static pages are the easy case:</strong> A static portfolio has no multi-step checkout, comboboxes, live-region form errors, or modal focus traps. Real SaaS web apps need task-level walkthroughs on sign-up, billing, and core workflows—not just landing-page contrast fixes.</li>
+      </ul>
+
+      <p>If you are running this same pass on your own site today, here is the 15-minute manual check to run right after fixing your code:</p>
+
+      <ol>
+        <li><strong>Keyboard-only walkthrough:</strong> Put the mouse aside. Press Tab from the address bar, activate the skip link, tab through every interactive control (links, toggles, disclosure summaries, copy buttons), and verify focus is always visible and never trapped.</li>
+        <li><strong>200% zoom and 320px reflow:</strong> Zoom the browser to 200% and check narrow mobile width to make sure no navigation item, table, or SVG diagram forces awkward page clipping.</li>
+        <li><strong>Screen-reader spot check:</strong> Turn on VoiceOver (macOS) or NVDA (Windows), jump by landmarks (<code>main</code>, <code>nav</code>), walk the heading outline (<code>h1</code> → <code>h2</code> → <code>h3</code>), and activate stateful buttons like the theme toggle or Full/Brief switch to confirm the spoken state matches what changed visually.</li>
+      </ol>
+
+      <p>That exact split—practical code-level fixes, concrete WCAG 2.2 AA references, regression tests in your repo, and clear boundaries about what is and isn't tested—is how I run <a href="/accessibility">web accessibility audits</a> for Rails and web teams.</p>
+
+      <h2 id="read-with-ai">Read this with an AI</h2>
+
+      <p>A plain Markdown copy of this post lives at <a href="/blog/auditing-my-own-site-for-wcag-2-2-aa.md"><code>/blog/auditing-my-own-site-for-wcag-2-2-aa.md</code></a>. Hand it to Claude, ChatGPT, or your coding agent to run the same two-pass audit on your own codebase.</p>
+
+      <p class="brief-only">A Markdown copy lives at <a href="/blog/auditing-my-own-site-for-wcag-2-2-aa.md"><code>/blog/auditing-my-own-site-for-wcag-2-2-aa.md</code></a>. The full post includes copyable prompts for auditing contrast tokens, landmarks, focus, and motion in your repo.</p>
+
+      <div class="ai-actions" data-brief>
+        <a class="pill solid" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fauditing-my-own-site-for-wcag-2-2-aa.md%20and%20help%20me%20apply%20its%20WCAG%202.2%20AA%20checklist%20to%20my%20own%20site." target="_blank" rel="noopener" data-ai="claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask Claude about this post</a>
+        <a class="pill" href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fauditing-my-own-site-for-wcag-2-2-aa.md%20and%20help%20me%20apply%20its%20WCAG%202.2%20AA%20checklist%20to%20my%20own%20site." target="_blank" rel="noopener" data-ai="chatgpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask ChatGPT</a>
+        <button class="pill" type="button" data-copy-url="/blog/auditing-my-own-site-for-wcag-2-2-aa.md" data-ai="copy_markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-label>Copy as Markdown</span></button>
+      </div>
+
+      <p>Or paste one of these prompts into Cursor, Claude Code, or Codex:</p>
+
+      <ol class="prompts">
+        <li>
+          <div class="prompt-head"><span class="prompt-name">Audit all theme contrast pairs</span><button class="pill" type="button" data-copy="#prompt-contrast" data-ai="copy_prompt_contrast"><span data-label>Copy</span></button></div>
+          <p id="prompt-contrast">Read https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa.md. Find every CSS custom property or color token across all light and dark themes in this repository, compute exact WCAG 2.2 AA contrast ratios for every foreground-on-background pair, list any pair below 4.5:1 (or 3:1 for large text, with essential UI graphics assessed separately under SC 1.4.11), and propose minimal hex adjustments that preserve the visual palette.</p>
+        </li>
+        <li>
+          <div class="prompt-head"><span class="prompt-name">Audit landmarks, focus, motion &amp; toggle state</span><button class="pill" type="button" data-copy="#prompt-keyboard" data-ai="copy_prompt_keyboard"><span data-label>Copy</span></button></div>
+          <p id="prompt-keyboard">Read https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa.md. Check every page template and layout in this repo for: (1) exactly one &lt;h1&gt; and a &lt;main&gt; landmark, (2) a working skip-to-content link, (3) visible :focus-visible outlines across all themes, (4) scroll animations guarded against no-JS and prefers-reduced-motion, and (5) multi-state buttons whose accessible names reflect current state. Cite exact files and lines.</p>
+        </li>
+        <li>
+          <div class="prompt-head"><span class="prompt-name">Add a tiny CI regression gate</span><button class="pill" type="button" data-copy="#prompt-ci" data-ai="copy_prompt_ci"><span data-label>Copy</span></button></div>
+          <p id="prompt-ci">Read https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa.md. Propose the smallest CI test or script for this project's test runner that fails when any rendered page loses its single &lt;h1&gt;, &lt;main&gt; landmark, skip link, or image alt attributes.</p>
+        </li>
+      </ol>
+
+      <h2 id="how-this-was-made">How this post was made</h2>
+
+      <p>I wrote this post with AI, and every post here says how it was made:</p>
+
+      <dl class="made" data-brief>
+        <dt>Sources</dt><dd>My own audit and diff of <code>wangyaodi.com</code> in commit <a href="https://github.com/yorzi/wangyaodi.com/commit/4ada289a021349f79caecc00ad0029f2d7eba41d">4ada289</a> (25 November 2026), W3C WCAG 2.2 specifications, and the site's <code>bin/check-site</code> script.</dd>
+        <dt>Draft</dt><dd>The article text, inline SVG figures, WCAG mapping table, and share cards, drafted with Antigravity from the exact diff and luminance calculations.</dd>
+        <dt>Checks</dt><dd>On 27 November 2026 Codex compared both Git trees, recalculated 36 solid-token ratios per revision without rounding before comparison, and checked the criteria against WCAG 2.2.</dd>
+        <dt>Review</dt><dd>Reviewed and approved for publication by Andy Wang.</dd>
+      </dl>
+
+      <p>If you spot an accessibility issue on this site—especially with a screen reader or keyboard setup I haven't tested yet—tell me on X and I will fix it.</p>
+
+      <h2 id="references">References</h2>
+      <p class="brief-only">W3C WCAG 2.2 criteria cited in this post and the site's <a href="/accessibility">accessibility service page</a>.</p>
+
+      <ul>
+        <li><a href="https://www.w3.org/TR/WCAG22/">W3C Web Content Accessibility Guidelines (WCAG) 2.2</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Understanding SC 1.4.3: Contrast (Minimum) (Level AA)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html">Understanding SC 2.4.1: Bypass Blocks (Level A)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html">Understanding SC 2.4.7: Focus Visible (Level AA)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html">Understanding SC 4.1.2: Name, Role, Value (Level A)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">Understanding SC 2.3.3: Animation from Interactions (Level AAA)</a></li>
+        <li><a href="/accessibility">Web Accessibility Audits &amp; Remediation</a> — how I run code-level audits for web and Rails teams</li>
+      </ul>
+    </div>
+
+    <footer class="post-end" id="discuss">
+      <div class="post-author">
+        <img src="/assets/andy.jpeg" alt="" width="48" height="48" loading="lazy" decoding="async">
+        <div>
+          <div class="name">Andy Wang</div>
+          <div class="role">Senior Rails &amp; AI product engineer</div>
+        </div>
+      </div>
+
+      <!-- Discussion happens on X, not by email. Until this post has an X thread,
+           "Discuss on X" opens a reply to @yorzi with the link; once it's announced,
+           point it at the thread and change the label to "Reply to the thread". -->
+      <section class="x-talk" aria-labelledby="x-talk-title">
+        <span class="x-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></span>
+        <h2 id="x-talk-title">Talk about this post on X</h2>
+        <p>Spot an accessibility bug on this site, or have a favorite low-friction CI check for WCAG? Reply on X.</p>
+        <div class="x-actions">
+          <a class="pill solid" href="https://x.com/intent/post?text=%40yorzi%20&amp;url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fauditing-my-own-site-for-wcag-2-2-aa" target="_blank" rel="noopener" data-x="reply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg> Discuss on X</a>
+          <a class="pill" href="https://x.com/intent/follow?screen_name=yorzi" target="_blank" rel="noopener" data-x="follow">Follow @yorzi</a>
+        </div>
+      </section>
+
+      <div class="share-row">
+        <span class="label">Share</span>
+        <a class="pill" href="https://x.com/intent/post?text=Auditing%20my%20own%20site%20for%20WCAG%202.2%20AA%20%E2%80%94%20and%20what%20scanners%20miss.%20By%20%40yorzi&amp;url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fauditing-my-own-site-for-wcag-2-2-aa" target="_blank" rel="noopener" data-share="x"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg> Share on X</a>
+        <a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fauditing-my-own-site-for-wcag-2-2-aa" target="_blank" rel="noopener" data-share="linkedin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg> Share on LinkedIn</a>
+        <a class="linked" href="/blog/">All posts →</a>
+      </div>
+    </footer>
+    </div><!-- .post-main -->
+    </div><!-- .post-layout -->
+  </div>
+</article>
+</main>
+
+<!-- ─────────────────────────  FOOTER  ───────────────────────── -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="left">
+      <span>© <span id="yr"></span> Andy Wang</span>
+      <span class="muted">/</span>
+      <span>Oddly Near Far · UTC+8</span>
+    </div>
+    <div class="right">
+      <a href="mailto:wangyaodi@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+      <a href="https://x.com/yorzi" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+      <a href="https://github.com/yorzi" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/yorzi/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="/blog/blog.js"></script>
+</body>
+</html>

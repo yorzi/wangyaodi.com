@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- bin/render-card templates/cards/auditing-my-own-site-for-wcag-2-2-aa-og.html public/assets/og/blog-auditing-my-own-site-for-wcag-2-2-aa.jpg 1200x630 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Montserrat:wght@700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="card.css">
+<style>
+  :root{ --ink-mute:#5f5f68; }
+  body{ width:1200px; height:630px; }
+  .card{ width:1200px; height:630px; }
+  .grid{ display:grid; grid-template-columns:1fr 420px; gap:40px; flex:1; margin-top:34px; }
+  h1{ font-size:62px; }
+  .sub{ font-size:22.5px; margin-top:22px; max-width:34ch; }
+  .panel{ align-self:start; border:1px solid var(--rule); border-radius:10px; background:var(--card); box-shadow:0 2px 4px rgba(23,20,10,.05), 0 24px 44px -20px rgba(23,20,10,.22); padding:20px 22px; }
+  .panel .k{ font-family:var(--f-mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:10px; }
+  .row{ display:grid; grid-template-columns:126px 1fr; gap:10px; align-items:baseline; padding:10px 0; border-bottom:1px solid var(--rule); }
+  .row:last-child{ border-bottom:0; padding-bottom:2px; }
+  .row b{ font-family:var(--f-mono); font-weight:500; font-size:14px; color:var(--ink-soft); }
+  .row span{ font-family:var(--f-mono); font-size:15px; color:var(--ink); }
+  .row strong{ color:var(--accent); font-weight:600; }
+  .foot{ display:flex; justify-content:space-between; align-items:flex-end; }
+  .ratio{ font-family:var(--f-mono); font-size:16px; color:var(--ink-soft); }
+  .ratio strong{ color:var(--accent); font-weight:500; }
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="label">Blog · Accessibility · WCAG 2.2 AA</p>
+  <div class="grid">
+    <div>
+      <h1>Auditing my own site for <em>WCAG 2.2 AA</em></h1>
+      <p class="sub">10 pages, 3 themes, 5 contrast failures, 6 missing landmarks—and what automated scanners miss.</p>
+    </div>
+    <div class="panel">
+      <p class="k">Before → After (commit 4ada289)</p>
+      <div class="row"><b>Contrast ≥4.5</b><span>31/36 → <strong>36/36 pass</strong></span></div>
+      <div class="row"><b>&lt;main&gt;</b><span>4/10 → <strong>10/10 pages</strong></span></div>
+      <div class="row"><b>Single &lt;h1&gt;</b><span>8/10 → <strong>10/10 pages</strong></span></div>
+      <div class="row"><b>Skip link</b><span>0/10 → <strong>10/10 pages</strong></span></div>
+      <div class="row"><b>Motion &amp; state</b><span><strong>reduced-motion + 3 icons</strong></span></div>
+    </div>
+  </div>
+  <div class="foot">
+    <p class="byline"><span class="dot"></span><span>Andy Wang</span><span class="url">wangyaodi.com</span></p>
+    <p class="ratio"><strong>2 hex tokens</strong> + <strong>6 lines</strong> of CI</p>
+  </div>
+</div>
+</body>
+</html>

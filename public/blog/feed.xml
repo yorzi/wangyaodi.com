@@ -5,7 +5,7 @@
   <link href="https://www.wangyaodi.com/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://www.wangyaodi.com/blog/" rel="alternate" type="text/html"/>
   <id>https://www.wangyaodi.com/blog/</id>
-  <updated>2026-11-27T00:00:00+08:00</updated>
+  <updated>2026-11-29T00:00:00+08:00</updated>
   <author>
     <name>Andy Wang</name>
     <uri>https://www.wangyaodi.com/</uri>
@@ -13,6 +13,14 @@
 
   <!-- Newest first. For each post, copy an <entry> above the previous one and
        set <updated> on the feed to the newest post's date. -->
+  <entry>
+    <title>Auditing my own site for WCAG 2.2 AA — and what scanners miss</title>
+    <link href="https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa" rel="alternate" type="text/html"/>
+    <id>https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa</id>
+    <published>2026-11-29T00:00:00+08:00</published>
+    <updated>2026-11-29T00:00:00+08:00</updated>
+    <summary>Auditing my site across 10 pages and 3 themes: 5 contrast failures, 6 missing landmarks, keyboard and motion gaps, and the structural checks added to CI.</summary>
+  </entry>
   <entry>
     <title>After the demo works: five checks for an AI-built app</title>
     <link href="https://www.wangyaodi.com/blog/after-the-demo-works-five-ways-ai-built-apps-break" rel="alternate" type="text/html"/>

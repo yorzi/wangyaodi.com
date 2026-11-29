@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- bin/render-card templates/cards/auditing-my-own-site-for-wcag-2-2-aa-summary.html public/assets/blog/auditing-my-own-site-for-wcag-2-2-aa/summary.jpg 1200x1500 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Montserrat:wght@700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="card.css">
+<style>
+  :root{ --ink-mute:#5f5f68; }
+  body{ width:1200px; height:1500px; }
+  .card{ width:1200px; height:1500px; padding:48px 60px 44px; }
+  h1{ font-size:56px; margin-top:20px; }
+  .sub{ font-size:21px; margin-top:14px; max-width:60ch; }
+  .stats{ flex-shrink:0; margin-top:24px; display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; }
+  .stats div{ background:var(--card); padding:16px 18px; }
+  .stats strong{ display:block; font-family:var(--f-display); font-size:32px; letter-spacing:-0.03em; color:var(--accent); line-height:1.05; }
+  .stats span{ display:block; margin-top:6px; font-size:14.5px; line-height:1.3; color:var(--ink-soft); }
+  .cols{ flex-shrink:0; display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px; }
+  .panel{ border:1px solid var(--rule); border-radius:10px; background:var(--card); box-shadow:0 2px 4px rgba(23,20,10,.04), 0 14px 30px -20px rgba(23,20,10,.18); padding:20px 22px; }
+  .panel .k{ font-family:var(--f-mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .panel h2{ font-family:var(--f-display); font-weight:700; font-size:22px; letter-spacing:-0.02em; margin-bottom:12px; }
+  .list{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .list li{ border-top:1px solid var(--rule); padding-top:10px; font-size:16px; line-height:1.38; color:var(--ink-soft); }
+  .list li strong{ color:var(--ink); display:block; font-size:16.5px; margin-bottom:2px; }
+  .contrast{ flex-shrink:0; margin-top:22px; border:1px solid var(--rule); border-radius:10px; background:var(--card); padding:18px 22px; }
+  .contrast .k{ font-family:var(--f-mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:12px; }
+  .crow{ display:grid; grid-template-columns:195px 1fr 110px; gap:12px; align-items:center; padding:6px 0; font-family:var(--f-mono); font-size:14px; }
+  .barwrap{ height:12px; background:var(--bg-soft); border-radius:3px; position:relative; overflow:hidden; }
+  .bar-old{ position:absolute; top:0; left:0; height:12px; background:#9a978e; border-radius:3px 0 0 3px; }
+  .bar-new{ position:absolute; top:0; left:0; height:12px; background:var(--accent); border-radius:3px; }
+  .thresh{ position:absolute; top:0; bottom:0; left:64.3%; width:2px; background:var(--ink); }
+  .val{ text-align:right; color:var(--accent); font-weight:600; }
+  .val s{ color:var(--ink-mute); font-weight:400; margin-right:6px; text-decoration:none; }
+  .gate{ flex-shrink:0; margin-top:20px; border:1px solid var(--rule); border-radius:10px; background:var(--bg-soft); padding:18px 22px; display:grid; grid-template-columns:1fr 295px; gap:20px; align-items:center; }
+  .gate h3{ font-family:var(--f-display); font-size:19px; letter-spacing:-0.02em; margin-bottom:6px; }
+  .gate p{ font-size:15.5px; line-height:1.42; color:var(--ink-soft); }
+  .gate p code{ font-family:var(--f-mono); font-size:14px; color:var(--ink); }
+  .gate > code{ display:block; font-family:var(--f-mono); font-size:13px; line-height:1.5; color:var(--ink); background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:12px 14px; white-space:pre; }
+  .foot{ flex-shrink:0; margin-top:auto; padding-top:16px; display:flex; justify-content:space-between; align-items:center; }
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="label">Blog · 29 Nov 2026 · WCAG 2.2 AA</p>
+  <h1>Auditing my own site for <em>WCAG 2.2 AA</em> — and what scanners miss</h1>
+  <p class="sub">At commit 4ada289, wangyaodi.com had 10 HTML pages and 3 themes. Here is what math caught, what code review caught, and what still needs manual assistive-tech testing.</p>
+
+  <div class="stats">
+    <div><strong>36/36</strong><span>theme contrast pairs ≥ 4.5:1 (was 31/36)</span></div>
+    <div><strong>6</strong><span>pages given a missing &lt;main&gt; landmark</span></div>
+    <div><strong>2</strong><span>pages promoted from &lt;h2&gt; to &lt;h1&gt;</span></div>
+    <div><strong>6 lines</strong><span>added to bin/check-site to prevent drift</span></div>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <p class="k">Pass 1 · Math &amp; DOM</p>
+      <h2>Caught by contrast math &amp; linting</h2>
+      <ul class="list">
+        <li><strong>5/36 failing contrast pairs</strong>Paper <code>--ink-mute</code> failed on all 3 surfaces (3.00–3.49:1); Terminal failed on cards and tinted sections (4.36–4.41:1).</li>
+        <li><strong>6/10 pages lacked &lt;main&gt;</strong>Homepage, OSS, Products, and all 3 service pages had no main landmark for keyboard/SR navigation.</li>
+        <li><strong>2/10 pages had zero &lt;h1&gt;</strong>Both <code>oss.html</code> and <code>products.html</code> used <code>&lt;h2&gt;</code> titles.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <p class="k">Pass 2 · Keyboard, motion &amp; state</p>
+      <h2>Found in the source review</h2>
+      <ul class="list">
+        <li><strong>No skip link or shared focus style</strong>Repeated navigation preceded the main content. The change added a shared <code>:focus-visible</code> outline.</li>
+        <li><strong>.reveal hid content without JS</strong>And ignored <code>prefers-reduced-motion: reduce</code> on scroll transitions.</li>
+        <li><strong>3-theme button had 2 icons</strong>Static <code>aria-label</code> never announced current/next theme, and theme selection ran late.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="contrast">
+    <p class="k">Muted text token contrast (before → after · vertical mark = 4.5:1 AA threshold)</p>
+    <div class="crow"><span>Paper · --bg</span><div class="barwrap"><div class="bar-new" style="width:80%"></div><div class="bar-old" style="width:47%"></div><div class="thresh"></div></div><span class="val"><s>3.29</s> 5.60</span></div>
+    <div class="crow"><span>Paper · --bg-soft</span><div class="barwrap"><div class="bar-new" style="width:73.1%"></div><div class="bar-old" style="width:42.9%"></div><div class="thresh"></div></div><span class="val"><s>3.00</s> 5.12</span></div>
+    <div class="crow"><span>Paper · --card</span><div class="barwrap"><div class="bar-new" style="width:85%"></div><div class="bar-old" style="width:49.9%"></div><div class="thresh"></div></div><span class="val"><s>3.49</s> 5.95</span></div>
+    <div class="crow"><span>Terminal · --bg-soft</span><div class="barwrap"><div class="bar-new" style="width:83.3%"></div><div class="bar-old" style="width:62.3%"></div><div class="thresh"></div></div><span class="val"><s>4.36</s> 5.83</span></div>
+    <div class="crow"><span>Terminal · --card</span><div class="barwrap"><div class="bar-new" style="width:84.1%"></div><div class="bar-old" style="width:63%"></div><div class="thresh"></div></div><span class="val"><s>4.41</s> 5.89</span></div>
+  </div>
+
+  <div class="gate">
+    <div>
+      <h3>Lock the floor in CI — and stay honest about limits</h3>
+      <p>Six lines in <code>bin/check-site</code> check headings, landmarks, and skip-link markup. Manual keyboard, 200% zoom, and VoiceOver/NVDA walkthroughs still come next—never claim certification from code checks alone.</p>
+    </div>
+    <code>len(re.findall(r"&lt;h1\b", s)) == 1
+"&lt;main" in s
+'class="skip-link"' in s</code>
+  </div>
+
+  <div class="foot">
+    <p class="byline"><span class="dot"></span><span>Andy Wang</span><span class="url">wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa</span></p>
+  </div>
+</div>
+</body>
+</html>
