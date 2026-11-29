@@ -230,6 +230,15 @@ projects:
     name: "Lewsnetter"
     about: "A Rails email-marketing app: newsletters over SES, subscriptions, bounces and stats."
     prs:
+      - number: 124
+        merged: "2026-11-29"
+        title: "fix(timeline): bound subscriber delivery loading"
+      - number: 122
+        merged: "2026-11-29"
+        title: "fix(mcp): report suppressed test sends accurately"
+      - number: 120
+        merged: "2026-11-29"
+        title: "fix(api): restore the generated OpenAPI document"
       - number: 112
         merged: "2026-11-28"
         title: "fix(campaigns): preserve subscriber company in preview_as"
@@ -645,3 +654,10 @@ projects:
         merged: "2026-10-17"
         title: "Skip the real Wrangler test when templates are not built"
         summary: "Skip the real Wrangler test when templates aren't built"
+  - repo: "saeloun/miru-web"
+    name: "miru-web"
+    about: "Miru | Time Tracking and Invoicing and Employee Benefits. Built using Ruby On Rails and ReactJS"
+    prs:
+      - number: 2568
+        merged: "2026-11-29"
+        title: "v3.11.1: fix company timezone consistency in API requests"
