@@ -15,7 +15,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-11-29"
+  last_verified: "2026-11-30"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   excluded_repos:
@@ -26,6 +26,21 @@ projects:
     name: "RubyLLM"
     about: "One Ruby API for OpenAI, Anthropic, Gemini and other providers, with Rails persistence built in."
     prs:
+      - number: 1890
+        merged: "2026-11-30"
+        title: "Preserve Faraday errors from speech consumers"
+      - number: 1888
+        merged: "2026-11-30"
+        title: "Keep attachment name allocation under the store lock"
+      - number: 1880
+        merged: "2026-11-30"
+        title: "Read an MCP JSON reply that starts with a byte order mark"
+      - number: 1878
+        merged: "2026-11-30"
+        title: "Keep the date in the first day of 1904 workbooks"
+      - number: 1865
+        merged: "2026-11-30"
+        title: "Report succeeded fallback when after_message raises"
       - number: 1867
         merged: "2026-11-28"
         title: "Normalize source MIME types on attachments"
@@ -466,6 +481,12 @@ projects:
     name: "MCP Ruby SDK"
     about: "The official Ruby SDK for the Model Context Protocol servers and clients."
     prs:
+      - number: 716
+        merged: "2026-11-30"
+        title: "fix: answer a server request whose client reply is malformed"
+      - number: 718
+        merged: "2026-11-29"
+        title: "fix: check the ids of SSE messages in the HTTP client"
       - number: 714
         merged: "2026-11-28"
         title: "fix: unseal requestState tokens sealed with a fractional ttl"
@@ -550,6 +571,19 @@ projects:
         merged: "2021-08-19"
         title: "update router to meet the post method and avoid conflicts "
         summary: "Update the router to the POST method and avoid conflicts"
+  - repo: "saeloun/miru-web"
+    name: "miru-web"
+    about: "Miru | Time Tracking and Invoicing and Employee Benefits. Built using Ruby On Rails and ReactJS"
+    prs:
+      - number: 2573
+        merged: "2026-11-30"
+        title: "fix: respect employment dates in weekly timesheet reminders"
+      - number: 2571
+        merged: "2026-11-30"
+        title: "fix: exclude deleted invoices from accounts aging"
+      - number: 2568
+        merged: "2026-11-29"
+        title: "v3.11.1: fix company timezone consistency in API requests"
   - repo: "we-promise/sure"
     name: "Sure"
     about: "A self-hosted, open-source personal finance app."
@@ -654,10 +688,3 @@ projects:
         merged: "2026-10-17"
         title: "Skip the real Wrangler test when templates are not built"
         summary: "Skip the real Wrangler test when templates aren't built"
-  - repo: "saeloun/miru-web"
-    name: "miru-web"
-    about: "Miru | Time Tracking and Invoicing and Employee Benefits. Built using Ruby On Rails and ReactJS"
-    prs:
-      - number: 2568
-        merged: "2026-11-29"
-        title: "v3.11.1: fix company timezone consistency in API requests"
