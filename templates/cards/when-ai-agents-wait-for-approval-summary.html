@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- bin/render-card templates/cards/when-ai-agents-wait-for-approval-summary.html public/assets/blog/when-ai-agents-wait-for-approval/summary.jpg 1200x1500 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Montserrat:wght@700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="card.css">
+<style>
+  :root{ --ink-mute:#5f5f68; }
+  body{ width:1200px; height:1500px; }
+  .card{ width:1200px; height:1500px; padding:48px 60px 44px; }
+  h1{ font-size:56px; margin-top:18px; }
+  .sub{ font-size:21px; margin-top:14px; max-width:60ch; }
+  .clocks{ flex-shrink:0; margin-top:24px; display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; }
+  .clocks div{ background:var(--card); padding:16px 18px; }
+  .clocks b{ display:block; font-family:var(--f-mono); font-size:12px; color:var(--accent); letter-spacing:.08em; margin-bottom:4px; }
+  .clocks strong{ display:block; font-family:var(--f-display); font-size:19px; letter-spacing:-0.02em; color:var(--ink); margin-bottom:5px; }
+  .clocks span{ display:block; font-size:14.5px; line-height:1.34; color:var(--ink-soft); }
+  .stack{ flex-shrink:0; margin-top:22px; border:1px solid var(--rule); border-radius:10px; background:var(--card); box-shadow:0 2px 4px rgba(23,20,10,.04), 0 14px 30px -20px rgba(23,20,10,.18); padding:18px 22px; }
+  .stack .k{ font-family:var(--f-mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:10px; }
+  .srow{ display:grid; grid-template-columns:170px 1fr 245px; gap:14px; align-items:baseline; padding:10px 0; border-top:1px solid var(--rule); }
+  .srow strong{ font-family:var(--f-display); font-size:17.5px; color:var(--ink); }
+  .srow p{ font-size:15.5px; line-height:1.36; color:var(--ink-soft); }
+  .srow code{ font-family:var(--f-mono); font-size:13.5px; color:var(--accent); text-align:right; }
+  .loop{ flex-shrink:0; margin-top:22px; }
+  .loop .k{ font-family:var(--f-mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:10px; }
+  .steps{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .step{ border:1px solid var(--rule); border-radius:10px; background:var(--card); padding:16px 18px; }
+  .step b{ display:block; font-family:var(--f-mono); font-size:12.5px; color:var(--accent); margin-bottom:6px; }
+  .step h2{ font-family:var(--f-display); font-size:20px; letter-spacing:-0.02em; margin-bottom:6px; }
+  .step p{ font-size:15.5px; line-height:1.38; color:var(--ink-soft); }
+  .quote{ flex-shrink:0; margin-top:22px; border-left:3px solid var(--accent); background:var(--bg-soft); border-radius:0 10px 10px 0; padding:18px 24px; }
+  .quote p{ font-family:var(--f-serif); font-style:italic; font-size:27px; line-height:1.28; color:var(--ink); }
+  .foot{ flex-shrink:0; margin-top:auto; padding-top:16px; display:flex; justify-content:space-between; align-items:center; }
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="label">Blog · 1 Dec 2026 · Rails &amp; AI Agents</p>
+  <h1>When an AI agent waits <em>six hours</em> for approval</h1>
+  <p class="sub">An execution lease identifies the active owner. Approval records human intent. Neither proves an action is still authorized, safe, or unchanged when it runs.</p>
+
+  <div class="clocks">
+    <div><b>CLOCK 01</b><strong>Execution lease</strong><span>Temporary ownership. A fixed lease can expire while its worker is still running.</span></div>
+    <div><b>CLOCK 02</b><strong>Progress timeout</strong><span>Duration limit on an active LLM or tool attempt.</span></div>
+    <div><b>CLOCK 03</b><strong>Approval TTL</strong><span>How long a human request may be answered or redeemed.</span></div>
+    <div><b>CLOCK 04</b><strong>Business validity</strong><span>Whether the target record and policy still match original intent.</span></div>
+  </div>
+
+  <div class="stack">
+    <p class="k">How four Rails &amp; Ruby AI layers separate leases from approvals</p>
+    <div class="srow"><strong>ActiveAgent</strong><p>Fixed 30m leases guard eval judge/replay jobs (#614, #715); checkpoint/resume (#550, #556) parks waiting runs without a worker; #672 atomically cancels waiting runs.</p><code>30m eval lease ≠ approval TTL</code></div>
+    <div class="srow"><strong>RubyLLM (2.2.3)</strong><p>Persisted Rails chats save questions on tool calls and release active claims on pause. 60s lease (15s heartbeat) covers active execution only; interrupted tools aren't blindly replayed.</p><code>60s active lease · 15s renew</code></div>
+    <div class="srow"><strong>Lewsnetter</strong><p>In-app approvals (#53) recheck membership &amp; ability; #35 enforces OAuth scopes; #80 revalidates scheduled sends under the claim lock (a scheduled-send example).</p><code>auth + scope + claim checks</code></div>
+    <div class="srow"><strong>RubyLLM AG-UI (1.0.0)</strong><p>Adds explicit interrupt expiry (900s default), single redemption, and a server-held argument digest. Host still owns domain freshness and backend cleanup.</p><code>900s default interrupt TTL</code></div>
+  </div>
+
+  <div class="loop">
+    <p class="k">Automatic checks and visible changes (proposed design)</p>
+    <div class="steps">
+      <div class="step"><b>01 · AUTOMATIC SERVER CHECK</b><h2>Revalidate at claim time</h2><p>Recheck actor auth, decision binding, expiry, and domain preconditions on the server. Block forbidden actions outright; let immaterial edits pass.</p></div>
+      <div class="step"><b>02 · VISIBLE DIFF &amp; FRESH CONSENT</b><h2>Show what changed</h2><p>When material facts shift (e.g. draft → scheduled for 1,280 recipients) and policy still allows it, supersede the old request, show the diff, and require a new decision.</p></div>
+      <div class="step"><b>03 · ATOMIC MUTATION GUARD</b><h2>Close the TOCTOU gap</h2><p>Combine final domain check with the local Rails lock/conditional write—or reserve an operation key and use <code>If-Match</code> + reconciliation for remote APIs.</p></div>
+    </div>
+  </div>
+
+  <div class="quote">
+    <p>“A lease establishes who may execute. Authorization establishes what is permitted. Approval captures human intent. Revalidation establishes whether that intent still applies.”</p>
+  </div>
+
+  <div class="foot">
+    <p class="byline"><span class="dot"></span><span>Andy Wang</span><span class="url">wangyaodi.com/blog/when-ai-agents-wait-for-approval</span></p>
+  </div>
+</div>
+</body>
+</html>
