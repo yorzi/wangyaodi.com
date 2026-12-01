@@ -479,4 +479,4 @@ If you spot a version drift, a misread edge case, or a cleaner Rails pattern, te
 
 ---
 
-Discuss this post on X: reply to [@yorzi](https://x.com/yorzi) with a link to https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval
+Discuss this post on X: reply to [the thread](https://x.com/yorzi/status/2127720684495544630)
