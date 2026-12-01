@@ -60,12 +60,12 @@
     <div class="part">
       <div class="part-head"><b>OAuth</b><span class="chips"><span class="chip">#1425</span><span class="chip">#1426</span><span class="chip">#1432</span><span class="chip">#1578</span></span></div>
       <p class="line"><i>Bug</i><span>A token refresh could write credentials back after the user disconnected.</span></p>
-      <p class="line"><i>Fix</i><span>Every write takes the same per-key lock and reads the store again inside it.</span></p>
+      <p class="line"><i>Fix</i><span>Refresh and disconnect take the same per-key lock. Refresh reads the store again inside it.</span></p>
       <div class="lesson-wrap lesson">A lock is about order.</div>
     </div>
     <div class="part">
       <div class="part-head"><b>Outages</b><span class="chips"><span class="chip">#1577</span></span></div>
-      <p class="line"><i>Bug</i><span>One tenant's broken proxy hid a server's tools from every tenant on that URL.</span></p>
+      <p class="line"><i>Bug</i><span>A failed proxy hid tools on a healthy route to the same URL in the same process.</span></p>
       <p class="line"><i>Fix</i><span>Key the backoff on the URL plus the connection settings.</span></p>
       <div class="lesson-wrap lesson">Key on everything that changes the outcome.</div>
     </div>
@@ -81,7 +81,7 @@
   <div class="bar-key"><span>The fix is the small part</span><span>library code · tests and docs</span></div>
 
   <div class="method">
-    <p class="k">How each fix was made</p>
+    <p class="k">How to test a runtime fix</p>
     <div class="steps">
       <span>Reproduce it through the public API</span>
       <span>Write a spec that fails on main</span>

@@ -35,7 +35,7 @@ Every result that reaches a customer passes through six steps. Someone finds a p
 
 **In short:** A result passes through six steps: find the problem, produce a solution, verify it, earn trust, fit it into real work, and answer for the outcome. AI is cutting the cost of the second step fastest. The other five are where value moves.
 
-AI changed the second step first. Code, text, analyses, images and plans now cost a fraction of what they did, and AI is starting to help with the other steps too. But the deeper a system reaches into money, health, company processes, supply chains or research, the less "the output looks right" means "the result is right".
+AI changed the second step first. AI can lower the cost of a first draft of code, text, images or plans. The cost of checking and deploying that draft varies with the task. But the deeper a system reaches into money, health, company processes, supply chains or research, the less "the output looks right" means "the result is right".
 
 > **Figure 1. AI makes step 2 cheap first. The other five steps don't get cheaper at the same rate, so that is where value moves.**
 >
@@ -50,7 +50,7 @@ If you only look at step 2, four wrong conclusions follow:
 - **"AI can do the marketing, so customers get cheap."** When every seller can reach everyone, buyers filter harder and ignore more.
 - **"The model can answer, so the judge can leave."** In high-stakes work someone still has to catch the error, decide whether to ship, explain the risk and answer for the result.
 
-The people already using AI at work seem to agree. In Microsoft's 2026 Work Trend Index, a survey of 20,000 knowledge workers who use AI, across 10 markets, 86% said they treat AI output as a starting point, not a final answer. The two human skills they ranked most important were quality control of AI output (50%) and critical thinking (46%).
+In [Microsoft’s 2026 Work Trend Index](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization), a survey of 20,000 knowledge workers who use AI, across 10 markets, 86% said they treat AI output as a starting point, not a final answer. When asked which human skills were becoming more important, the two most frequently named were quality control of AI output (50%) and critical thinking (46%).
 
 So define a job by what doesn't get cheap: **a problem that keeps existing, a responsibility someone clearly holds, and a result that can be checked.** Not by a tool. "Prompt engineer" names a tool skill. "The person who makes sure the support agent can't refund the wrong order, and can show it" names a problem, a responsibility and a check.
 
@@ -64,7 +64,7 @@ One caution before the map. A lasting need doesn't mean a job with that title. T
 
 Each domain answers one question that stays hard as AI gets better. Within each, four roles describe a concrete way to answer it. The names are mine, from the research notes; most are not standard job titles yet, and some may never be.
 
-> **Figure 2. The map. Filled dots are work that already has a market; hollow ones are existing jobs being reorganized; dashed ones are reasonable but unproven.**
+> **Figure 2. My assessment of role maturity. Filled dots mark work I classify as established; hollow ones are existing jobs being reorganized; dashed ones are reasonable but unproven.**
 >
 > Six domains of future work, with four roles each and their maturity.
 >
@@ -130,7 +130,7 @@ Real results under the constraints of physical sites, professional licenses, sup
 
 ## Read the maturity label before you bet
 
-**In short:** Only 4 of the 24 roles are established work today: AI value analysis, AI evaluation, AI risk governance and complex deal advising. 17 are existing jobs being reorganized, and 3 are reasonable ideas without proven buyers yet. Explore the unproven ones from a job next to them.
+**In short:** In my classification, 4 of the 24 roles describe established work: AI value analysis, AI evaluation, AI risk governance and complex deal advising. 17 are existing jobs being reorganized, and 3 are reasonable ideas without proven buyers yet. Explore the unproven ones from a job next to them.
 
 Each role carries one of three labels:
 
@@ -156,17 +156,17 @@ The notes also rank nine roles by how strong the evidence of need is and how wel
 
 ## What the outside numbers say, and what they can't
 
-**In short:** The big studies point the same way: heavy churn, growth in data, care and energy work, and a shrinking share of routine office work. None of them can confirm these 24 roles, their pay or when they'll appear.
+**In short:** WEF projects global job turnover through 2030. BLS projects US employment by occupation through 2035. Microsoft surveyed current AI users about their work. The 24 roles and their maturity labels are my interpretation.
 
-Three public sources give the background. Each says something useful, and each has a limit:
+The sources cover different populations and time periods.
 
-| Source | What it found | What it can't tell you |
+| Source | What it found or projects | What it can't tell you |
 |---|---|---|
-| WEF, Future of Jobs Report 2025 | More than 1,000 large employers, representing more than 14 million workers, expect 170 million jobs to be created and 92 million displaced by 2030: a net gain of 78 million. | These are employer expectations for 2025–2030, not observed jobs, and they don't name these roles. |
-| US BLS, Employment Projections 2025–35 (27 Aug 2026) | Total US employment grows 3.5%. Nurse practitioners grow fastest (+41.0%); solar installers (+36.5%) and wind turbine technicians (+29.5%) are in the top five; data scientists +34.6%. Office and administrative support shrinks fastest (−4.0%, about 752,100 jobs), with AI-powered automation named as a reason. | US only, and by existing occupation codes. |
-| Microsoft, Work Trend Index 2026 (5 May 2026) | Organizational factors (culture, manager support, talent practices) account for 67% of the associated AI impact, individual mindset and behavior for 32%. Only 13% of AI users say they are rewarded for reinventing their work with AI. | A survey by a vendor of AI tools; the report itself calls these associations, not causes. |
+| [WEF, Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/) | WEF extrapolated from a survey of over 1,000 employers representing more than 14 million workers. Across several economic and technological trends, it estimates 170 million jobs created and 92 million displaced by 2030, a net gain of 78 million. | These are employer expectations for 2025–2030, not observed jobs, and they don't name these roles. |
+| [US BLS, Employment Projections 2025–35](https://www.bls.gov/news.release/archives/ecopro_08272026.htm) (27 Aug 2026) | BLS projects 3.5% growth in US employment. Nurse practitioners have the fastest projected growth (+41.0%); solar installers (+36.5%) and wind turbine technicians (+29.5%) are in the top five; data scientists +34.6%. Among major occupational groups, office and administrative support has the fastest projected decline (−4.0%, about 752,100 jobs), with AI-powered automation named as a reason. | US only, and by existing occupation codes. |
+| [Microsoft, Work Trend Index 2026](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization) (5 May 2026) | In Microsoft’s model of self-reported AI outcomes, organizational factors accounted for 67% of predictor importance and individual factors for 32%. Only 13% of respondents said their workplace rewarded redesigning work with AI even when it fell short of its goals. | A survey by a vendor of AI tools; the report itself calls these associations, not causes. |
 
-Two things in this data matter for the map. First, domain F is where the government projections point, and it is the domain software people skip. Care, energy and on-site work grow because they need someone physically present and licensed. Second, the Microsoft numbers say individuals can't capture AI's value alone: most of it depends on how the organization works. That is why roles like 02 (outcome product owner), 04 (AI value realization) and 05 (workflow architect) exist at all.
+The BLS figures change how I read domain F. Solar installers and wind technicians rank among the fastest-growing US occupations by percentage, yet together they are projected to add fewer than 15,000 jobs. A large growth rate can describe a small market. The Microsoft survey suggests a question to ask about a workflow role: who can actually change the team’s process, and how would they measure the result? Neither source establishes demand for a particular title on this map.
 
 ## Five tests for any career direction
 
@@ -299,7 +299,7 @@ Five skills carry across every role on the map, and they're the ones worth pract
 
 ### Where I sit on the map
 
-I ran the tests on my own work. Most of it sits in domain B. The nine fixes in [my last post](https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm) were role 06 work: sessions that end mid-request, a token refresh racing a user's disconnect, one tenant's outage hiding tools from everyone else. [VibeCare](https://www.wangyaodi.com/ai-audits), my monthly maintenance for apps built with AI tools, is role 06 sold as an independent service, with some of 07: someone answers for the app after an AI has written it.
+I ran the tests on my own work. Most of it sits in domain B. The nine fixes in [my last post](https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm) were role 06 work: sessions that end mid-request, a token refresh racing a user's disconnect, one tenant's outage hiding tools from everyone else. I originally used VibeCare as my service example. Today my [AI and codebase audits](https://www.wangyaodi.com/ai-audits) cover this reliability work, and [Rails maintenance](https://www.wangyaodi.com/rails-maintenance) covers ongoing care. In both, I use regression tests to show whether the repair holds.
 
 The five tests, answered honestly for that service:
 
@@ -379,7 +379,8 @@ I wrote this post with AI, and every post here says how it was made. The thinkin
 - **Study notes:** The map, the role definitions, the five tests and the 90-day plan were first worked out in a conversation with ChatGPT, which I then archived and edited as notes.
 - **Draft:** This English post, its six diagrams and its images, drafted with Claude Code from those notes. Claude Code also added the outside data and expanded the section on software engineers.
 - **Checks:** Every role, label and test checked against the notes, and the Microsoft and BLS figures against their own pages, on 12 November 2026. The WEF figures were checked against quotes of the report, because its site refused automated reads.
-- **Review:** Read and approved by me before publishing.
+- **Original publication:** Reviewed and approved for publication by Andy Wang.
+- **Revision:** 1 December 2026. Checked the figures against the WEF report, the dated BLS release and Microsoft’s survey methodology. Added the absolute size of the two energy occupations’ projected gains and updated the service example.
 
 If you find a mistake, tell me on X and I'll fix it here.
 
@@ -390,7 +391,7 @@ If you find a mistake, tell me on X and I'll fix it here.
 Outside data used in this post:
 
 - [World Economic Forum, The Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/) (January 2025): employer survey, 2025–2030.
-- [US Bureau of Labor Statistics, Employment Projections 2025–35](https://www.bls.gov/news.release/ecopro.nr0.htm) (27 Aug 2026): US occupations.
+- [US Bureau of Labor Statistics, Employment Projections 2025–35](https://www.bls.gov/news.release/archives/ecopro_08272026.htm) (27 Aug 2026): US occupations.
 - [Microsoft, Work Trend Index 2026](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization) (5 May 2026): 20,000 knowledge workers who use AI, 10 markets.
 
 On this site:

@@ -10,7 +10,7 @@ This is the Markdown copy of the post, for AI tools and agents. The web page has
 
 ---
 
-**In short:** An execution lease protects temporary ownership of active work; approval records a human decision about a proposed action; neither proves the action is still authorized, safe, or identical six hours later. Releasing compute while waiting is only half the problem—the rest is automatic claim-time revalidation, visible change disclosure when intent shifts materially, and an atomic mutation boundary.
+**In short:** During a six-hour approval wait, RubyLLM can store the question and release the worker. On resume, the host must check who is acting and what the action would do now. If the consequences have changed materially, show the difference and ask again.
 
 My [previous post](https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering) covered evaluation jobs and tool approvals. Put those examples side by side and a practical question follows. When a person returns hours later, what is still waiting, and what needs to be checked again?
 
@@ -25,7 +25,7 @@ My previous post discussed 30-minute evaluation leases in [ActiveAgent #614](htt
 - ActiveAgent's 30-minute evaluation leases guard active background scoring and replay jobs; they are not human approval deadlines.
 - In [RubyLLM's persisted Rails path](https://rubyllm.com/tool-execution/), a waiting approval persists its question and returns, releasing ordinary execution ownership until a human answers.
 - Lewsnetter #53 builds on RubyLLM's persisted questions and rechecks authorization when the user decides and when the tool runs.
-- [AG-UI](https://rubyllm-ag-ui.wangyaodi.com/security-and-deployment/) adds its own configurable interrupt expiry (900 seconds by default), separate from RubyLLM's execution lease.
+- The [RubyLLM AG-UI 1.0.0 adapter](https://github.com/yorzi/ruby_llm-ag-ui/blob/v1.0.0/lib/ruby_llm/ag_ui/configuration.rb) adds its own configurable interrupt expiry (900 seconds by default), separate from RubyLLM's execution lease.
 
 In the design I propose, the server checks current permissions and business facts before acting. If a change alters what the person would be agreeing to, show the difference and ask again. If the action is now forbidden, stop.
 
@@ -36,9 +36,9 @@ In the design I propose, the server checks current permissions and business fact
 
 If you only have a minute, this image is the whole post:
 
-![Summary of the post: When an AI agent waits six hours for approval. Four separate clocks: execution lease, execution timeout, approval TTL, and business validity. Comparison of ActiveAgent, RubyLLM Rails 2.2.3 docs, Lewsnetter #53/#80, and AG-UI 1.0.0. Three-part stale-intent model: automatic server-side revalidation, human-visible before/after diff with fresh consent when material facts change, and an atomic TOCTOU mutation boundary.](https://www.wangyaodi.com/assets/blog/when-ai-agents-wait-for-approval/summary.jpg)
+![Summary of the post: When an AI agent waits six hours for approval. Four separate clocks: execution lease, progress timeout, approval TTL, and business validity. Comparison of ActiveAgent, RubyLLM Rails 2.2.3 docs, Lewsnetter #53/#80, and AG-UI 1.0.0. Three-part stale-intent model: automatic server-side revalidation, human-visible before/after diff with fresh consent when material facts change, and an atomic TOCTOU mutation boundary.](https://www.wangyaodi.com/assets/blog/when-ai-agents-wait-for-approval/summary.jpg?v=2)
 
-*The post in one image. [Open it full size](https://www.wangyaodi.com/assets/blog/when-ai-agents-wait-for-approval/summary.jpg) to save or share it.*
+*The post in one image. [Open it full size](https://www.wangyaodi.com/assets/blog/when-ai-agents-wait-for-approval/summary.jpg?v=2) to save or share it.*
 
 For the implementation details, start with the four-layer comparison below. The later campaign diff and test matrix are proposals for a host application.
 
@@ -46,7 +46,7 @@ For the implementation details, start with the four-layer comparison below. The 
 
 Half the confusion around long-lived agents comes from calling four different timers "the timeout." Before comparing frameworks, separate the clocks:
 
-**In short:** Separate four clocks—execution lease, execution deadline, approval TTL, and business validity—and keep run, approval, and tool-execution state machines orthogonal.
+**In short:** Track the active worker, the runtime’s progress limit, the approval window and the current business conditions separately. Record a human decision independently of the tool’s execution outcome.
 
 | Clock | What it limits | Typical owner | What expiry means |
 |---|---|---|---|
@@ -54,6 +54,8 @@ Half the confusion around long-lived agents comes from calling four different ti
 | **Execution deadline / progress timeout** | Duration or progress of active work | Runtime / queue / provider | Abort, interrupt, or classify the attempt as failed |
 | **Approval TTL** | How long a human decision request may be answered or redeemed | Application / approval protocol | Reject or replace the expired request |
 | **Business validity** | Whether the proposed operation is still appropriate now | Domain model / application | Block, recompute, or request a new approval |
+
+A hard execution deadline limits total elapsed time. A progress timeout measures time since the last sign of progress, so a long run can remain healthy. Neither measures how long a person may consider a proposal.
 
 A fifth concept—*retention*—governs audit history and storage cleanup, not permission validity. External provider conversation state and OAuth token lifetimes can also impose their own limits independently of your app's clocks.
 
@@ -191,7 +193,7 @@ The clearest real-world lesson for stale approvals actually came from scheduled 
 
 Be careful with the attribution here: **#80 fixes scheduled campaign sends; it does not implement generic stale-approval detection or a semantic-diff UI.** It is the exact structural analogy, though. A human approval recorded at 09:00 is also a previously valid decision sitting idle until execution time. If that draft newsletter becomes a scheduled production broadcast before 15:00, team membership and tool ability can both still pass while the real-world consequence of `delete_campaign(id: 42)` has completely changed.
 
-## AG-UI: an explicit expiry for the interaction
+## RubyLLM AG-UI: when an interrupt expires
 
 The [RubyLLM AG-UI 1.0.0 adapter](https://github.com/yorzi/ruby_llm-ag-ui/blob/v1.0.0/lib/ruby_llm/ag_ui/configuration.rb) sets an interrupt expiry of 900 seconds (15 minutes) by default. The run accepts an `expires_in:` override. This is a setting of this Ruby implementation.
 
@@ -261,18 +263,31 @@ execution_attempts
 
 Notice why both a `semantic_fingerprint` and a redacted `proposal_snapshot_ref` exist. A hash digest alone can tell your code that something changed, but it cannot tell a human *what* changed. Conversely, storing a full unredacted copy of sensitive records creates a data-leak hazard. Store only the minimum decision-relevant facts, scope snapshot reads to the currently authorized viewer, and keep secrets out of client payloads and logs.
 
-This is illustrative Rails pseudocode. The host supplies the authorization, revision, and first-decision checks:
+In this proposed Rails design, the approval and outbox share a transactional database. The submitted revision identifies the proposal the person saw. For an approval, the host also compares the proposal with current decision-relevant facts under a lock or equivalent version check. A material change invalidates that proposal and requires a fresh review.
 
 ```ruby
-# Web request: only a pending, unexpired decision can win.
+# Web request. The server accepts only :approve or :decline.
 ApprovalRequest.transaction do
   approval.lock!
   authorize_decision!(actor, approval)
+  next approval.decision if approval.decided? # return the stored winner
+
+  approval.require_pending_and_unexpired!(now: Time.current)
   approval.check_displayed_revision!(submitted_revision)
+  if decision == :approve
+    check = approval.check_current_intent_under_lock(actor)
+    next approval.supersede_with!(check.new_proposal) if check.needs_fresh_consent?
+    next approval.record_noop! if check.already_satisfied?
+    check.require_permitted_and_current!
+  end
+  approval.require_pending_and_unexpired!(now: Time.current)
   approval.record_first_decision!(decision, actor: actor, now: Time.current)
-  OutboxEvent.create!(kind: "resume_agent", subject_id: approval.id)
+  OutboxEvent.create!(kind: "decision_recorded", subject_id: approval.id)
 end
 
+# The outbox has a unique index on [kind, subject_id].
+# Its consumer reads the stored decision. On decline it closes the tool
+# request without running it. Only an effective approval can start work.
 # Continuation worker:
 # 1. Acquire runtime execution claim separately.
 # 2. In a short domain transaction, reload target, re-authorize, check binding,
@@ -282,7 +297,7 @@ end
 # 5. Persist outcome under owner-token fencing; reconcile uncertain outcomes.
 ```
 
-An `after_commit` enqueue keeps workers from reading uncommitted rows, yet still leaves a crash window if the process dies between commit and Redis/queue enqueue. A transactional outbox with a unique key and idempotent consumer closes that gap. Be equally explicit about whether your TTL governs *when a decision may be submitted*, *when execution may start*, or both—once an irreversible side effect has begun, TTL expiry is not retroactive undo.
+An `after_commit` enqueue leaves a crash window between database commit and queue submission. Writing the outbox event in the decision transaction makes a committed decision discoverable after a crash. A dispatcher retries delivery, and its consumer must tolerate duplicates. On a repeated or conflicting click, return the stored decision to the caller. Be equally explicit about whether your TTL governs *when a decision may be submitted*, *when execution may start*, or both—once an irreversible side effect has begun, TTL expiry is not retroactive undo.
 
 ### From automatic revalidation to renewed human consent
 
@@ -338,7 +353,7 @@ Even fresh approval does not end concurrency. A teammate can edit campaign #42 f
 >
 > Automatic revalidation and renewed human consent state flow.
 >
-> Conceptual flowchart starting from Resume request. Step 1 checks if actor and tenant are authorized; if No, block without reapproval. Step 2 checks if the decision is valid and bound to canonical intent; if No, reject expired or superseded request. Step 3 acquires a fresh execution claim; if unavailable, return or retry per runtime policy. Step 4 reads authoritative domain state and evaluates policy and preconditions with four branches: Forbidden blocks without reapproval; Unknown stops and fails closed to retry or reconcile; Material change but permitted supersedes the old request, releases the claim, shows a meaningful diff and new proposal, waits without a worker, and loops back on fresh approval or ends without mutation on decline; Valid and same intent proceeds to atomically validate and reserve or mutate, looping back to reread domain state on concurrent TOCTOU conflict, or completing and reconciling external effects on commit.
+> Conceptual flowchart starting from Resume request. Step 1 checks if actor and tenant are authorized; if No, block without reapproval. Step 2 checks if the decision is valid and bound to canonical intent; if No, reject expired or superseded request. Step 3 acquires a fresh execution claim; if unavailable, return or retry per runtime policy. Step 4 reads authoritative domain state. An already confirmed effect ends the attempt without another mutation. For outstanding work, it evaluates policy and preconditions with four branches: Forbidden blocks without reapproval; Unknown stops and fails closed to retry or reconcile; Material change but permitted supersedes the old request, releases the claim, shows a meaningful diff and new proposal, waits without a worker, and loops back on fresh approval or ends without mutation on decline; Valid and same intent proceeds to atomically validate and reserve or mutate, looping back to reread domain state on concurrent TOCTOU conflict, or completing and reconciling external effects on commit.
 
 ### Approval as a conditional grant
 
@@ -445,7 +460,8 @@ I wrote this post with AI, and every post here says how it was made:
 - **Sources:** My merged PRs in ActiveAgent (`#614`, `#664`, `#665`, `#672`, `#713`, `#715`) and Lewsnetter (`#35`, `#53`, `#54`, `#61`, `#80`); upstream ActiveAgent issues/PRs (`#539`, `#550`, `#556`); RubyLLM 2.2.0 release notes and 2.2.3 stable guides; AG-UI 1.0.0 security guide; Rails locking/transaction API docs; and my [previous post](https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering).
 - **Draft:** Structured from an editorial research dossier and drafted with Antigravity, including the three inline SVG diagrams, comparison tables, and share cards.
 - **Checks:** On 27 November 2026 Codex checked the cited GitHub PR records, Lewsnetter’s lockfile at #53, the RubyLLM 2.2.3 guides, and RubyLLM AG-UI 1.0.0 source. T01–T34 are proposed experiments.
-- **Review:** Reviewed and approved for publication by Andy Wang.
+- **Original publication:** Reviewed and approved for publication by Andy Wang.
+- **Revision:** 1 December 2026. Revised the proposed approval example to distinguish repeat clicks, declines and approvals. The state diagram now shows where an already-completed action stops. The 34 scenarios remain a proposed test matrix.
 
 If you spot a version drift, a misread edge case, or a cleaner Rails pattern, tell me on X and I will update this post.
 

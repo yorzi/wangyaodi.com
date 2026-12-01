@@ -27,19 +27,19 @@ If you only have a minute, this image is the whole post:
 
 *The post in one image. [Open it full size](https://www.wangyaodi.com/assets/blog/after-the-demo-works-five-ways-ai-built-apps-break/summary.jpg) to save or share it.*
 
-## Why a passing demo hides five specific faults
+## What a successful checkout leaves untested
 
 Take an order that should grant one month of access. A passing demo shows that one payment can create an entitlement. Deliver the same event twice to a test handler, then count entitlements and queued notifications. Checking only for a successful HTTP response misses both duplicates.
 
-**In short:** Demos test one user, one click, and one clean network response. All five production faults sit right outside that happy path.
+**In short:** A checkout can return success twice. Replay one event and count what the user actually received.
 
-> **Figure 1. Five places to inspect. The PR numbers give a worked example in each area.**
+> **Figure 1. Five independent checks. The badges point to examples from Lewsnetter (LN), ActiveAgent (AA), RubyLLM (RL), and Chatwoot (CW).**
 >
 > Five production checks for an AI-built app.
 >
-> Five review areas group examples from public pull requests. 1, Webhooks and jobs: duplicate deliveries run twice. 2, Auth and tenant checks: hidden in UI or prompt instead of enforced on the server. 3, External APIs and AI calls: no timeout, cancellation, or route isolation. 4, Inputs and dependencies: edge values and overdue upgrades break deploys. 5, Tests and error tracking: silent rescues hide failures and fixes cause regressions.
+> Five independent checks with example PRs: duplicate delivery (#61, #664), server-side permissions and tenant assignment (#35, #97), external calls and route isolation (#1577, #1729), dependency and input handling (#55, #16718), and missing tool traces (#665).
 
-## 1. Webhooks, payments, and background jobs have no idempotency
+## 1. Can a duplicate delivery repeat the side effect?
 
 [Stripe documents duplicate webhook deliveries](https://docs.stripe.com/webhooks#handle-duplicate-events). Queue redelivery depends on the adapter and its retry policy. If your handler checks `if order.pending?` in memory and then charges, mails, or provisions access, two overlapping deliveries both pass the check. Even OAuth callbacks suffer from this: in [Chatwoot #16699](https://github.com/chatwoot/chatwoot/pull/16699), consuming an OAuth callback state had to be made atomic so a replayed callback couldn't reuse it.
 
@@ -53,7 +53,7 @@ Take an order that should grant one month of access. A passing demo shows that o
 >
 > Top row, without idempotency: Stripe or the queue sends event evt_123 twice; both handlers read status pending and both provision or mail the customer. Bottom row, with an idempotency key or conditional update: the first write inserts the unique event key or updates status from pending to processing and wins the claim. The second finds the key present or updates zero rows and skips the claimed work.
 
-## 2. Auth, tenant isolation, and tool permissions live in the wrong layer
+## 2. Where does the server enforce access?
 
 In a demo built for one founder account, hiding a Delete button in React or writing "always ask the user before deleting" in a system prompt looks like it works. With real customers, every security check has to live on the server, scoped to the authenticated account or team.
 
@@ -72,13 +72,13 @@ Even well-maintained open-source apps miss these boundaries until someone probes
 
 For each external call, find the timeout, the retry policy, and the point at which cancellation takes effect. If callers share a failure cache, find which connection settings identify a route.
 
-**In short:** Every outside HTTP or LLM call needs an explicit timeout, a cancellation check before retrying, clean error handling when credentials disappear, and tenant-isolated outage keys.
+**In short:** Set timeouts, check for cancellation before retries, and exercise the expired-credential path. If a failure suppresses later calls, key that backoff on the connection settings that determine reachability.
 
 Four public fixes show why those details matter.
 
 - **A shared outage key:** In [RubyLLM #1577](https://github.com/crmne/ruby_llm/pull/1577), outage backoff was keyed only on the server URL, so a failed proxy route could hide tools from a healthy direct connection to the same URL in the same process.
 - **Cancelled work keeps retrying:** In [RubyLLM #1729](https://github.com/crmne/ruby_llm/pull/1729), GET and DELETE requests kept retrying after the user had already cancelled the chat; in [MCP Ruby SDK #709](https://github.com/modelcontextprotocol/ruby-sdk/pull/709), a terminated session had to cancel in-flight requests before closing streams.
-- **Missing credentials crash instead of returning 401:** In [RubyLLM #1578](https://github.com/crmne/ruby_llm/pull/1578), a job whose user disconnected threw an uncaught `NoMethodError` instead of a typed `UnauthorizedError` the app knew how to handle.
+- **An expired credential after disconnect:** In [RubyLLM #1578](https://github.com/crmne/ruby_llm/pull/1578), a long-lived client crashed when its cached token expired after the user disconnected. The fix sends the request without a token. If the protected server replies 401, RubyLLM raises `RubyLLM::UnauthorizedError`.
 - **Operational check:** Count provider attempts per logical user request so retries appear in usage reports.
 
 ## 4. Dependencies drift, edge inputs slip through, and deploys turn stressful
@@ -93,7 +93,7 @@ For an import, check the meaning of the accepted value. In [Sure #5690](https://
 
 A tool can return an error in an otherwise successful response. If the caller treats an empty result as success, the UI and the error tracker can both miss the failure. Test the outcome the user sees and the signal the operator gets.
 
-**In short:** Broad `rescue`/`catch` blocks hide real failures, and missing regression tests mean every change can introduce a regression.
+**In short:** Record the tool call and its outcome separately. A trace should distinguish a missing call from a call that ran and returned an error.
 
 In [ActiveAgent #665](https://github.com/activeagents/activeagent/pull/665), the evaluation trace omitted client-side MCP calls. An assertion could report a missing call even when the tool had run. The fix also records a tool’s `isError` response, so the trace distinguishes a failed call from a successful one.
 
@@ -166,7 +166,8 @@ I wrote this post with AI, and every post here says how it was made:
 - **Sources:** My [AI & codebase audits](https://www.wangyaodi.com/ai-audits) service framework and my merged public pull requests across RubyLLM, ActiveAgent, Lewsnetter, MCP Ruby SDK, Chatwoot, Sure, and Rails, listed under [References](#references).
 - **Draft:** The article text, inline SVG diagrams, decision table, and share cards, drafted with Antigravity from those sources.
 - **Checks:** Codex compared the examples with the original GitHub PRs and checked Stripe’s delivery guidance on 27 November 2026.
-- **Review:** Reviewed and approved for publication by Andy Wang.
+- **Original publication:** Reviewed and approved for publication by Andy Wang.
+- **Revision:** 1 December 2026. Separated the five checks in Figure 1 and clarified the credential-expiry and missing-trace examples against RubyLLM #1578 and ActiveAgent #665.
 
 If you find a mistake, tell me on X and I'll fix it here.
 
