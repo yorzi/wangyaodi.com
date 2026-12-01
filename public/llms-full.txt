@@ -143,12 +143,12 @@ Andy finds what stops people finishing the important tasks in a web app, such as
 
 Source: https://www.wangyaodi.com/oss
 
-As of 1 December 2026, Andy has 182 pull requests merged upstream by project maintainers, across 19 projects, with the first upstream merge in 2014. Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration.
+As of 1 December 2026, Andy has 193 pull requests merged upstream by project maintainers, across 19 projects, with the first upstream merge in 2014. Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration.
 
-- RubyLLM (crmne/ruby_llm): 66 merged PRs in 2026, for example: Keep a chat's file listing complete when one file vanishes during a write; Propagate chat cancellation to child fibers and Async tasks; Continue Gemini long-decode responses within a single assistant turn.
-- Lewsnetter (bborn/lewsnetter): 42 merged PRs in 2026, for example: Exclude already-delivered recipients from contact counters; Scope click actions to the current enrollment; Revalidate scheduled sends when claiming queued jobs.
+- RubyLLM (crmne/ruby_llm): 70 merged PRs in 2026, for example: Keep a chat's file listing complete when one file vanishes during a write; Propagate chat cancellation to child fibers and Async tasks; Continue Gemini long-decode responses within a single assistant turn.
+- Lewsnetter (bborn/lewsnetter): 46 merged PRs in 2026, for example: Exclude already-delivered recipients from contact counters; Scope click actions to the current enrollment; Revalidate scheduled sends when claiming queued jobs.
 - ActiveAgent (activeagents/activeagent): 30 merged PRs in 2026, for example: Record client-side MCP tool calls in eval replays; Claim a pending run atomically, so a duplicate job can't execute it twice; Prevent overlapping evaluation jobs from scoring twice.
-- MCP Ruby SDK (modelcontextprotocol/ruby-sdk): 10 merged PRs in 2026, for example: Answer a server request whose client reply is malformed; Check the ids of SSE messages in the HTTP client; Unseal requestState tokens sealed with a fractional ttl.
+- MCP Ruby SDK (modelcontextprotocol/ruby-sdk): 13 merged PRs in 2026, for example: Start the Timeout thread before the tests run; Validate object results before reading client responses; Handle malformed JSON-RPC errors in the client.
 - React on Rails (shakacode/react_on_rails): 8 merged PRs in 2015–2016, for example: Remove the jquery_ujs dependency; Clearer --help output for the install generator; Start the project CHANGELOG from past release notes.
 - squishling (Coolhand-Labs/squishling): 4 merged PRs in 2026, for example: Report every completed sample and its attempted models; Type results through chained and recursive schema references; Verify include_when: keywords on squish_rescue escalations.
 - Administrate Batch Actions (SourceLabsLLC/administrate_batch_actions): 4 merged PRs in 2021, for example: Toggle action buttons from the selection; Pass html_options through the helper and update the specs; Refine the helper and update the specs.
