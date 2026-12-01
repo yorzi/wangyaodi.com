@@ -10,11 +10,11 @@ This is the Markdown copy of the post, for AI tools and agents. The web page has
 
 ---
 
-Most demos of AI in Ruby on Rails fail in a boring way once real traffic arrives. It is rarely the prompt. It is a queue that delivers a job twice, a worker that holds a stale record, a scheduled job whose conditions changed while it sat in the queue, or an agent whose only guardrail against deleting customer data was a sentence in the system prompt.
+Two Rails workers pick up the same pending agent run. Each reads the row before either writes to it, and both call the model. In [ActiveAgent #664](https://github.com/activeagents/activeagent/pull/664) the fix was one conditional database update. The worker that changed zero rows could exit before it spent money or ran a tool.
 
 From 29 September through 24 November 2026 (UTC), I had 62 pull requests merged across two open-source Rails codebases: [ActiveAgent](https://github.com/activeagents/activeagent), a Rails framework for building and evaluating AI agents, and [Lewsnetter](https://github.com/bborn/lewsnetter), a Rails newsletter and email-marketing app with an in-app AI agent and an MCP server. Twelve of those pull requests, six in each repository, attack the same underlying problem: making asynchronous, tool-calling AI workflows behave predictably when queues redeliver, users click cancel, and models improvise.
 
-**In short:** Twelve merged pull requests across ActiveAgent (6) and Lewsnetter (6). Almost every failure was classic Rails background-job and authorization engineering made costlier by LLM calls and side-effecting tools: atomic state claims, expiring leases, revalidation at claim time, server-side tool guardrails, and complete eval capture.
+**In short:** Twelve merged pull requests across ActiveAgent (6) and Lewsnetter (6). In these selected cases, slow model calls and tools with side effects exposed familiar job and authorization problems: atomic state claims, expiring leases, revalidation at claim time, server-side tool permissions, and recording client-side MCP calls during evaluation.
 
 - 12 merged PRs across 2 Rails + AI repos
 - 6 + 6 ActiveAgent and Lewsnetter, Oct–Nov 2026
@@ -94,7 +94,7 @@ In [ActiveAgent #614](https://github.com/activeagents/activeagent/pull/614), sce
 
 **In short:** A timestamp check only rejects stale readers; a fresh duplicate still runs the LLM twice. Add an expiring ownership token (30-minute lease), release the DB immediately before calling the provider, fence result writes on that token, and re-enqueue losers with `wait_until: expires_at` so a dead worker is still recovered.
 
-> **Figure 3. Ownership token + expiry + fenced write handles both duplicate deliveries and dead workers.**
+> **Figure 3. A valid lease deters overlapping work. After takeover, the token fences late database writes. A provider call already sent can still take effect.**
 >
 > Expiring lease with fenced writes and wait_until retry in ActiveAgent #614 and #715.
 >
@@ -222,9 +222,9 @@ Because the observer lives on the agent instance rather than a global hook or mo
 
 ## The fix is still the small part
 
-Across all twelve pull requests there are about 2.5 lines of tests and documentation for every line of application or library code: 2,170 against 854. In [my RubyLLM MCP post](https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm) the ratio was about 4 to 1 (534 against 130). The numbers differ, but the shape holds: the fix is the small part. Every pull request adds tests for the case it fixes, and in eight of the twelve (#664, #665, #672, #713, #715, #35, #53 and #80) the description also reports reverting parts of the fix in turn and seeing a test fail.
+Across all twelve pull requests there are about 2.5 lines of tests and documentation for every line of application or library code: 2,170 against 854. In [my RubyLLM MCP post](https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm) the ratio was about 4 to 1 (534 against 130). In both samples, more lines changed outside the implementation than inside it. Diff size cannot tell us which part took longer. Every pull request adds tests for the case it fixes, and in eight of the twelve (#664, #665, #672, #713, #715, #35, #53 and #80) the description also reports reverting parts of the fix in turn and seeing a test fail.
 
-**In short:** Across the 12 pull requests: 854 lines of application and library code against 2,170 lines of tests and docs (excluding #53's commit from #54's stacked diff). Most of the work is writing deterministic failure tests for overlapping deliveries and edge states.
+**In short:** Across the 12 pull requests: 854 lines of application and library code against 2,170 lines of tests and docs (excluding #53's commit from #54's stacked diff). The chart measures additions and deletions. It includes test fixtures and documentation alongside the regression tests.
 
 > **Figure 5. Lines added plus removed per pull request, from GitHub. Lewsnetter #54 was stacked on #53 before merge, so only its net 27 + 14 lines are counted.**
 >
@@ -258,9 +258,11 @@ Across all twelve pull requests there are about 2.5 lines of tests and documenta
 
 None of these requires a new infrastructure stack. They are ordinary Active Record, Active Job, and authorization habits applied where AI makes mistakes louder and more expensive. If you run a Rails app with background workflows or AI integrations that need this kind of hardening, my [open-source record](https://www.wangyaodi.com/oss) has the full history and my [Rails maintenance](https://www.wangyaodi.com/rails-maintenance) page explains how I work with teams.
 
+For a job that parks until a person answers, see [what to recheck when an agent resumes after approval](https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval).
+
 ## Limits worth knowing
 
-**In short:** Leases prevent ordinary duplicate calls, not true exactly-once remote execution. A worker that crashes right after a provider responds will still be retried after expiry, and provider-hosted MCP tools never pass through your Rails process.
+**In short:** A lease suppresses a duplicate while it is valid. After expiry, two workers can reach the provider even though only the current owner can store the result. A worker that crashes right after a provider responds will still be retried after expiry, and provider-hosted MCP tools never pass through your Rails process.
 
 - **Not exactly-once remote calls:** In ActiveAgent #614 and #715, a 30-minute lease stops overlapping deliveries, but a provider call exceeding 30 minutes, or a worker dying after the provider answers and before the database write, can still lead to a second call on redelivery.
 - **Mid-execution worker death on simple claims:** ActiveAgent #664 and #713 leave a run in `running` if the worker dies after claiming it; recovering stuck runs needs a separate lease or heartbeat sweeper.
@@ -301,7 +303,8 @@ I wrote this post with AI, and every post here says how it was made. All twelve 
 - **Sources:** My twelve merged pull requests across `activeagents/activeagent` and `bborn/lewsnetter` (diffs, tests, and PR descriptions), listed under [References](#references).
 - **Draft:** The article text, inline SVG diagrams, bar chart, and share cards, drafted with Antigravity from the fetched GitHub diffs and PR descriptions.
 - **Checks:** Every PR number, merge date, file path, code snippet, and line count verified directly against the GitHub API on 25 November 2026 (including subtracting #53's stacked commit from #54's diff).
-- **Review:** Read and approved by me before publishing.
+- **Original publication:** Reviewed and approved for publication by Andy Wang.
+- **Revision:** 1 December 2026. Scoped the opening claim to the selected PRs and clarified what the lease diagram and line counts measure.
 - **Corrections:** 26 November 2026: the merge window starts on 29 September. Two Lewsnetter pull requests merged late on 24 November UTC bring the total to 62, including 30 in ActiveAgent and 32 in Lewsnetter. The test-to-code ratio is about 2.5 to 1 here and 4 to 1 in the RubyLLM post, not the same. No pull request tested MySQL, so the post no longer says the claims work there. An unsourced sentence about how specific queue backends redeliver jobs is gone, and #61, #672 and #54 are described more precisely. Rechecked against the pull requests and my open-source record with Claude Code.
 
 If you find a mistake, tell me on X and I'll fix it here.

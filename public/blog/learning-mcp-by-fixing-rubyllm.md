@@ -23,9 +23,9 @@ The client is the MCP support in [RubyLLM](https://rubyllm.com/), the Ruby libra
 
 This post walks through them in the order you meet the parts of MCP: what a client does, how it connects, how it authorizes, and what it does when a server is down. For each bug: what MCP expects, what went wrong, the fix, and why it matters. If you only have a minute, this image is the whole post:
 
-![Summary of the post. Sessions, #1401: two requests saw the same session end and both opened a new one; the fix opens a new session only if the ended one is still current. Lesson: compare identity, not presence. stdio, #1402 to #1404: a restarted process kept the first token; the fix reads env each time the process starts. Lesson: read values when the thing that uses them starts. OAuth, #1425, #1426, #1432 and #1578: a refresh could write credentials back after a disconnect; every write now takes the same per-key lock and re-reads inside it. Lesson: a lock is about order. Outages, #1577: one tenant's broken proxy hid tools from every tenant; the backoff is now keyed on the URL plus connection settings. Lesson: key on everything that changes the outcome. 9 pull requests, all merged, 130 lines of library code, 534 lines of tests and docs.](https://www.wangyaodi.com/assets/blog/learning-mcp-by-fixing-rubyllm/summary.jpg)
+![Summary of the post. Sessions, #1401: two requests saw the same session end and both opened a new one; the fix opens a new session only if the ended one is still current. Lesson: compare identity, not presence. stdio, #1402 to #1404: a restarted process kept the first token; the fix reads env each time the process starts. Lesson: read values when the thing that uses them starts. OAuth, #1425, #1426, #1432 and #1578: a refresh could write credentials back after a disconnect; refresh and disconnect take the same per-key lock, and refresh re-reads the store inside it. Lesson: a lock is about order. Outages, #1577: a failed proxy route hid tools from a healthy route to the same URL in the same process; the backoff is now keyed on the URL plus connection settings. Lesson: key on everything that changes the outcome. 9 pull requests, all merged, 130 lines of library code, 534 lines of tests and docs.](https://www.wangyaodi.com/assets/blog/learning-mcp-by-fixing-rubyllm/summary.jpg?v=2)
 
-*The post in one image. [Open it full size](https://www.wangyaodi.com/assets/blog/learning-mcp-by-fixing-rubyllm/summary.jpg) to save or share it.*
+*The post in one image. [Open it full size](https://www.wangyaodi.com/assets/blog/learning-mcp-by-fixing-rubyllm/summary.jpg?v=2) to save or share it.*
 
 ## MCP in one picture
 
@@ -35,9 +35,9 @@ MCP connects an application that uses a language model to the outside systems th
 - The **client** is the piece inside the host that speaks MCP. Here, `RubyLLM::MCP`.
 - The **server** offers capabilities: **tools** the model can call (`tools/list`, `tools/call`), **resources** it can read by URI, and **prompts**, which are message templates. A server can be a remote service like Linear or GitHub, or a local program.
 
-Every message is JSON-RPC. It travels over one of two **transports**: Streamable HTTP for a remote server, or stdio for a local one, where the client starts the server as a child process and writes JSON to its stdin. Remote servers usually need **authorization**, which in MCP means OAuth with PKCE.
+MCP messages use JSON-RPC. The two standard transports are Streamable HTTP and stdio. Over stdio the client starts a child process and exchanges messages on its standard input and output. The [MCP authorization specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) describes an optional OAuth flow for protected HTTP servers. A stdio server that needs credentials normally receives them through its environment.
 
-**In short:** Your app (the host) uses an MCP client to reach servers that offer tools, resources and prompts, over Streamable HTTP or stdio, usually with OAuth. The fixes landed in four parts of the client:
+**In short:** Your app (the host) uses an MCP client to reach servers that offer tools, resources and prompts, over Streamable HTTP or stdio. A protected HTTP server can use OAuth. The fixes landed in four parts of the client:
 
 > **Figure 1. The parts of an MCP client, and where each pull request landed.**
 >
@@ -63,11 +63,11 @@ Four lines describe the server. Behind them the client finds the protocol versio
 
 ## One client, two generations of the protocol
 
-One detail matters for the first fix. RubyLLM speaks the **2026-07-28** revision of MCP. It starts with a `server/discover` request; a server on that revision answers with the versions it supports, and there is no session to set up. A server from an older revision (2024-11-05 to 2025-11-25) gets the old handshake instead: `initialize`, then `notifications/initialized`.
+The [RubyLLM 2.2.0 client](https://github.com/crmne/ruby_llm/blob/v2.2.0/lib/ruby_llm/mcp/client.rb) supports the [2026-07-28 revision of MCP](https://modelcontextprotocol.io/specification/2026-07-28). It starts with a `server/discover` request; a server on that revision answers with the versions it supports, and there is no session to set up. A server from an older revision (2024-11-05 to 2025-11-25) gets the old handshake instead: `initialize`, then `notifications/initialized`.
 
-**In short:** RubyLLM speaks the 2026-07-28 revision, which has no sessions. Older servers still use the initialize handshake and a session that can end, so the client has to notice and start a new one.
+**In short:** RubyLLM speaks the 2026-07-28 revision, which has no sessions. Earlier revisions use the initialize handshake. If an older HTTP server issues a session ID and later expires it, the client must initialize again.
 
-Those older servers keep a **session**. Over HTTP, the server hands out an `Mcp-Session-Id` header and answers `404` once that session is gone. Over stdio, the session lives as long as the server process. When a session ends, the client must notice, run the handshake again and retry. Most MCP servers in use today are still on the older revisions, so this path runs constantly.
+Under the [November 2025 Streamable HTTP rules](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#session-management), a server can issue an `Mcp-Session-Id` during initialization. After terminating that session, it returns HTTP 404 for requests carrying the old ID. RubyLLM then initializes again and retries. For stdio, RubyLLM tracks the child process instead. The race in #1401 concerns overlapping requests that both observed the same session end.
 
 ## Sessions: one new session per ended session (#1401)
 
@@ -291,7 +291,7 @@ When an MCP server can't be reached, RubyLLM doesn't stop the chat. The turn goe
 
 But each MCP object connects through its own `RubyLLM.context`, with its own proxy, TLS options, Faraday adapter and timeout. If tenant A's context goes through a proxy that is down, A's failure marked the URL as down, and tenant B, who reaches the same URL directly, lost its tools too.
 
-**In short:** One tenant's broken proxy hid a server's tools from every tenant on the same URL. #1577 keys the backoff on the URL plus the context's proxy, TLS options, adapter and timeout.
+**In short:** A failed proxy route hid tools from a healthy direct connection to the same URL in the same process. #1577 keys the backoff on the URL plus the context's proxy, TLS options, adapter and timeout.
 
 > **Figure 8. #1577. One tenant's broken proxy should only sideline its own route.**
 >
@@ -327,11 +327,11 @@ This isolates connection routes, not users. Two users whose contexts share the s
 
 ## The fix is the small part
 
-Every one of these fixes is short. Most of each pull request is the test that proves the bug exists and stays fixed:
+The chart counts additions and deletions in the nine PR diffs. Of 664 changed lines, 130 were in the library and 534 in tests or documentation. A replacement counts as a deletion and an addition. The total measures the size of the diffs, not time spent.
 
-**In short:** Most of each pull request is tests: 130 lines of library code against 534 of tests and docs. Each fix started with a reproduction through the public API and a spec that fails on `main`.
+**In short:** Across nine PRs, about 80% of changed lines were in tests or documentation. #1403 adds test coverage and #1404 changes only a documentation example.
 
-> **Figure 9. Lines added plus removed in each pull request, from GitHub. About four of every five are tests.**
+> **Figure 9. Lines added plus removed in each pull request, from GitHub. Tests and documentation together account for 534 of 664 changed lines.**
 >
 > Lines changed per pull request, library code against tests and docs.
 >
@@ -349,7 +349,7 @@ Every one of these fixes is short. Most of each pull request is the test that pr
 | #1577 | Outage keys | 11 | 72 | Merged |
 | #1578 | Forgotten token | 2 | 13 | Merged |
 
-That ratio is the method, and it's where most of the learning happened. Each pull request followed the same steps:
+For a runtime bug, these are the steps I found most useful:
 
 1. **Reproduce through the public API.** A short script on `main` that shows the bug the way an app would meet it: three sessions instead of two, `token-v1` twice, `authorized_after_deauthorize: true`.
 2. **Write specs that fail on `main`.** For races, the threads are lined up with `Queue`s and `Thread#stop?`, never with `sleep`, so the bad order happens every run.
@@ -384,7 +384,7 @@ None of these is specific to MCP. They're the same lessons a Rails app teaches y
 
 ## A reading path through the source
 
-**In short:** Read five files in order, each next to its pull requests: `mcp.rb`, `client.rb`, `http.rb` and `stdio.rb`, `oauth.rb`, then `outages.rb`.
+**In short:** Read the source in five steps, each next to its pull requests: `mcp.rb`, `client.rb`, `http.rb` and `stdio.rb`, `oauth.rb`, then `outages.rb`.
 
 If you want to learn MCP the same way, read RubyLLM's MCP code in this order, with each pull request's diff and specs open next to it:
 
@@ -430,7 +430,8 @@ I wrote this post with AI, and every post here says how it was made. The work be
 - **Study notes:** A first study guide to the pull requests, made with ChatGPT.
 - **Draft:** The text, diagrams, chart and images, drafted with Claude Code.
 - **Checks:** Every code sample, number and pull request state checked against GitHub on 9 November 2026; the follow-ups and the 2.2.0 release on 11 November 2026.
-- **Review:** Read and approved by me before publishing.
+- **Original publication:** Reviewed and approved for publication by Andy Wang.
+- **Revision:** 1 December 2026. Clarified optional HTTP sessions and authorization. Corrected the test and documentation labels in Figure 9 and distinguished the documentation-only change from the runtime fixes.
 - **Updated:** 9 November 2026: #1577 and #1578 were merged after the post went out, so their status, the counts and the summary image now say so. 11 November 2026: added #1616 and #1617, two follow-ups merged on 10 November, and noted that all of them shipped in RubyLLM 2.2.0.
 
 If you find a mistake, tell me on X and I'll fix it here.

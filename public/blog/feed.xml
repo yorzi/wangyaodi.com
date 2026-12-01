@@ -5,36 +5,35 @@
   <link href="https://www.wangyaodi.com/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://www.wangyaodi.com/blog/" rel="alternate" type="text/html"/>
   <id>https://www.wangyaodi.com/blog/</id>
-  <updated>2026-12-01T00:00:00+08:00</updated>
+  <updated>2026-12-01T18:49:00+08:00</updated>
   <author>
     <name>Andy Wang</name>
     <uri>https://www.wangyaodi.com/</uri>
   </author>
 
-  <!-- Newest first. For each post, copy an <entry> above the previous one and
-       set <updated> on the feed to the newest post's date. -->
+  <!-- Entries are ordered by publication date. The feed updated time tracks the latest revision. -->
   <entry>
     <title>When an AI agent waits six hours for approval</title>
     <link href="https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval" rel="alternate" type="text/html"/>
     <id>https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval</id>
     <published>2026-12-01T00:00:00+08:00</published>
-    <updated>2026-12-01T00:00:00+08:00</updated>
-    <summary>What happens when a Rails AI agent waits hours for approval? Comparing ActiveAgent, RubyLLM, Lewsnetter, and AG-UI on leases, TTL, and stale intent.</summary>
+    <updated>2026-12-01T18:49:00+08:00</updated>
+    <summary>How Rails agents release a worker during an approval wait and recheck permissions and changed records. Examples from RubyLLM, ActiveAgent and Lewsnetter.</summary>
   </entry>
   <entry>
     <title>Auditing my own site for WCAG 2.2 AA — and what scanners miss</title>
     <link href="https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa" rel="alternate" type="text/html"/>
     <id>https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa</id>
     <published>2026-11-29T00:00:00+08:00</published>
-    <updated>2026-11-29T00:00:00+08:00</updated>
-    <summary>Auditing my site across 10 pages and 3 themes: 5 contrast failures, 6 missing landmarks, keyboard and motion gaps, and the structural checks added to CI.</summary>
+    <updated>2026-12-01T18:49:00+08:00</updated>
+    <summary>A WCAG 2.2 AA audit of 10 pages and 3 themes. Two color edits fixed 5 failing contrast pairs. See what the source checks cover and what needs manual testing.</summary>
   </entry>
   <entry>
     <title>After the demo works: five checks for an AI-built app</title>
     <link href="https://www.wangyaodi.com/blog/after-the-demo-works-five-ways-ai-built-apps-break" rel="alternate" type="text/html"/>
     <id>https://www.wangyaodi.com/blog/after-the-demo-works-five-ways-ai-built-apps-break</id>
     <published>2026-11-27T00:00:00+08:00</published>
-    <updated>2026-11-27T00:00:00+08:00</updated>
+    <updated>2026-12-01T18:49:00+08:00</updated>
     <summary>Five production checks for an AI-built app, drawn from public fixes for duplicate jobs, permissions, external calls, input handling, and error reporting.</summary>
   </entry>
   <entry>
@@ -42,23 +41,23 @@
     <link href="https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering" rel="alternate" type="text/html"/>
     <id>https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering</id>
     <published>2026-11-25T00:00:00Z</published>
-    <updated>2026-11-26T11:13:39Z</updated>
-    <summary>What 12 merged pull requests across ActiveAgent and Lewsnetter taught me about atomic claims, expiring leases, server-side tool approvals, and replayable evals.</summary>
+    <updated>2026-12-01T18:49:00+08:00</updated>
+    <summary>What 12 merged pull requests in ActiveAgent and Lewsnetter taught me about atomic claims, expiring leases, tool approvals, and replayable evals.</summary>
   </entry>
   <entry>
     <title>Future work map: 24 roles for the AI decade</title>
     <link href="https://www.wangyaodi.com/blog/future-work-map-2026-2036" rel="alternate" type="text/html"/>
     <id>https://www.wangyaodi.com/blog/future-work-map-2026-2036</id>
     <published>2026-11-12T00:00:00Z</published>
-    <updated>2026-11-12T00:00:00Z</updated>
-    <summary>A map of AI-era work for 2026–2036: six domains, 24 roles defined by problem, responsibility and proof, five tests for any direction, and a 90-day plan.</summary>
+    <updated>2026-12-01T18:49:00+08:00</updated>
+    <summary>An AI career map for 2026–2036 with 24 proposed roles, five questions about demand and a 90-day pilot. Compare the framework with WEF, BLS and Microsoft data.</summary>
   </entry>
   <entry>
     <title>Learning MCP by fixing it: nine RubyLLM pull requests</title>
     <link href="https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm" rel="alternate" type="text/html"/>
     <id>https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm</id>
     <published>2026-11-09T00:00:00Z</published>
-    <updated>2026-11-11T00:00:00Z</updated>
+    <updated>2026-12-01T18:49:00+08:00</updated>
     <summary>What nine pull requests to RubyLLM's MCP client taught me about the Model Context Protocol: sessions, stdio, OAuth races and outages, with diagrams.</summary>
   </entry>
 </feed>

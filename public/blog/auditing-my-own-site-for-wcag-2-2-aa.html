@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auditing my site for WCAG 2.2 AA — Andy Wang</title>
-<meta name="description" content="Auditing my site across 10 pages and 3 themes: 5 contrast failures, 6 missing landmarks, keyboard and motion gaps, and the structural checks added to CI.">
+<meta name="description" content="A WCAG 2.2 AA audit of 10 pages and 3 themes. Two color edits fixed 5 failing contrast pairs. See what the source checks cover and what needs manual testing.">
 <meta name="author" content="Andy Wang">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa">
@@ -18,17 +18,18 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa">
 <meta property="og:title" content="Auditing my own site for WCAG 2.2 AA — and what scanners miss">
-<meta property="og:description" content="Auditing my site across 10 pages and 3 themes: 5 contrast failures, 6 missing landmarks, keyboard and motion gaps, and the structural checks added to CI.">
+<meta property="og:description" content="A WCAG 2.2 AA audit of 10 pages and 3 themes. Two color edits fixed 5 failing contrast pairs. See what the source checks cover and what needs manual testing.">
 <meta property="og:image" content="https://www.wangyaodi.com/assets/og/blog-auditing-my-own-site-for-wcag-2-2-aa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Auditing my own site for WCAG 2.2 AA: 5 failing contrast pairs across 2 of 3 themes, 6 missing landmarks, keyboard and motion gaps, and a CI gate">
 <meta property="article:published_time" content="2026-11-29">
+<meta property="article:modified_time" content="2026-12-01">
 <meta property="article:author" content="https://www.wangyaodi.com/">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Auditing my own site for WCAG 2.2 AA — and what scanners miss">
-<meta name="twitter:description" content="Auditing my site across 10 pages and 3 themes: 5 contrast failures, 6 missing landmarks, keyboard and motion gaps, and the structural checks added to CI.">
+<meta name="twitter:description" content="A WCAG 2.2 AA audit of 10 pages and 3 themes. Two color edits fixed 5 failing contrast pairs. See what the source checks cover and what needs manual testing.">
 <meta name="twitter:image" content="https://www.wangyaodi.com/assets/og/blog-auditing-my-own-site-for-wcag-2-2-aa.jpg">
 <meta name="twitter:site" content="@yorzi">
 <meta name="twitter:creator" content="@yorzi">
@@ -44,9 +45,9 @@
       "url": "https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa",
       "mainEntityOfPage": "https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa",
       "headline": "Auditing my own site for WCAG 2.2 AA — and what scanners miss",
-      "description": "Auditing my site across 10 pages and 3 themes: 5 contrast failures, 6 missing landmarks, keyboard and motion gaps, and the structural checks added to CI.",
+      "description": "A WCAG 2.2 AA audit of 10 pages and 3 themes. Two color edits fixed 5 failing contrast pairs. See what the source checks cover and what needs manual testing.",
       "datePublished": "2026-11-29",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-01",
       "image": [
         "https://www.wangyaodi.com/assets/og/blog-auditing-my-own-site-for-wcag-2-2-aa.jpg",
         "https://www.wangyaodi.com/assets/blog/auditing-my-own-site-for-wcag-2-2-aa/summary.jpg"
@@ -188,7 +189,7 @@
     </pattern>
   </defs>
 </svg>
-      <p>I offer an <a href="/accessibility">accessibility audit and remediation service</a> on this site. When I actually inspected <code>wangyaodi.com</code> itself against WCAG 2.2 AA—across all 10 HTML pages and all 3 color themes—I found real accessibility bugs on my own front door.</p>
+      <p>I offer an <a href="/accessibility">accessibility audit and remediation service</a> on this site. On 25 November 2026 I reviewed all ten HTML pages that existed on <code>wangyaodi.com</code>, including the 404 page, across three themes. I started with normal-text contrast, then checked the markup and scripts for barriers to keyboard navigation and reading.</p>
 
       <p>Five foreground-and-background color pairs failed the 4.5:1 contrast threshold. Six of ten pages had no <code>&lt;main&gt;</code> landmark. Two pages had no <code>&lt;h1&gt;</code> at all. None had a skip link. The change also introduced a shared <code>:focus-visible</code> style. Scroll-reveal sections stayed invisible without JavaScript and ignored <code>prefers-reduced-motion</code>. And the theme switcher cycled through three themes while showing only two icons and announcing a static label.</p>
 
@@ -221,8 +222,8 @@
       <figure class="diagram" data-brief>
         <div class="canvas">
           <svg viewBox="0 0 760 278" role="img" aria-labelledby="fig1-title fig1-desc">
-            <title id="fig1-title">What automated checks caught vs. what code and keyboard review caught</title>
-            <desc id="fig1-desc">Two columns showing the two audit passes on wangyaodi.com. Pass 1 (Automated math and DOM checks) caught 5 failing contrast pairs across Paper and Terminal themes, 6 pages missing a main landmark, and 2 pages with zero h1 headings. Pass 2 (Code, keyboard, and preference review) found missing skip links, reliance on default focus indicators, scroll-reveal content hidden without JS or reduced-motion support, a 3-theme toggle with 2 icons and a static label, and late theme selection.</desc>
+            <title id="fig1-title">Contrast and markup checks alongside a source review of keyboard and theme controls</title>
+            <desc id="fig1-desc">Two columns showing the two audit passes on wangyaodi.com. Pass 1 (Automated math and DOM checks) caught 5 failing contrast pairs across Paper and Terminal themes, 6 pages missing a main landmark, and 2 pages with zero h1 headings. Pass 2 (Source review of keyboard controls and preferences) found missing skip links, reliance on default focus indicators, scroll-reveal content hidden without JS or reduced-motion support, a 3-theme toggle with 2 icons and a static label, and late theme selection.</desc>
 
             <rect class="box" x="14" y="14" width="352" height="250" rx="8"/>
             <text class="t-label" x="30" y="38">PASS 1 · MATH &amp; DOM CHECKS</text>
@@ -270,7 +271,7 @@
 
       <h3 id="muted-text">1. Five failing contrast pairs hidden behind two muted tokens</h3>
 
-      <p>This site ships three themes—<code>paper</code> (light), <code>ink</code> (dark warm), and <code>terminal</code> (dark green)—each defining four foreground tokens (<code>--ink</code>, <code>--ink-soft</code>, <code>--ink-mute</code>, <code>--accent</code>) rendered on three background surfaces (<code>--bg</code>, <code>--bg-soft</code>, <code>--card</code>). The matrix uses plain token values from that revision. That is 36 foreground-on-background combinations to verify against WCAG 2.2 SC 1.4.3 (<code>4.5:1</code> minimum for normal text).</p>
+      <p>This site ships three themes—<code>paper</code> (light), <code>ink</code> (dark warm), and <code>terminal</code> (dark green)—each defining four foreground tokens (<code>--ink</code>, <code>--ink-soft</code>, <code>--ink-mute</code>, <code>--accent</code>) rendered on three background surfaces (<code>--bg</code>, <code>--bg-soft</code>, <code>--card</code>). The matrix uses plain token values from that revision. The pass/fail decision uses the unrounded ratio. For example, 4.499:1 falls below the normal-text threshold even if displayed as 4.50:1. That is 36 foreground-on-background combinations to verify against WCAG 2.2 SC 1.4.3 (<code>4.5:1</code> minimum for normal text).</p>
 
       <p>Running the W3C relative luminance formula across all 36 pairs showed that primary body copy, secondary copy, and accent links passed on all three tested surfaces in each theme. Every single failure came from <code>--ink-mute</code>—the token used for timestamps, metadata labels, eyebrows, and table hints:</p>
 
@@ -295,9 +296,9 @@
             <title id="fig2-title">WCAG 2.2 AA contrast ratios for muted text tokens before and after commit 4ada289</title>
             <desc id="fig2-desc">Horizontal grouped bar chart comparing contrast ratios before and after commit 4ada289 against the 4.5 to 1 WCAG 2.2 AA threshold. Paper on --bg moved from 3.29 to 5.60; Paper on --bg-soft from 3.00 to 5.12; Paper on --card from 3.49 to 5.95; Terminal on --bg-soft from 4.36 to 5.83; Terminal on --card from 4.41 to 5.89; Terminal on --bg from 4.70 to 6.28. All six pairs now exceed 4.5 to 1.</desc>
 
-            <!-- Scale: x=220 is 0:1, x=690 is 7.0:1 -> 67.14px per ratio unit. 4.5:1 is at x=220 + 4.5*67.14 = 522.1 -->
+            <!-- Bar origin is zero; 1:1 (identical colors) is at x=287, x=690 is 7.0:1 -> 67.14px per ratio unit. 4.5:1 is at x=220 + 4.5*67.14 = 522.1 -->
             <text class="t-label" x="20" y="24">MUTED TEXT / SURFACE</text>
-            <text class="t-label" x="220" y="24">0:1</text>
+            <text class="t-label" x="287" y="24" text-anchor="middle">1:1</text>
             <text class="t-label t-mid" x="421" y="24">3:1</text>
             <text class="t-label t-mid t-accent" x="522" y="24">4.5:1 AA</text>
             <text class="t-label t-end" x="690" y="24">7:1</text>
@@ -388,7 +389,7 @@
             </tbody>
           </table>
         </details>
-        <figcaption>Figure 2. Two token edits eliminated all five contrast failures across the site's light and dark palettes in the tested solid-color palette.</figcaption>
+        <figcaption>Figure 2. Before and after the two token edits. Five of these six pairs failed initially. Terminal text on the page background already passed at 4.70:1.</figcaption>
       </figure>
 
       <p>Notice one subtle lesson from the Terminal row: testing only against <code>--bg</code> would have marked <code>#6a8a78</code> as passing (4.70:1), completely missing that the exact same token failed inside cards (4.41:1) and tinted sections (4.36:1). Always check every text token against every surface token it can sit on.</p>
@@ -583,7 +584,7 @@ if 'class="skip-link"' not in source:
         <thead><tr><th>WCAG 2.2 criterion</th><th>Observation before the change</th><th>What changed (<code>4ada289</code>)</th></tr></thead>
         <tbody>
           <tr><td><strong>1.4.3 Contrast (Minimum)</strong></td><td>5 of 36 theme token pairs scored <code>3.00:1</code>–<code>4.41:1</code></td><td>Updated Paper <code>--ink-mute</code> to <code>#5f5f68</code> and Terminal <code>--ink-mute</code> to <code>#7ea18d</code>; all 36 pairs passed, with a minimum of 4.72:1 rounded</td></tr>
-          <tr><td><strong>1.3.1 Info and Relationships</strong></td><td>6 pages lacked <code>&lt;main&gt;</code>; <code>oss.html</code> and <code>products.html</code> had zero <code>&lt;h1&gt;</code></td><td>Added <code>&lt;main id="main"&gt;</code> across all 10 pages + template; promoted page titles to <code>&lt;h1&gt;</code>; enforced in <code>bin/check-site</code></td></tr>
+          <tr><td><strong>1.3.1 Info and Relationships</strong></td><td>6 pages lacked <code>&lt;main&gt;</code>; <code>oss.html</code> and <code>products.html</code> had zero <code>&lt;h1&gt;</code></td><td>All 10 pages and the template ended with <code>&lt;main id="main"&gt;</code>; promoted page titles to <code>&lt;h1&gt;</code>; enforced in <code>bin/check-site</code></td></tr>
           <tr><td><strong>2.4.1 Bypass Blocks</strong></td><td>No skip link on any page</td><td>Added <code>Skip to main content</code> (<code>.skip-link</code>) targeting <code>#main</code> on every page; enforced in <code>bin/check-site</code></td></tr>
           <tr><td><strong>2.4.7 Focus Visible</strong></td><td>Focus styling relied on browser defaults</td><td>Added consistent <code>2px solid var(--accent)</code> <code>:focus-visible</code> outline with <code>3px</code> offset</td></tr>
           <tr><td><strong>4.1.2 Name, Role, Value</strong></td><td>3-theme button had 2 icons and static accessible name</td><td>Added Terminal <code>&gt;_</code> icon and dynamic <code>aria-label</code> / <code>title</code> announcing current and next theme</td></tr>
@@ -593,7 +594,7 @@ if 'class="skip-link"' not in source:
 
       <h2 id="limits">Limits worth knowing — and what isn't done yet</h2>
 
-      <p>The historical commit records source changes. The checks below still matter on the rendered site.</p>
+      <p>The table maps changes to relevant criteria. A missing <code>&lt;h1&gt;</code>, an absent skip link or reliance on browser focus styles does not, by itself, establish a WCAG failure. Inspect the actual heading relationships, available bypass mechanisms and visible keyboard focus on the rendered page.</p>
 
       <p class="brief-only">This pass covered contrast math, DOM semantics, CSS/JS keyboard and motion guards, and CI checks. It is not a compliance certificate, legal sign-off, or a substitute for manual VoiceOver/NVDA screen-reader and 200% zoom testing.</p>
 
@@ -607,7 +608,7 @@ if 'class="skip-link"' not in source:
 
       <ol>
         <li><strong>Keyboard-only walkthrough:</strong> Put the mouse aside. Press Tab from the address bar, activate the skip link, tab through every interactive control (links, toggles, disclosure summaries, copy buttons), and verify focus is always visible and never trapped.</li>
-        <li><strong>200% zoom and 320px reflow:</strong> Zoom the browser to 200% and check narrow mobile width to make sure no navigation item, table, or SVG diagram forces awkward page clipping.</li>
+        <li><strong>Text resizing and reflow:</strong> For <a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html">SC 1.4.4</a>, enlarge text to 200% and check that you can still read the content and use the controls. Separately, for <a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">SC 1.4.10</a>, test a vertically scrolling page at 320 CSS pixels wide (equivalent to a 1280-pixel viewport at 400% zoom). A diagram or data table that needs two dimensions can scroll within its own region. The surrounding text should reflow.</li>
         <li><strong>Screen-reader spot check:</strong> Turn on VoiceOver (macOS) or NVDA (Windows), jump by landmarks (<code>main</code>, <code>nav</code>), walk the heading outline (<code>h1</code> → <code>h2</code> → <code>h3</code>), and activate stateful buttons like the theme toggle or Full/Brief switch to confirm the spoken state matches what changed visually.</li>
       </ol>
 
@@ -650,7 +651,8 @@ if 'class="skip-link"' not in source:
         <dt>Sources</dt><dd>My own audit and diff of <code>wangyaodi.com</code> in commit <a href="https://github.com/yorzi/wangyaodi.com/commit/4ada289a021349f79caecc00ad0029f2d7eba41d">4ada289</a> (25 November 2026), W3C WCAG 2.2 specifications, and the site's <code>bin/check-site</code> script.</dd>
         <dt>Draft</dt><dd>The article text, inline SVG figures, WCAG mapping table, and share cards, drafted with Antigravity from the exact diff and luminance calculations.</dd>
         <dt>Checks</dt><dd>On 27 November 2026 Codex compared both Git trees, recalculated 36 solid-token ratios per revision without rounding before comparison, and checked the criteria against WCAG 2.2.</dd>
-        <dt>Review</dt><dd>Reviewed and approved for publication by Andy Wang.</dd>
+        <dt>Original publication</dt><dd>Reviewed and approved for publication by Andy Wang.</dd>
+        <dt>Revision</dt><dd>1 December 2026. Recomputed the 36 solid-color pairs from the historical commit and its parent. Clarified the contrast axis, use of unrounded ratios, and separate W3C checks for text resizing and reflow.</dd>
       </dl>
 
       <p>If you spot an accessibility issue on this site—especially with a screen reader or keyboard setup I haven't tested yet—tell me on X and I will fix it.</p>

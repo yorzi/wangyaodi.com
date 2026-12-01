@@ -10,7 +10,7 @@ This is the Markdown copy of the post, for AI tools and agents. The web page has
 
 ---
 
-I offer an [accessibility audit and remediation service](https://www.wangyaodi.com/accessibility) on this site. When I actually inspected `wangyaodi.com` itself against WCAG 2.2 AA—across all 10 HTML pages and all 3 color themes—I found real accessibility bugs on my own front door.
+I offer an [accessibility audit and remediation service](https://www.wangyaodi.com/accessibility) on this site. On 25 November 2026 I reviewed all ten HTML pages that existed on `wangyaodi.com`, including the 404 page, across three themes. I started with normal-text contrast, then checked the markup and scripts for barriers to keyboard navigation and reading.
 
 Five foreground-and-background color pairs failed the 4.5:1 contrast threshold. Six of ten pages had no `<main>` landmark. Two pages had no `<h1>` at all. None had a skip link. The change also introduced a shared `:focus-visible` style. Scroll-reveal sections stayed invisible without JavaScript and ignored `prefers-reduced-motion`. And the theme switcher cycled through three themes while showing only two icons and announcing a static label.
 
@@ -37,9 +37,9 @@ I started with two things I could count from the source: contrast between solid 
 
 > **Figure 1. Both passes were necessary: contrast math and DOM checks found broken tokens and landmarks, while inspecting keyboard, motion, and control state found the usability gaps.**
 >
-> What automated checks caught vs. what code and keyboard review caught.
+> Contrast and markup checks alongside a source review of keyboard and theme controls.
 >
-> Two columns showing the two audit passes on wangyaodi.com. Pass 1 (Automated math and DOM checks) caught 5 failing contrast pairs across Paper and Terminal themes, 6 pages missing a main landmark, and 2 pages with zero h1 headings. Pass 2 (Code, keyboard, and preference review) found missing skip links, reliance on default focus indicators, scroll-reveal content hidden without JS or reduced-motion support, a 3-theme toggle with 2 icons and a static label, and late theme selection.
+> Two columns showing the two audit passes on wangyaodi.com. Pass 1 (Automated math and DOM checks) caught 5 failing contrast pairs across Paper and Terminal themes, 6 pages missing a main landmark, and 2 pages with zero h1 headings. Pass 2 (Source review of keyboard controls and preferences) found missing skip links, reliance on default focus indicators, scroll-reveal content hidden without JS or reduced-motion support, a 3-theme toggle with 2 icons and a static label, and late theme selection.
 
 The Terminal theme illustrates the sampling problem. Even within that theme, muted text passes on the page background and fails on the old card color. A passing measurement on the homepage tells you little about text inside that card.
 
@@ -47,7 +47,7 @@ The Terminal theme illustrates the sampling problem. Even within that theme, mut
 
 ### 1. Five failing contrast pairs hidden behind two muted tokens
 
-This site ships three themes—`paper` (light), `ink` (dark warm), and `terminal` (dark green)—each defining four foreground tokens (`--ink`, `--ink-soft`, `--ink-mute`, `--accent`) rendered on three background surfaces (`--bg`, `--bg-soft`, `--card`). The matrix uses plain token values from that revision. That is 36 foreground-on-background combinations to verify against WCAG 2.2 SC 1.4.3 (`4.5:1` minimum for normal text).
+This site ships three themes—`paper` (light), `ink` (dark warm), and `terminal` (dark green)—each defining four foreground tokens (`--ink`, `--ink-soft`, `--ink-mute`, `--accent`) rendered on three background surfaces (`--bg`, `--bg-soft`, `--card`). The matrix uses plain token values from that revision. The pass/fail decision uses the unrounded ratio. For example, 4.499:1 falls below the normal-text threshold even if displayed as 4.50:1. That is 36 foreground-on-background combinations to verify against WCAG 2.2 SC 1.4.3 (`4.5:1` minimum for normal text).
 
 Running the W3C relative luminance formula across all 36 pairs showed that primary body copy, secondary copy, and accent links passed on all three tested surfaces in each theme. Every single failure came from `--ink-mute`—the token used for timestamps, metadata labels, eyebrows, and table hints:
 
@@ -59,7 +59,7 @@ Fixing all five failures took changing exactly two hex values across the stylesh
 
 **In short:** Darkening Paper's `--ink-mute` from `#84848d` to `#5f5f68` and brightening Terminal's from `#6a8a78` to `#7ea18d` took the site from 31/36 passing contrast pairs to 36/36 (lowest changed pair rounds to 5.12:1).
 
-> **Figure 2. Two token edits eliminated all five contrast failures across the site's light and dark palettes in the tested solid-color palette.**
+> **Figure 2. Before and after the two token edits. Five of these six pairs failed initially. Terminal text on the page background already passed at 4.70:1.**
 >
 > WCAG 2.2 AA contrast ratios for muted text tokens before and after commit 4ada289.
 >
@@ -199,7 +199,7 @@ These six lines inspect HTML source for the site’s conventions. The existing f
 | WCAG 2.2 criterion | Observation before the change | What changed (`4ada289`) |
 |---|---|---|
 | **1.4.3 Contrast (Minimum)** | 5 of 36 theme token pairs scored `3.00:1`–`4.41:1` | Updated Paper `--ink-mute` to `#5f5f68` and Terminal `--ink-mute` to `#7ea18d`; all 36 pairs passed, with a minimum of 4.72:1 rounded |
-| **1.3.1 Info and Relationships** | 6 pages lacked `<main>`; `oss.html` and `products.html` had zero `<h1>` | Added `<main id="main">` across all 10 pages + template; promoted page titles to `<h1>`; enforced in `bin/check-site` |
+| **1.3.1 Info and Relationships** | 6 pages lacked `<main>`; `oss.html` and `products.html` had zero `<h1>` | All 10 pages and the template ended with `<main id="main">`; promoted page titles to `<h1>`; enforced in `bin/check-site` |
 | **2.4.1 Bypass Blocks** | No skip link on any page | Added `Skip to main content` (`.skip-link`) targeting `#main` on every page; enforced in `bin/check-site` |
 | **2.4.7 Focus Visible** | Focus styling relied on browser defaults | Added consistent `2px solid var(--accent)` `:focus-visible` outline with `3px` offset |
 | **4.1.2 Name, Role, Value** | 3-theme button had 2 icons and static accessible name | Added Terminal `>_` icon and dynamic `aria-label` / `title` announcing current and next theme |
@@ -207,7 +207,7 @@ These six lines inspect HTML source for the site’s conventions. The existing f
 
 ## Limits worth knowing — and what isn't done yet
 
-The historical commit records source changes. The checks below still matter on the rendered site.
+The table maps changes to relevant criteria. A missing `<h1>`, an absent skip link or reliance on browser focus styles does not, by itself, establish a WCAG failure. Inspect the actual heading relationships, available bypass mechanisms and visible keyboard focus on the rendered page.
 
 **In short:** This pass covered contrast math, DOM semantics, CSS/JS keyboard and motion guards, and CI checks. It is not a compliance certificate, legal sign-off, or a substitute for manual VoiceOver/NVDA screen-reader and 200% zoom testing.
 
@@ -218,7 +218,7 @@ The historical commit records source changes. The checks below still matter on t
 If you are running this same pass on your own site today, here is the 15-minute manual check to run right after fixing your code:
 
 1. **Keyboard-only walkthrough:** Put the mouse aside. Press Tab from the address bar, activate the skip link, tab through every interactive control (links, toggles, disclosure summaries, copy buttons), and verify focus is always visible and never trapped.
-2. **200% zoom and 320px reflow:** Zoom the browser to 200% and check narrow mobile width to make sure no navigation item, table, or SVG diagram forces awkward page clipping.
+2. **Text resizing and reflow:** For [SC 1.4.4](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), enlarge text to 200% and check that you can still read the content and use the controls. Separately, for [SC 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), test a vertically scrolling page at 320 CSS pixels wide (equivalent to a 1280-pixel viewport at 400% zoom). A diagram or data table that needs two dimensions can scroll within its own region. The surrounding text should reflow.
 3. **Screen-reader spot check:** Turn on VoiceOver (macOS) or NVDA (Windows), jump by landmarks (`main`, `nav`), walk the heading outline (`h1` → `h2` → `h3`), and activate stateful buttons like the theme toggle or Full/Brief switch to confirm the spoken state matches what changed visually.
 
 That exact split—practical code-level fixes, concrete WCAG 2.2 AA references, regression tests in your repo, and clear boundaries about what is and isn't tested—is how I run [web accessibility audits](https://www.wangyaodi.com/accessibility) for Rails and web teams.
@@ -256,7 +256,8 @@ I wrote this post with AI, and every post here says how it was made:
 - **Sources:** My own audit and diff of `wangyaodi.com` in commit [4ada289](https://github.com/yorzi/wangyaodi.com/commit/4ada289a021349f79caecc00ad0029f2d7eba41d) (25 November 2026), W3C WCAG 2.2 specifications, and the site's `bin/check-site` script.
 - **Draft:** The article text, inline SVG figures, WCAG mapping table, and share cards, drafted with Antigravity from the exact diff and luminance calculations.
 - **Checks:** On 27 November 2026 Codex compared both Git trees, recalculated 36 solid-token ratios per revision without rounding before comparison, and checked the criteria against WCAG 2.2.
-- **Review:** Reviewed and approved for publication by Andy Wang.
+- **Original publication:** Reviewed and approved for publication by Andy Wang.
+- **Revision:** 1 December 2026. Recomputed the 36 solid-color pairs from the historical commit and its parent. Clarified the contrast axis, use of unrounded ratios, and separate W3C checks for text resizing and reflow.
 
 If you spot an accessibility issue on this site—especially with a screen reader or keyboard setup I haven't tested yet—tell me on X and I will fix it.
 

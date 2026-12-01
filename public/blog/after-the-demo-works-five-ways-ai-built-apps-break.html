@@ -24,6 +24,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="After the demo works: five checks for an AI-built app">
 <meta property="article:published_time" content="2026-11-27">
+<meta property="article:modified_time" content="2026-12-01">
 <meta property="article:author" content="https://www.wangyaodi.com/">
 
 <meta name="twitter:card" content="summary_large_image">
@@ -46,7 +47,7 @@
       "headline": "After the demo works: five checks for an AI-built app",
       "description": "Five production checks for an AI-built app, drawn from public fixes for duplicate jobs, permissions, external calls, input handling, and error reporting.",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-01",
       "image": [
         "https://www.wangyaodi.com/assets/og/blog-after-the-demo-works-five-ways-ai-built-apps-break.jpg",
         "https://www.wangyaodi.com/assets/blog/after-the-demo-works-five-ways-ai-built-apps-break/summary.jpg"
@@ -202,17 +203,17 @@
         <figcaption>The post in one image. <a href="/assets/blog/after-the-demo-works-five-ways-ai-built-apps-break/summary.jpg">Open it full size</a> to save or share it.</figcaption>
       </figure>
 
-      <h2 id="happy-path-bias">Why a passing demo hides five specific faults</h2>
+      <h2 id="happy-path-bias">What a successful checkout leaves untested</h2>
 
       <p>Take an order that should grant one month of access. A passing demo shows that one payment can create an entitlement. Deliver the same event twice to a test handler, then count entitlements and queued notifications. Checking only for a successful HTTP response misses both duplicates.</p>
 
-      <p class="brief-only">Demos test one user, one click, and one clean network response. All five production faults sit right outside that happy path.</p>
+      <p class="brief-only">A checkout can return success twice. Replay one event and count what the user actually received.</p>
 
       <figure class="diagram">
         <div class="canvas">
           <svg viewBox="0 0 820 276" role="img" aria-labelledby="fig-five-title fig-five-desc">
             <title id="fig-five-title">Five production checks for an AI-built app</title>
-            <desc id="fig-five-desc">Five review areas group examples from public pull requests. 1, Webhooks and jobs: duplicate deliveries run twice. 2, Auth and tenant checks: hidden in UI or prompt instead of enforced on the server. 3, External APIs and AI calls: no timeout, cancellation, or route isolation. 4, Inputs and dependencies: edge values and overdue upgrades break deploys. 5, Tests and error tracking: silent rescues hide failures and fixes cause regressions.</desc>
+            <desc id="fig-five-desc">Five independent checks with example PRs: duplicate delivery (#61, #664), server-side permissions and tenant assignment (#35, #97), external calls and route isolation (#1577, #1729), dependency and input handling (#55, #16718), and missing tool traces (#665).</desc>
 
             <rect class="box" x="8" y="20" width="148" height="236" rx="6"/>
             <text class="t-label" x="20" y="44">01 · Jobs</text>
@@ -224,19 +225,15 @@
             <g class="badge"><rect x="20" y="220" width="60" height="18" rx="9"/><text x="50" y="233">LN #61</text></g>
             <g class="badge"><rect x="86" y="220" width="58" height="18" rx="9"/><text x="115" y="233">AA #664</text></g>
 
-            <path class="line" d="M156,138 H170" marker-end="url(#d-arrow)"/>
-
             <rect class="box" x="174" y="20" width="148" height="236" rx="6"/>
             <text class="t-label" x="186" y="44">02 · Auth</text>
-            <text class="t-head" x="186" y="68">Leaky boundaries</text>
+            <text class="t-head" x="186" y="68">Access checks</text>
             <text class="t-soft" x="186" y="96">UI-only hides</text>
             <text class="t-soft" x="186" y="114">Missing team_id</text>
             <text class="t-soft" x="186" y="132">Unchecked scopes</text>
             <text class="t-soft" x="186" y="150">Prompt guardrails</text>
             <g class="badge"><rect x="186" y="220" width="58" height="18" rx="9"/><text x="215" y="233">LN #35</text></g>
             <g class="badge"><rect x="250" y="220" width="58" height="18" rx="9"/><text x="279" y="233">LN #97</text></g>
-
-            <path class="line" d="M322,138 H336" marker-end="url(#d-arrow)"/>
 
             <rect class="box" x="340" y="20" width="148" height="236" rx="6"/>
             <text class="t-label" x="352" y="44">03 · External</text>
@@ -248,34 +245,30 @@
             <g class="badge"><rect x="352" y="220" width="60" height="18" rx="9"/><text x="382" y="233">RL #1577</text></g>
             <g class="badge"><rect x="418" y="220" width="60" height="18" rx="9"/><text x="448" y="233">RL #1729</text></g>
 
-            <path class="line" d="M488,138 H502" marker-end="url(#d-arrow)"/>
-
             <rect class="box" x="506" y="20" width="148" height="236" rx="6"/>
             <text class="t-label" x="518" y="44">04 · Drift</text>
             <text class="t-head" x="518" y="68">Edge &amp; upgrade</text>
-            <text class="t-soft" x="518" y="96">Stale advisories</text>
+            <text class="t-soft" x="518" y="96">Flagged packages</text>
             <text class="t-soft" x="518" y="114">NaN / Infinity</text>
             <text class="t-soft" x="518" y="132">Fragile deploys</text>
             <text class="t-soft" x="518" y="150">Broken imports</text>
             <g class="badge"><rect x="518" y="220" width="58" height="18" rx="9"/><text x="547" y="233">LN #55</text></g>
             <g class="badge"><rect x="582" y="220" width="62" height="18" rx="9"/><text x="613" y="233">CW #16718</text></g>
 
-            <path class="line" d="M654,138 H668" marker-end="url(#d-arrow)"/>
-
             <rect class="box-accent" x="672" y="20" width="140" height="236" rx="6"/>
-            <text class="t-label" x="684" y="44">05 · Blindness</text>
-            <text class="t-head" x="684" y="68">No safety net</text>
-            <text class="t-soft" x="684" y="96">Swallowed errors</text>
-            <text class="t-soft" x="684" y="114">No error tracker</text>
+            <text class="t-label" x="684" y="44">05 · Tracing</text>
+            <text class="t-head" x="684" y="68">Missing traces</text>
+            <text class="t-soft" x="684" y="96">Unreported errors</text>
+            <text class="t-soft" x="684" y="114">Missing tool calls</text>
             <text class="t-soft" x="684" y="132">No regression test</text>
             <text class="t-soft" x="684" y="150">Fix breaks sibling</text>
             <g class="badge"><rect x="684" y="220" width="60" height="18" rx="9"/><text x="714" y="233">AA #665</text></g>
           </svg>
         </div>
-        <figcaption>Figure 1. Five places to inspect. The PR numbers give a worked example in each area.</figcaption>
+        <figcaption>Figure 1. Five independent checks. The badges point to examples from Lewsnetter (LN), ActiveAgent (AA), RubyLLM (RL), and Chatwoot (CW).</figcaption>
       </figure>
 
-      <h2 id="failure-1-idempotency">1. Webhooks, payments, and background jobs have no idempotency</h2>
+      <h2 id="failure-1-idempotency">1. Can a duplicate delivery repeat the side effect?</h2>
 
       <p><a href="https://docs.stripe.com/webhooks#handle-duplicate-events">Stripe documents duplicate webhook deliveries</a>. Queue redelivery depends on the adapter and its retry policy. If your handler checks <code>if order.pending?</code> in memory and then charges, mails, or provisions access, two overlapping deliveries both pass the check. Even OAuth callbacks suffer from this: in <a href="https://github.com/chatwoot/chatwoot/pull/16699">Chatwoot #16699</a>, consuming an OAuth callback state had to be made atomic so a replayed callback couldn't reuse it.</p>
 
@@ -321,7 +314,7 @@
         <figcaption>Figure 2. Two overlapping deliveries, one local claim. A remote operation with an unknown outcome still needs reconciliation.</figcaption>
       </figure>
 
-      <h2 id="failure-2-boundaries">2. Auth, tenant isolation, and tool permissions live in the wrong layer</h2>
+      <h2 id="failure-2-boundaries">2. Where does the server enforce access?</h2>
 
       <p>In a demo built for one founder account, hiding a Delete button in React or writing "always ask the user before deleting" in a system prompt looks like it works. With real customers, every security check has to live on the server, scoped to the authenticated account or team.</p>
 
@@ -342,14 +335,14 @@
 
       <p>For each external call, find the timeout, the retry policy, and the point at which cancellation takes effect. If callers share a failure cache, find which connection settings identify a route.</p>
 
-      <p class="brief-only">Every outside HTTP or LLM call needs an explicit timeout, a cancellation check before retrying, clean error handling when credentials disappear, and tenant-isolated outage keys.</p>
+      <p class="brief-only">Set timeouts, check for cancellation before retries, and exercise the expired-credential path. If a failure suppresses later calls, key that backoff on the connection settings that determine reachability.</p>
 
       <p>Four public fixes show why those details matter.</p>
 
       <ul>
         <li><strong>A shared outage key:</strong> In <a href="https://github.com/crmne/ruby_llm/pull/1577">RubyLLM #1577</a>, outage backoff was keyed only on the server URL, so a failed proxy route could hide tools from a healthy direct connection to the same URL in the same process.</li>
         <li><strong>Cancelled work keeps retrying:</strong> In <a href="https://github.com/crmne/ruby_llm/pull/1729">RubyLLM #1729</a>, GET and DELETE requests kept retrying after the user had already cancelled the chat; in <a href="https://github.com/modelcontextprotocol/ruby-sdk/pull/709">MCP Ruby SDK #709</a>, a terminated session had to cancel in-flight requests before closing streams.</li>
-        <li><strong>Missing credentials crash instead of returning 401:</strong> In <a href="https://github.com/crmne/ruby_llm/pull/1578">RubyLLM #1578</a>, a job whose user disconnected threw an uncaught <code>NoMethodError</code> instead of a typed <code>UnauthorizedError</code> the app knew how to handle.</li>
+        <li><strong>An expired credential after disconnect:</strong> In <a href="https://github.com/crmne/ruby_llm/pull/1578">RubyLLM #1578</a>, a long-lived client crashed when its cached token expired after the user disconnected. The fix sends the request without a token. If the protected server replies 401, RubyLLM raises <code>RubyLLM::UnauthorizedError</code>.</li>
         <li><strong>Operational check:</strong> Count provider attempts per logical user request so retries appear in usage reports.</li>
       </ul>
 
@@ -365,7 +358,7 @@
 
       <p>A tool can return an error in an otherwise successful response. If the caller treats an empty result as success, the UI and the error tracker can both miss the failure. Test the outcome the user sees and the signal the operator gets.</p>
 
-      <p class="brief-only">Broad <code>rescue</code>/<code>catch</code> blocks hide real failures, and missing regression tests mean every change can introduce a regression.</p>
+      <p class="brief-only">Record the tool call and its outcome separately. A trace should distinguish a missing call from a call that ran and returned an error.</p>
 
       <p>In <a href="https://github.com/activeagents/activeagent/pull/665">ActiveAgent #665</a>, the evaluation trace omitted client-side MCP calls. An assertion could report a missing call even when the tool had run. The fix also records a tool’s <code>isError</code> response, so the trace distinguishes a failed call from a successful one.</p>
 
@@ -489,7 +482,8 @@
         <dt>Sources</dt><dd>My <a href="/ai-audits">AI &amp; codebase audits</a> service framework and my merged public pull requests across RubyLLM, ActiveAgent, Lewsnetter, MCP Ruby SDK, Chatwoot, Sure, and Rails, listed under <a href="#references">References</a>.</dd>
         <dt>Draft</dt><dd>The article text, inline SVG diagrams, decision table, and share cards, drafted with Antigravity from those sources.</dd>
         <dt>Checks</dt><dd>Codex compared the examples with the original GitHub PRs and checked Stripe’s delivery guidance on 27 November 2026.</dd>
-        <dt>Review</dt><dd>Reviewed and approved for publication by Andy Wang.</dd>
+        <dt>Original publication</dt><dd>Reviewed and approved for publication by Andy Wang.</dd>
+        <dt>Revision</dt><dd>1 December 2026. Separated the five checks in Figure 1 and clarified the credential-expiry and missing-trace examples against RubyLLM #1578 and ActiveAgent #665.</dd>
       </dl>
 
       <p>If you find a mistake, tell me on X and I'll fix it here.</p>
