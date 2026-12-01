@@ -15,7 +15,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-01"
+  last_verified: "2026-12-02"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   excluded_repos:
@@ -520,6 +520,12 @@ projects:
       - number: 738
         merged: "2026-12-01"
         title: "fix: validate object results before reading client responses"
+      - number: 731
+        merged: "2026-12-01"
+        title: "fix: enforce declared client capabilities and modes"
+      - number: 730
+        merged: "2026-12-01"
+        title: "fix: honor cancellation in the input-required loop"
       - number: 729
         merged: "2026-12-01"
         title: "fix: handle malformed JSON-RPC errors in the client"
