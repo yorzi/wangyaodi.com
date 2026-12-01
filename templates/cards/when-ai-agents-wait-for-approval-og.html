@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- bin/render-card templates/cards/when-ai-agents-wait-for-approval-og.html public/assets/og/blog-when-ai-agents-wait-for-approval.jpg 1200x630 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Montserrat:wght@700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="card.css">
+<style>
+  :root{ --ink-mute:#5f5f68; }
+  body{ width:1200px; height:630px; }
+  .card{ width:1200px; height:630px; }
+  .grid{ display:grid; grid-template-columns:1fr 415px; gap:44px; flex:1; margin-top:34px; }
+  h1{ font-size:61px; }
+  .sub{ font-size:22px; margin-top:22px; max-width:34ch; }
+  .panel{ align-self:start; border:1px solid var(--rule); border-radius:10px; background:var(--card); box-shadow:0 2px 4px rgba(23,20,10,.05), 0 24px 44px -20px rgba(23,20,10,.22); padding:20px 22px; }
+  .panel .k{ font-family:var(--f-mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:10px; }
+  .row{ display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:baseline; padding:10px 0; border-bottom:1px solid var(--rule); }
+  .row:last-child{ border-bottom:0; padding-bottom:2px; }
+  .row b{ font-family:var(--f-mono); font-weight:500; font-size:13.5px; color:var(--accent); }
+  .row strong{ display:block; font-size:17px; color:var(--ink); font-weight:600; }
+  .row span{ display:block; font-family:var(--f-mono); font-size:13.5px; color:var(--ink-soft); margin-top:2px; }
+  .foot{ display:flex; justify-content:space-between; align-items:flex-end; }
+  .ratio{ font-family:var(--f-mono); font-size:15.5px; color:var(--ink-soft); }
+  .ratio strong{ color:var(--accent); font-weight:500; }
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="label">Blog · Rails · Durable AI Agents</p>
+  <div class="grid">
+    <div>
+      <h1>When an AI agent waits <em>six hours</em> for approval</h1>
+      <p class="sub">Execution leases, durable human consent, and claim-time revalidation across ActiveAgent, RubyLLM, Lewsnetter, and AG-UI.</p>
+    </div>
+    <div class="panel">
+      <p class="k">Four separate clocks</p>
+      <div class="row"><b>01</b><div><strong>Execution lease</strong><span>Temporary ownership of active work</span></div></div>
+      <div class="row"><b>02</b><div><strong>Progress timeout</strong><span>Duration limit for a live attempt</span></div></div>
+      <div class="row"><b>03</b><div><strong>Approval TTL</strong><span>Window to answer or redeem consent</span></div></div>
+      <div class="row"><b>04</b><div><strong>Business validity</strong><span>Whether the action still matches reality</span></div></div>
+    </div>
+  </div>
+  <div class="foot">
+    <p class="byline"><span class="dot"></span><span>Andy Wang</span><span class="url">wangyaodi.com</span></p>
+    <p class="ratio"><strong>Approval ≠ lease</strong> · revalidate before mutation</p>
+  </div>
+</div>
+</body>
+</html>

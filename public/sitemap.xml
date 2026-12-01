@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://www.wangyaodi.com/blog/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering</loc>
@@ -51,5 +51,9 @@
   <url>
     <loc>https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa</loc>
     <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>

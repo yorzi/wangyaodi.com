@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When an AI agent waits 6 hours for approval — Andy Wang</title>
+<meta name="description" content="What happens when a Rails AI agent waits hours for approval? Comparing ActiveAgent, RubyLLM, Lewsnetter, and AG-UI on leases, TTL, and stale intent.">
+<meta name="author" content="Andy Wang">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="alternate" type="application/atom+xml" title="Andy Wang — Blog" href="/blog/feed.xml">
+<link rel="alternate" type="text/markdown" title="This post in Markdown, for AI tools" href="/blog/when-ai-agents-wait-for-approval.md">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Andy Wang">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval">
+<meta property="og:title" content="When an AI agent waits six hours for approval">
+<meta property="og:description" content="What happens when a Rails AI agent waits hours for approval? Comparing ActiveAgent, RubyLLM, Lewsnetter, and AG-UI on leases, TTL, and stale intent.">
+<meta property="og:image" content="https://www.wangyaodi.com/assets/og/blog-when-ai-agents-wait-for-approval.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="When an AI agent waits six hours for approval: execution leases, durable human approval, and claim-time revalidation in Rails">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:author" content="https://www.wangyaodi.com/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When an AI agent waits six hours for approval">
+<meta name="twitter:description" content="What happens when a Rails AI agent waits hours for approval? Comparing ActiveAgent, RubyLLM, Lewsnetter, and AG-UI on leases, TTL, and stale intent.">
+<meta name="twitter:image" content="https://www.wangyaodi.com/assets/og/blog-when-ai-agents-wait-for-approval.jpg">
+<meta name="twitter:site" content="@yorzi">
+<meta name="twitter:creator" content="@yorzi">
+<meta name="twitter:image:alt" content="When an AI agent waits six hours for approval: execution leases, durable human approval, and claim-time revalidation in Rails">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval#post",
+      "url": "https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval",
+      "mainEntityOfPage": "https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval",
+      "headline": "When an AI agent waits six hours for approval",
+      "description": "What happens when a Rails AI agent waits hours for approval? Comparing ActiveAgent, RubyLLM, Lewsnetter, and AG-UI on leases, TTL, and stale intent.",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "image": [
+        "https://www.wangyaodi.com/assets/og/blog-when-ai-agents-wait-for-approval.jpg",
+        "https://www.wangyaodi.com/assets/blog/when-ai-agents-wait-for-approval/summary.jpg"
+      ],
+      "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "text/markdown",
+        "contentUrl": "https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval.md"
+      },
+      "keywords": ["Ruby on Rails", "RubyLLM", "ActiveAgent", "human-in-the-loop", "durable agents", "execution lease", "approval TTL", "TOCTOU", "AG-UI"],
+      "author": { "@id": "https://www.wangyaodi.com/#person" },
+      "publisher": { "@id": "https://www.wangyaodi.com/#person" },
+      "isPartOf": { "@id": "https://www.wangyaodi.com/blog/#blog" },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+(() => {
+  if (location.origin !== 'https://www.wangyaodi.com') return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-10DB1YDXR8', { content_group: 'blog' });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-10DB1YDXR8';
+  document.head.append(tag);
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Montserrat:wght@500;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<!-- theme & reading mode: set before the page draws, so neither flashes -->
+<script>(()=>{document.documentElement.classList.add('js');try{var t=localStorage.getItem('wyd_theme_v1');if(t!=='paper'&&t!=='ink'&&t!=='terminal')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';document.documentElement.setAttribute('data-theme',t);var m=new URLSearchParams(location.search).get('read')||localStorage.getItem('wyd_read_mode');if(m==='brief')document.documentElement.setAttribute('data-read','brief');}catch(e){}})();</script>
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+
+<a id="top"></a>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ─────────────────────────  NAV  ───────────────────────── -->
+<nav class="nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <div class="brand-wrap">
+      <a href="/" class="brand"><span class="dot" aria-hidden="true"></span><strong>Andy Wang</strong><span>— senior rails &amp; ai product engineer</span></a>
+      <a href="/hire-me" class="nav-hire">hire me</a>
+    </div>
+    <div style="display:flex; align-items:center; gap:18px;">
+      <div class="nav-links">
+        <a href="/#work">work</a>
+        <a href="/#services">services</a>
+        <a href="/oss">oss</a>
+        <a href="/blog/" class="active">blog</a>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-term" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4 17 10 11 4 5"></polyline>
+          <line x1="12" y1="19" x2="20" y2="19"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─────────────────────────  POST  ───────────────────────── -->
+<main id="main">
+<article class="post">
+  <div class="wrap">
+    <header class="post-head">
+      <p class="post-meta">
+        <a href="/blog/">← Blog</a><span class="sep">/</span>
+        <time datetime="2026-12-01">1 Dec 2026</time><span class="sep">·</span>
+        <span data-reading-time>27 min read</span><span class="sep">·</span>
+        <a class="post-made" href="#how-this-was-made" title="Written with AI from merged PRs and versioned project documentation">Written with AI</a><span class="sep">·</span>
+        <span class="post-tags" aria-label="Topics"><span>#Rails</span><span>#AI</span><span>#RubyLLM</span><span>#ActiveAgent</span><span>#HumanInTheLoop</span></span>
+      </p>
+      <h1>When an AI agent waits <em>six hours</em> for approval</h1>
+      <div class="read-mode" role="group" aria-label="Reading mode">
+        <button type="button" data-read-mode="full" aria-pressed="true"><b>Full post</b><span data-read-time="full"></span></button>
+        <button type="button" data-read-mode="brief" aria-pressed="false"><b>Brief</b><span data-read-time="brief"></span></button>
+      </div>
+      <p class="dek">Execution leases, durable human approval, and claim-time revalidation in Rails—why releasing compute while waiting is only half the problem.</p>
+    </header>
+
+    <div class="post-layout">
+    <aside class="post-rail" aria-label="On this page">
+      <div class="post-rail-inner">
+        <details class="toc">
+          <summary>On this page</summary>
+          <p class="rail-label">On this page</p>
+          <ol data-toc></ol>
+        </details>
+        <div class="rail-block">
+          <p class="rail-label">Share</p>
+          <div class="rail-share">
+            <a class="icon-btn" href="https://x.com/intent/post?text=When%20an%20AI%20agent%20waits%20six%20hours%20for%20approval%3A%20execution%20leases%2C%20durable%20human%20consent%2C%20and%20claim-time%20revalidation%20in%20Rails.%20By%20%40yorzi&amp;url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fwhen-ai-agents-wait-for-approval" target="_blank" rel="noopener" data-share="x" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+            <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fwhen-ai-agents-wait-for-approval" target="_blank" rel="noopener" data-share="linkedin" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </div>
+        <div class="rail-block">
+          <p class="rail-label">Read with AI</p>
+          <div class="rail-actions">
+            <a class="pill" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fwhen-ai-agents-wait-for-approval.md%20and%20walk%20me%20through%20the%20four%20clocks%2C%20framework%20differences%2C%20and%20the%20stale-intent%20revalidation%20design%20one%20section%20at%20a%20time." target="_blank" rel="noopener" data-ai="claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask Claude</a>
+            <a class="pill" href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fwhen-ai-agents-wait-for-approval.md%20and%20walk%20me%20through%20the%20four%20clocks%2C%20framework%20differences%2C%20and%20the%20stale-intent%20revalidation%20design%20one%20section%20at%20a%20time." target="_blank" rel="noopener" data-ai="chatgpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask ChatGPT</a>
+            <button class="pill" type="button" data-copy-url="/blog/when-ai-agents-wait-for-approval.md" data-ai="copy_markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-label>Copy Markdown</span></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="post-main">
+    <div class="prose">
+      <!-- arrow markers and the hatch pattern shared by every figure below -->
+      <svg class="figure-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="d-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-mute"/></marker>
+          <marker id="d-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-accent"/></marker>
+          <pattern id="d-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="hatch-line"/></pattern>
+        </defs>
+      </svg>
+
+      <p class="brief-only">An execution lease protects temporary ownership of active work; approval records a human decision about a proposed action; neither proves the action is still authorized, safe, or identical six hours later. Releasing compute while waiting is only half the problem—the rest is automatic claim-time revalidation, visible change disclosure when intent shifts materially, and an atomic mutation boundary.</p>
+
+      <p>My <a href="/blog/production-ai-in-rails-is-background-job-engineering">previous post</a> covered evaluation jobs and tool approvals. Put those examples side by side and a practical question follows. When a person returns hours later, what is still waiting, and what needs to be checked again?</p>
+
+      <p>Consider this hypothetical case: at <strong>09:00</strong>, an in-app assistant proposes deleting a draft newsletter campaign or activating a sequence. The app creates an approval request and pauses. The user gets pulled into meetings and does not click <em>Approve</em> until <strong>15:00</strong>. In those six hours, a deploy replaced every worker process, an admin changed team roles, and a teammate edited the draft campaign into a scheduled broadcast.</p>
+
+      <p>That single six-hour pause actually raises four separate questions: <em>Is any worker still running? Is the approval still valid? Who can resume it? Does the proposed action still match reality?</em></p>
+
+      <p>A worker can lose its lease without losing a user's approval. Conversely, a user can approve an operation that is no longer safe to execute. Those two failure modes look similar in a chat interface, but they belong to different state machines.</p>
+
+      <p>My previous post discussed 30-minute evaluation leases in <a href="https://github.com/activeagents/activeagent/pull/614">ActiveAgent #614</a> and <a href="https://github.com/activeagents/activeagent/pull/715">#715</a> alongside in-app tool approvals in <a href="https://github.com/bborn/lewsnetter/pull/53">Lewsnetter #53</a>. Connecting those two timers is completely natural—and they are not the same clock:</p>
+
+      <ul>
+        <li>ActiveAgent's 30-minute evaluation leases guard active background scoring and replay jobs; they are not human approval deadlines.</li>
+        <li>In <a href="https://rubyllm.com/tool-execution/">RubyLLM's persisted Rails path</a>, a waiting approval persists its question and returns, releasing ordinary execution ownership until a human answers.</li>
+        <li>Lewsnetter #53 builds on RubyLLM's persisted questions and rechecks authorization when the user decides and when the tool runs.</li>
+        <li><a href="https://rubyllm-ag-ui.wangyaodi.com/security-and-deployment/">AG-UI</a> adds its own configurable interrupt expiry (900 seconds by default), separate from RubyLLM's execution lease.</li>
+      </ul>
+
+      <p>In the design I propose, the server checks current permissions and business facts before acting. If a change alters what the person would be agreeing to, show the difference and ask again. If the action is now forbidden, stop.</p>
+
+      <div class="facts" data-brief>
+        <div><b>4 clocks</b><span>execution lease, progress timeout, approval TTL, and business validity</span></div>
+        <div><b>3 machines</b><span>run lifecycle, approval lifecycle, and tool execution lifecycle</span></div>
+        <div><b>4 layers</b><span>ActiveAgent, RubyLLM 2.2.3 docs, Lewsnetter, and AG-UI compared</span></div>
+        <div><b>34 cases</b><span>proposed concurrency, TOCTOU, and recovery invariants (T01–T34)</span></div>
+      </div>
+
+      <p class="summary-lead" data-brief>If you only have a minute, this image is the whole post:</p>
+
+      <figure class="summary" data-brief>
+        <a href="/assets/blog/when-ai-agents-wait-for-approval/summary.jpg" target="_blank" rel="noopener">
+          <img src="/assets/blog/when-ai-agents-wait-for-approval/summary.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="Summary of the post: When an AI agent waits six hours for approval. Four separate clocks: execution lease, execution timeout, approval TTL, and business validity. Comparison of ActiveAgent, RubyLLM Rails 2.2.3 docs, Lewsnetter #53/#80, and AG-UI 1.0.0. Three-part stale-intent model: automatic server-side revalidation, human-visible before/after diff with fresh consent when material facts change, and an atomic TOCTOU mutation boundary.">
+        </a>
+        <figcaption>The post in one image. <a href="/assets/blog/when-ai-agents-wait-for-approval/summary.jpg" target="_blank" rel="noopener">Open it full size</a> to save or share it.</figcaption>
+      </figure>
+
+      <p>For the implementation details, start with the four-layer comparison below. The later campaign diff and test matrix are proposals for a host application.</p>
+
+      <h2 id="four-clocks">Four clocks and three kinds of state</h2>
+
+      <p>Half the confusion around long-lived agents comes from calling four different timers "the timeout." Before comparing frameworks, separate the clocks:</p>
+
+      <p class="brief-only">Separate four clocks—execution lease, execution deadline, approval TTL, and business validity—and keep run, approval, and tool-execution state machines orthogonal.</p>
+
+      <table data-brief>
+        <thead><tr><th>Clock</th><th>What it limits</th><th>Typical owner</th><th>What expiry means</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Execution lease</strong></td><td>Temporary ownership of an active execution attempt</td><td>Runtime / worker</td><td>Another attempt may be allowed to acquire ownership</td></tr>
+          <tr><td><strong>Execution deadline / progress timeout</strong></td><td>Duration or progress of active work</td><td>Runtime / queue / provider</td><td>Abort, interrupt, or classify the attempt as failed</td></tr>
+          <tr><td><strong>Approval TTL</strong></td><td>How long a human decision request may be answered or redeemed</td><td>Application / approval protocol</td><td>Reject or replace the expired request</td></tr>
+          <tr><td><strong>Business validity</strong></td><td>Whether the proposed operation is still appropriate now</td><td>Domain model / application</td><td>Block, recompute, or request a new approval</td></tr>
+        </tbody>
+      </table>
+
+      <p>A fifth concept—<em>retention</em>—governs audit history and storage cleanup, not permission validity. External provider conversation state and OAuth token lifetimes can also impose their own limits independently of your app's clocks.</p>
+
+      <h3 id="three-state-machines">Three orthogonal state machines</h3>
+
+      <p>In a durable agent design, three lifecycles move independently and should never be collapsed into one column:</p>
+
+      <ul>
+        <li><strong>Run lifecycle:</strong> <code>queued → executing → waiting_for_input → queued/resuming → executing → terminal</code>.</li>
+        <li><strong>Approval lifecycle:</strong> <code>pending → approved | declined | expired | cancelled | superseded</code>. A human decision can be persisted before continuation work is scheduled or claimed.</li>
+        <li><strong>Tool execution lifecycle:</strong> <code>not_started → claimed → running → succeeded | failed | outcome_uncertain</code>.</li>
+      </ul>
+
+      <p>Three practical rules follow immediately from separating them: never collapse <code>approved</code> into <code>executed</code>; never treat a parked <code>waiting_for_input</code> record as a crashed <code>running</code> job; and when a pending or approved request is superseded, keep the original decision intact for audit and issue a fresh request with a new identity rather than mutating the original consent. Nor should you use an unrelated record's <code>updated_at</code> as a proxy for authorization freshness.</p>
+
+      <figure class="diagram" data-brief>
+        <div class="canvas">
+          <svg viewBox="0 0 760 326" role="img" aria-labelledby="fig1-title fig1-desc">
+            <title id="fig1-title">Six-hour durable approval timeline across two workers and a human decision</title>
+            <desc id="fig1-desc">Conceptual durable sequence across four lifelines: Worker A, Durable state, Human, and Worker B. At 09:00 Worker A claims an execution attempt, persists a pending tool call and approval request, and releases its execution claim on normal pause. Six hours pass with no active execution worker needed. At 15:00 the human submits a decision, which the app authorizes and atomically records in durable state, then schedules resumable work. Worker B acquires a fresh execution claim, rechecks current authorization and business preconditions, executes the tool, records the outcome, and releases its claim.</desc>
+
+            <!-- Lifelines -->
+            <rect class="box" x="18" y="14" width="144" height="34" rx="6"/>
+            <text class="t-strong t-mid" x="90" y="36">Worker A (09:00)</text>
+            <line class="line-dash" x1="90" y1="48" x2="90" y2="306"/>
+
+            <rect class="box-accent" x="210" y="14" width="150" height="34" rx="6"/>
+            <text class="t-strong t-accent t-mid" x="285" y="36">Durable state (DB)</text>
+            <line class="line-dash" x1="285" y1="48" x2="285" y2="306"/>
+
+            <rect class="box" x="408" y="14" width="144" height="34" rx="6"/>
+            <text class="t-strong t-mid" x="480" y="36">Human (15:00)</text>
+            <line class="line-dash" x1="480" y1="48" x2="480" y2="306"/>
+
+            <rect class="box" x="598" y="14" width="144" height="34" rx="6"/>
+            <text class="t-strong t-mid" x="670" y="36">Worker B (15:00)</text>
+            <line class="line-dash" x1="670" y1="48" x2="670" y2="306"/>
+
+            <!-- Step 1-3: Worker A pauses -->
+            <line class="line-accent" x1="90" y1="74" x2="278" y2="74" marker-end="url(#d-arrow-accent)"/>
+            <text class="t-mono t-mid" x="184" y="67">1. Claim attempt</text>
+
+            <line class="line" x1="90" y1="102" x2="278" y2="102" marker-end="url(#d-arrow)"/>
+            <text class="t-mono t-mid" x="184" y="95">2. Persist pending approval</text>
+
+            <line class="line" x1="90" y1="130" x2="278" y2="130" marker-end="url(#d-arrow)"/>
+            <text class="t-mono t-mid" x="184" y="123">3. Release claim on pause</text>
+
+            <!-- 6-hour wait band -->
+            <rect class="wait" x="30" y="146" width="700" height="34" rx="5"/>
+            <text class="t-strong t-mid" x="380" y="168">Six hours pass (deploys, role edits, record edits) — no worker held by this turn</text>
+
+            <!-- Step 4: Human submits -->
+            <line class="line-accent" x1="480" y1="204" x2="292" y2="204" marker-end="url(#d-arrow-accent)"/>
+            <text class="t-mono t-mid" x="386" y="197">4. Authorize &amp; record decision</text>
+
+            <!-- Step 5: Schedule Worker B -->
+            <line class="line-dash" x1="285" y1="230" x2="663" y2="230" marker-end="url(#d-arrow)"/>
+            <text class="t-mono t-mid" x="480" y="223">5. Schedule / discover resumable work</text>
+
+            <!-- Step 6-8: Worker B resumes -->
+            <line class="line-accent" x1="670" y1="256" x2="292" y2="256" marker-end="url(#d-arrow-accent)"/>
+            <text class="t-mono t-mid" x="480" y="249">6. Acquire fresh execution claim</text>
+
+            <line class="line-accent" x1="670" y1="282" x2="292" y2="282" marker-end="url(#d-arrow-accent)"/>
+            <text class="t-mono t-mid" x="480" y="275">7. Recheck permissions and business state</text>
+
+            <line class="line" x1="670" y1="306" x2="292" y2="306" marker-end="url(#d-arrow)"/>
+            <text class="t-mono t-mid" x="480" y="299">8. Execute, record outcome, release claim</text>
+          </svg>
+        </div>
+        <figcaption>Figure 1. Conceptual durable approval timeline (design model, not the literal code path of every framework—for example, Lewsnetter #53 resumes via ActionCable rather than a background job, and ActiveAgent's lower-level checkpoint API leaves persistence to the host).</figcaption>
+      </figure>
+
+      <h2 id="activeagent-leases">What the 30-minute ActiveAgent leases actually do</h2>
+
+      <p>Two of my ActiveAgent PRs added fixed leases to evaluation jobs. Each lease covers a specific piece of active work.</p>
+
+      <p class="brief-only">ActiveAgent's 30-minute leases in #614 and #715 guard active evaluation judge and replay jobs with owner tokens and fenced writes; they are not human-approval timers, and fencing protects database writes rather than remote billing.</p>
+
+      <h3 id="aa-614">Judge scoring: ActiveAgent #614</h3>
+
+      <p>In <a href="https://github.com/activeagents/activeagent/pull/614">ActiveAgent #614</a> (merged October 30, 2026; <a href="https://github.com/activeagents/activeagent/pull/614/files">diff</a>), duplicate evaluation judge jobs could both invoke the scoring LLM because an earlier timestamp-based claim was not enough to keep overlapping deliveries apart.</p>
+
+      <p>The fix introduced migration <code>030</code> (<code>add_evaluation_scoring_leases</code>, with a pre-migration fallback) and a time-limited owner token. A worker acquires the lease in a short database write, runs the LLM scoring request <em>outside</em> any database lock, and guards both success and failure writes with its owner token so a displaced worker cannot clobber its successor's result.</p>
+
+      <p>One recovery detail in the merged PR matters: when a duplicate delivery sees a live lease, you should reschedule it for lease expiry rather than silently dropping it. If the original process died hard and the queue already redelivered the job once, dropping the duplicate strands the work—expiry by itself never enqueues a retry.</p>
+
+      <p>The lease window is a fixed 30 minutes. A scoring call that genuinely runs longer can still be invoked again after 30 minutes. In the PR, 61 focused test runs (484 assertions) passed, while PostgreSQL/MySQL and live queue/provider concurrency were explicitly noted as unverified. The architectural lesson is narrow and clear: <strong>token fencing protects database writes, not provider billing or remote exactly-once execution.</strong></p>
+
+      <h3 id="aa-715">Replay fan-out: ActiveAgent #715</h3>
+
+      <p><a href="https://github.com/activeagents/activeagent/pull/715">ActiveAgent #715</a> (merged November 17, 2026; <a href="https://github.com/activeagents/activeagent/pull/715/files">diff</a>) solved a sibling problem in <code>ScenarioEvaluationRunner#replay_scenario!</code>. Previously, the runner checked whether a replay result existed, executed the agent, and only then locked the run to store the result. Two competing deliveries could both call the provider and tools before one threw its work away.</p>
+
+      <p>#715 added a per-scenario/provider/model claim token and 30-minute <code>REPLAY_LEASE_DURATION</code> inside <code>scores["_fan_out"]["replays"]</code>, acquired under <code>update_fan_out_state!</code> while keeping external work outside the transaction. A duplicate delivery hitting a live owner reschedules with <code>wait_until:</code> the lease expiry and rechecks whether a result has already been stored; an expired claim can be taken over, and result storage, release, and failure bookkeeping are fenced by owner token. The PR describes regression tests for duplicate delivery, expiry, late owners, and judge-enqueue errors. Its mutation checks are reported separately from the committed tests.</p>
+
+      <p>As the PR itself notes, a replay that exceeds 30 minutes can still overlap, and a worker that dies <em>after</em> the provider responds but <em>before</em> persisting can replay the provider call. Because replay evaluation can invoke tools, evals need controlled fixtures or side-effect-free tools. Either way, none of this is an approval scheduler.</p>
+
+      <h3 id="claims-vs-leases">Atomic claims are not automatically leases</h3>
+
+      <p>Two other merged PRs I wrote in ActiveAgent draw the line even more sharply:</p>
+
+      <ul>
+        <li><a href="https://github.com/activeagents/activeagent/pull/664">ActiveAgent #664</a> (<a href="https://github.com/activeagents/activeagent/pull/664/files">diff</a>) adds a conditional transition to claim a pending agent run before execution. That prevents duplicate deliveries from both starting the same run, but by itself it does <em>not</em> add an expiring lease or dead-worker recovery for ordinary runs.</li>
+        <li><a href="https://github.com/activeagents/activeagent/pull/713">ActiveAgent #713</a> (<a href="https://github.com/activeagents/activeagent/pull/713/files">diff</a>) claims a pending evaluation run before sequential or fanned-out replay—a separate guard from the pair-level replay and judge leases above.</li>
+      </ul>
+
+      <p>Keep three distinct protections separate in your head: <strong>claim before work</strong> (stops duplicate starts), <strong>lease expiry</strong> (permits a new attempt to take over), and <strong>token fencing after work</strong> (stops late owners from overwriting newer state).</p>
+
+      <figure class="diagram" data-brief>
+        <div class="canvas">
+          <svg viewBox="0 0 760 202" role="img" aria-labelledby="fig2-title fig2-desc">
+            <title id="fig2-title">Fixed-duration lease takeover and owner-token fencing</title>
+            <desc id="fig2-desc">Timeline from T0 to T+31m showing Worker A claiming a 30-minute lease at T0 and still running past T+30m when the lease expires. At T+31m Worker B claims a new owner token and starts. When Worker A attempts a late database write, the token fence rejects it while Worker B stores its result under the new token. A note clarifies that fencing protects database writes, not already-issued HTTP requests.</desc>
+
+            <!-- Time axis -->
+            <line class="rule" x1="120" y1="30" x2="730" y2="30"/>
+            <text class="t-label" x="120" y="20">T0</text>
+            <text class="t-label t-mid" x="420" y="20">T+30M (LEASE EXPIRES)</text>
+            <text class="t-label t-end" x="730" y="20">T+31M+</text>
+            <line class="line-dash" x1="420" y1="30" x2="420" y2="152"/>
+
+            <!-- Worker A row -->
+            <text class="t-strong" x="18" y="72">Worker A</text>
+            <text class="t-mute t-mono" x="18" y="88">token: a1</text>
+            <rect class="box" x="120" y="52" width="300" height="36" rx="5"/>
+            <text class="t-soft t-mid" x="270" y="75">Claims lease · runs LLM / tool</text>
+            <rect class="box-ghost" x="420" y="52" width="150" height="36" rx="5"/>
+            <text class="t-mute t-mid" x="495" y="75">Still running…</text>
+            <line class="line" x1="570" y1="70" x2="602" y2="70" marker-end="url(#d-arrow)"/>
+            <rect class="box-soft" x="606" y="52" width="124" height="36" rx="5"/>
+            <text class="t-strong t-mid" x="668" y="68">Late write</text>
+            <text class="t-mute t-mono t-mid" x="668" y="82">rejected (a1 ≠ b2)</text>
+
+            <!-- Worker B row -->
+            <text class="t-strong" x="18" y="130">Worker B</text>
+            <text class="t-accent t-mono" x="18" y="146">token: b2</text>
+            <rect class="box-accent" x="444" y="110" width="150" height="36" rx="5"/>
+            <text class="t-strong t-accent t-mid" x="519" y="133">Takes over · runs</text>
+            <line class="line-accent" x1="594" y1="128" x2="602" y2="128"/>
+            <rect class="box-accent" x="606" y="110" width="124" height="36" rx="5"/>
+            <text class="t-strong t-accent t-mid" x="668" y="126">Stores result</text>
+            <text class="t-soft t-mono t-mid" x="668" y="140">fenced by b2</text>
+
+            <!-- Bottom caveat -->
+            <rect class="box-soft" x="18" y="164" width="712" height="28" rx="5"/>
+            <text class="t-soft t-mono t-mid" x="374" y="182">A late write can be fenced. An HTTP request already sent can still take effect.</text>
+          </svg>
+        </div>
+        <figcaption>Figure 2. Lease takeover and owner-token fencing in the eval jobs. Times are illustrative and spacing is schematic.</figcaption>
+      </figure>
+
+      <h2 id="activeagent-checkpoint">ActiveAgent: checkpoint and resume, not a sleeping job</h2>
+
+      <p>ActiveAgent's actual human-in-the-loop pause mechanism lives in a different part of the codebase—upstream work by other ActiveAgent contributors starting from <a href="https://github.com/activeagents/activeagent/issues/539">issue #539</a> and implemented across <a href="https://github.com/activeagents/activeagent/pull/550">PR #550</a> and <a href="https://github.com/activeagents/activeagent/pull/556">PR #556</a> (<a href="https://github.com/activeagents/activeagent/pull/556/files">diff</a>).</p>
+
+      <p class="brief-only">ActiveAgent's upstream checkpoint flow (#550/#556) parks a serialized checkpoint instead of sleeping a worker, and #672 makes waiting runs atomically cancellable—leaving persistence and approval expiry policy to the host.</p>
+
+      <p>Rather than parking a thread or sleeping a background job, the framework emits an <code>InputRequest</code> and a serialized checkpoint capturing the conversation and waiting tool calls (including which calls require approval). Answers are passed into execution state rather than leaked into model-authored tool arguments. When the human responds:</p>
+
+      <ul>
+        <li><code>Generation#resume_now(checkpoint:, answers:)</code> reconstructs the action's tools and instructions and dispatches the resumed calls with the answer in execution state.</li>
+        <li><code>Generation#resume_later(checkpoint:, answers:, **job_options)</code> validates the answers and enqueues <code>GenerationJob</code> with <code>resume:</code>. Notably, it rejects answers to secret input requests because queue arguments may be stored unencrypted—turning off parameter logging does not encrypt your queue table.</li>
+      </ul>
+
+      <p>One nuance matters if you are wiring this into production: a checkpoint serialization API is not automatically durable storage in every host. You still need to verify which run-backed paths persist the checkpoint for you and which require your application to store, version, and restore it across deploys.</p>
+
+      <h3 id="aa-672">Cancellation while waiting: ActiveAgent #672</h3>
+
+      <p>Because waiting for human input is a first-class lifecycle state, it has to be cancellable safely. In <a href="https://github.com/activeagents/activeagent/pull/672">ActiveAgent #672</a> (my own PR, merged November 6, 2026; <a href="https://github.com/activeagents/activeagent/pull/672/files">diff</a>), run cancellation performs a conditional update restricted to <code>pending</code>, <code>running</code>, and <code>awaiting_input</code>. If the transition wins, pending input requests are cancelled in the same transaction; otherwise a reload reflects the terminal state so a stale browser tab or delayed job cannot overwrite a completed run.</p>
+
+      <p>So what happens in ActiveAgent after six hours? A properly persisted checkpoint can sit parked without holding a worker—the cited PRs do not impose a universal 30-minute deadline on human input. Whether it still succeeds six hours later depends on the host's persistence, expiry policy, deploy compatibility, and whether the actor and tools remain valid. (Racing approval against cancellation and duplicate resume jobs are separate concurrency edges that still deserve host-level tests; #672 fixes cancellation transitions, not every resume race.)</p>
+
+      <h2 id="rubyllm-durable">RubyLLM: the persisted chat owns the continuation</h2>
+
+      <p>The <a href="https://github.com/crmne/ruby_llm/releases/tag/v2.2.0">2.2.0 release</a> introduced the upstream feature. For the behavior below I used the <a href="https://github.com/crmne/ruby_llm/blob/v2.2.3/docs/_tools/tool-execution.md">2.2.3 tool guide</a> and <a href="https://github.com/crmne/ruby_llm/blob/v2.2.3/docs/_advanced/durable-agents.md">background-job guide</a>.</p>
+
+      <p class="brief-only">In RubyLLM's documented Rails integration, pausing for approval releases active execution ownership while persisting pending questions; the 60-second lease (renewed every 15s) belongs only to active execution, and interrupted tools are not blindly replayed.</p>
+
+      <h3 id="rubyllm-approval-path">The durable approval path</h3>
+
+      <p>In RubyLLM's persisted Rails integration (<code>acts_as_chat</code>), a tool declares <code>requires_approval</code> or pauses interactively for input. Questions and answers live on persisted tool-call records:</p>
+
+      <ul>
+        <li><code>chat.pending_questions</code> surfaces waiting questions without instantiating tools or opening MCP connections; <code>chat.waiting?</code> tells you the chat is parked.</li>
+        <li><code>ask</code> and <code>complete</code> return once human input is required, releasing ordinary execution ownership. (In a multi-tool round, other eligible calls may run before the turn parks, so do not assume every tool in the round freezes instantaneously.)</li>
+        <li>One process can create the question, a web request can record the answer, and a third worker after a deployment can load the chat via its agent class and continue. That durability belongs to the persisted Rails integration—not to a plain in-memory Ruby chat object.</li>
+        <li><code>chat.answer(question_id, ...)</code> records a first decision, whereas <code>approve</code> is intentionally able to revise an earlier decline. For ordinary approval UIs, stick to first-decision semantics unless changing minds is an explicit product feature. Declining a tool call that is already running can raise <code>RubyLLM::ToolCallRunningError</code>, and sending another user message while tool calls are unresolved raises <code>RubyLLM::PendingToolCallsError</code> unless your host explicitly declines or supersedes them first.</li>
+      </ul>
+
+      <p>For interactive tools that call <code>ask</code> mid-method, code <em>before</em> the question can run again on resume—keep that prefix free of side effects. If the tool asks a different question on replay, RubyLLM can re-prompt rather than applying an old answer to a mismatched question. Useful safeguard, yes—comprehensive domain-state validation, no.</p>
+
+      <h3 id="rubyllm-60s-lease">The 60-second lease belongs to active work</h3>
+
+      <p>In RubyLLM 2.2.3, the ordinary persisted execution claim lasts one minute and the worker attempts renewal every 15 seconds. Normal return clears the claim. A live process can also lose it if renewals fail or the run stops making progress. The guide documents an exception for calls made inside an application transaction: renewal from a separate connection cannot see the claim, so the lease uses <code>max_run_time</code>. Run these methods outside your own transaction.</p>
+
+      <p>Operational details matter here: seeing a <code>claim_token</code> in the database does not by itself mean a worker is alive (the documented <code>running?</code> predicate checks lease validity); heartbeat renewals consume database connections and depend on synchronized clocks; and under SQLite write contention, renewal behavior deserves its own testing rather than assumptions carried over from PostgreSQL.</p>
+
+      <h3 id="rubyllm-six-hours">Six hours later—and what if a worker crashes mid-mutation?</h3>
+
+      <p>Put those two halves together and the six-hour question has a clean answer at the RubyLLM layer: when the chat parks for approval, it returns and clears its active claim. No six-hour heartbeat runs. Six hours later—assuming the host still allows the approval and the persisted records remain compatible—a continuation attempt acquires a fresh execution claim and proceeds. The cited 2.2.3 docs do not define a general approval TTL, though that is never a guarantee that every provider session or host integration accepts arbitrarily old approvals.</p>
+
+      <p>RubyLLM persists questions, decisions, and execution ownership; it does <em>not</em> verify that your underlying ActiveRecord target, recipient list, or authorization rules stayed unchanged over those six hours, nor does it render a business-state diff. That belongs to your host application.</p>
+
+      <p>And what if a worker crashes <em>after</em> sending an email or calling Stripe, but <em>before</em> persisting the tool result? RubyLLM's documented interrupted-tool handling deliberately avoids blindly replaying a call that may already have caused a side effect, instead signaling to the model that the tool may have partially executed. That is the opposite of eval replay in ActiveAgent #715—and rightly so. Still, suppressing retries does not produce distributed exactly-once execution: you still need a stable domain idempotency key, an operation ledger, external status reconciliation, and human escalation when outcomes remain uncertain.</p>
+
+      <h2 id="lewsnetter-product">Lewsnetter: a real Rails product on top of the runtime</h2>
+
+      <p>Frameworks give you primitives; real products expose the seams between layers. Here is what happened when I wired approvals, scopes, and claim-time revalidation into <a href="https://github.com/bborn/lewsnetter">Lewsnetter</a>, an open-source Rails email-marketing app (all PRs below are my own merged contributions).</p>
+
+      <p class="brief-only">Lewsnetter separates server-side approval (#53), OAuth scopes (#35), MCP host hints (#54), send claims (#61), and claim-time business revalidation (#80)—showing both what already works and where a generic semantic-diff UI is still new design.</p>
+
+      <h3 id="lewsnetter-53">In-app tool approvals in the chat channel: PR #53</h3>
+
+      <p><a href="https://github.com/bborn/lewsnetter/pull/53">Lewsnetter #53</a> (merged November 16, 2026; <a href="https://github.com/bborn/lewsnetter/pull/53/files">diff</a>) gates destructive operations and sequence activation behind server-side approval in the tool adapter (<code>Chats::ToolAdapter#requires_approval?</code>), describing the proposed operation and affected record rather than showing an opaque tool name.</p>
+
+      <p>The <a href="https://github.com/bborn/lewsnetter/blob/25ec98ead97070e9528a23917cc15d0c89f850c0/Gemfile.lock">lockfile at the merge of #53</a> pins RubyLLM 2.2.0. The in-app chat uses RubyLLM's persisted tool-call questions, rebuilding pending approval cards on reconnect. In <code>ChatChannel</code>, the decision handler (<code>#decide</code>) runs <code>still_authorized?</code>—crucial on a long-lived ActionCable websocket whose subscription-time permissions can go stale—locates the pending question by ID, records approvals via <code>@chat.answer(question)</code> (preserving first-decision semantics) and declines via <code>@chat.decline</code>, broadcasts the outcome, rebuilds tool context, and calls <code>@chat.complete</code> through <code>run_turn</code>. Tool ability is checked again when the tool actually invokes.</p>
+
+      <p>Notice two boundaries of #53 so we don't romanticize it: first, resumption runs directly inside the channel rather than enqueuing a durable ActiveJob continuation (so a disconnect or restart mid-resumption is a different failure mode than a job-backed worker); second, #53 adds no wall-clock approval TTL of its own, and opposing approve/decline race broadcasts still warrant dedicated UI-sync verification even when database first-decision storage is safe.</p>
+
+      <h3 id="lewsnetter-35-54">Approval and authorization in PR #35 and PR #54</h3>
+
+      <p>Two adjacent PRs keep permission layers from bleeding into each other:</p>
+
+      <ul>
+        <li><a href="https://github.com/bborn/lewsnetter/pull/35">Lewsnetter #35</a> (<a href="https://github.com/bborn/lewsnetter/pull/35/files">diff</a>) enforces <code>mcp:read</code> OAuth scope on the server at the tool boundary. Human approval can never grant a write tool to a read-only token.</li>
+        <li><a href="https://github.com/bborn/lewsnetter/pull/54">Lewsnetter #54</a> (<a href="https://github.com/bborn/lewsnetter/pull/54/files">diff</a>) adds read-only and destructive MCP tool annotations for external hosts. Annotations are client hints—never server-side authorization—and external MCP clients follow a separate dispatch and consent surface from the in-app chat gate.</li>
+      </ul>
+
+      <h3 id="lewsnetter-80">Claim-time revalidation: the deeper analogy in PR #80</h3>
+
+      <p>The clearest real-world lesson for stale approvals actually came from scheduled email sends, not chat. <a href="https://github.com/bborn/lewsnetter/pull/61">Lewsnetter #61</a> (<a href="https://github.com/bborn/lewsnetter/pull/61/files">diff</a>) added an atomic claim before a campaign begins sending so competing workers cannot double-send. Then <a href="https://github.com/bborn/lewsnetter/issues/79">issue #79</a> surfaced the harder bug: a campaign was legitimately scheduled when the job was enqueued, then postponed, cancelled, or changed before the queued job ran.</p>
+
+      <p><a href="https://github.com/bborn/lewsnetter/pull/80">Lewsnetter #80</a> (merged November 22, 2026; <a href="https://github.com/bborn/lewsnetter/pull/80/files">diff</a>) fixed that by tagging scheduler-origin jobs (<code>from_scheduler: true</code>) and rechecking scheduled status, due time, and segment or all-subscriber confirmation <em>under the claim lock</em> before sending.</p>
+
+      <p>Be careful with the attribution here: <strong>#80 fixes scheduled campaign sends; it does not implement generic stale-approval detection or a semantic-diff UI.</strong> It is the exact structural analogy, though. A human approval recorded at 09:00 is also a previously valid decision sitting idle until execution time. If that draft newsletter becomes a scheduled production broadcast before 15:00, team membership and tool ability can both still pass while the real-world consequence of <code>delete_campaign(id: 42)</code> has completely changed.</p>
+
+      <h2 id="ag-ui-ttl">AG-UI: an explicit expiry for the interaction</h2>
+
+      <p>The <a href="https://github.com/yorzi/ruby_llm-ag-ui/blob/v1.0.0/lib/ruby_llm/ag_ui/configuration.rb">RubyLLM AG-UI 1.0.0 adapter</a> sets an interrupt expiry of 900 seconds (15 minutes) by default. The run accepts an <code>expires_in:</code> override. This is a setting of this Ruby implementation.</p>
+
+      <p class="brief-only">The RubyLLM AG-UI 1.0.0 adapter adds an explicit interrupt TTL (900s default), single-redemption decision recording, and a server-held argument digest—separate from RubyLLM's execution lease, though expired interrupts still require host reconciliation and current-state checks.</p>
+
+      <p>At default TTL, a six-hour-old AG-UI interrupt is rejected on resume. First redemption records the decision and competing submissions are rejected by the store; cancellation records a denial; and the server checks the original pending tool-call ID and its arguments before applying the decision. Even with a longer <code>expires_in:</code>, two boundaries remain the host's job:</p>
+
+      <ul>
+        <li><strong>Layer reconciliation:</strong> rejecting an expired AG-UI interrupt can leave an underlying RubyLLM pending tool call waiting unless your host explicitly declines, cancels, or replaces it—and you must ensure no direct host endpoint bypasses the interrupt TTL. Survival across restarts also depends on using a durable interrupt store rather than a process-local one.</li>
+        <li><strong>Same arguments, different meaning:</strong> the adapter compares the digest of the host’s currently pending call with the digest saved at interrupt creation. The same arguments still match after campaign #42 becomes scheduled.</li>
+      </ul>
+
+      <h2 id="comparison">Comparing the four layers without conflating them</h2>
+
+      <p class="brief-only">Compact comparison of ActiveAgent, RubyLLM Rails (2.2.3 docs), Lewsnetter #53/#80, and AG-UI (1.0.0 security guide), scoped strictly to the cited versions and PRs.</p>
+
+      <table data-brief>
+        <thead><tr><th>Aspect</th><th>ActiveAgent</th><th>RubyLLM Rails (2.2.3 docs)</th><th>Lewsnetter #53 / #80</th><th>AG-UI (1.0.0 guide)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Primary scope</strong></td><td>Agent framework &amp; evals</td><td>Persisted chat &amp; tool runtime</td><td>Product approvals &amp; domain guards</td><td>Interaction protocol &amp; interrupt store</td></tr>
+          <tr><td><strong>Durable pause</strong></td><td>Checkpoint + <code>InputRequest</code> (host persistence varies)</td><td>Questions on tool-call records</td><td>Uses persisted RubyLLM chat</td><td>Interrupt store (durability depends on store)</td></tr>
+          <tr><td><strong>Worker during wait</strong></td><td>No sleeping worker in checkpoint flow</td><td>No active completion worker</td><td>No waiting completion call</td><td>Interrupt parks interaction</td></tr>
+          <tr><td><strong>Execution lease</strong></td><td>Fixed 30m in eval judge/replay (#614/#715)</td><td>60s active claims, renewed every 15s</td><td>Underlying RubyLLM</td><td>Underlying runtime (separate from TTL)</td></tr>
+          <tr><td><strong>Approval TTL</strong></td><td>Not established by cited PRs</td><td>Not established by cited docs</td><td>None added in #53</td><td>900s default, configurable</td></tr>
+          <tr><td><strong>Auth after wait</strong></td><td>Host responsibility</td><td>Host responsibility</td><td>Re-checked in channel &amp; tool</td><td>Host responsibility</td></tr>
+          <tr><td><strong>Domain freshness</strong></td><td>Host responsibility</td><td>Host responsibility</td><td>#80 analogy for scheduled sends</td><td>Argument digest only; domain state is host's job</td></tr>
+          <tr><td><strong>Semantic diff &amp; reapproval</strong></td><td>Not established by cited PRs</td><td>Not established by cited docs</td><td>Not established by #53/#80</td><td>Not established; host policy &amp; UI needed</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="stale-intent">The actual design challenge: stale intent</h2>
+
+      <p>Suppose the same person, with the same role, approves the same tool arguments six hours later. Has the operation itself changed? The campaign example shows why an argument check can pass even when fresh consent is warranted.</p>
+
+      <p class="brief-only">In the proposed design, Automatically recheck authorization, decision binding, and domain preconditions on the server; if material facts changed and the new action is still permitted, supersede the request, show the meaningful before/after diff, and require fresh consent; guard the final mutation against TOCTOU.</p>
+
+      <p>Everything in this section is a <strong>proposed Rails design</strong> combining the lessons above—not an assertion that any cited library already implements it end-to-end. First, look at the nine things that can go sideways while an approval sits idle:</p>
+
+      <table>
+        <thead><tr><th>Change while waiting</th><th>Why checking approval alone fails</th><th>Proposed treatment</th></tr></thead>
+        <tbody>
+          <tr><td>User loses team access</td><td>Decision was once legitimate; current actor is unauthorized</td><td>Reject at decision and execution</td></tr>
+          <tr><td>Target record changes materially</td><td>Original action's meaning or blast radius shifted</td><td>Supersede and request fresh approval</td></tr>
+          <tr><td>Tool arguments are modified</td><td>Consent does not cover the altered call</td><td>Bind decision to server-side canonical intent</td></tr>
+          <tr><td>Tool semantics change in a deploy</td><td>Same name and args can behave differently</td><td>Version tool semantics or invalidate on breaking deploy</td></tr>
+          <tr><td>Another actor already did the work</td><td>Re-running can duplicate an irreversible side effect</td><td>Reconcile existing outcome with idempotency</td></tr>
+          <tr><td>Approval arrives past TTL</td><td>Stale browser tab still displays an active button</td><td>Atomically reject expired decision and refresh UI</td></tr>
+          <tr><td>Decision saved, job never enqueued</td><td>Durable consent exists, but work is stranded</td><td>Transactional outbox or recoverable poller</td></tr>
+          <tr><td>Worker loses lease mid-mutation</td><td>Remote effect may already have occurred</td><td>Fence local writes; reconcile remote status</td></tr>
+          <tr><td>Provider / MCP session expires</td><td>Local approval is valid, remote call cannot resume</td><td>Re-establish safe state or re-propose; never silently substitute</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="approval-envelope">An approval envelope, not a boolean flag</h3>
+
+      <p>To detect stale intent and explain it to a human, store immutable proposal identity separately from mutable decision and execution state (illustrative schema, not RubyLLM's or ActiveAgent's tables):</p>
+
+      <pre data-lang="text"><code>approval_requests
+  id, tenant_id, requester_id, run_id, tool_call_id
+  tool_name, tool_semantic_version, canonical_arguments_digest
+  target_type, target_id, expected_lock_version (optional)
+  proposal_snapshot_ref, semantic_fingerprint, fingerprint_schema_version
+  materiality_policy_version, effect_summary, decision_snapshot_ref (optional)
+  status, requested_at, expires_at (nullable)
+  decided_by_id, decided_at, decision_reason
+  superseded_by_id, consumed_at
+  invalidation_reason, invalidated_at (preserve original decision)
+
+execution_attempts
+  id, run_id, tool_call_id, owner_token, lease_expires_at
+  started_at, finished_at, outcome
+  stable_operation_key, external_reference</code></pre>
+
+      <p>Notice why both a <code>semantic_fingerprint</code> and a redacted <code>proposal_snapshot_ref</code> exist. A hash digest alone can tell your code that something changed, but it cannot tell a human <em>what</em> changed. Conversely, storing a full unredacted copy of sensitive records creates a data-leak hazard. Store only the minimum decision-relevant facts, scope snapshot reads to the currently authorized viewer, and keep secrets out of client payloads and logs.</p>
+
+      <p>This is illustrative Rails pseudocode. The host supplies the authorization, revision, and first-decision checks:</p>
+
+      <pre><code># Web request: only a pending, unexpired decision can win.
+ApprovalRequest.transaction do
+  approval.lock!
+  authorize_decision!(actor, approval)
+  approval.check_displayed_revision!(submitted_revision)
+  approval.record_first_decision!(decision, actor: actor, now: Time.current)
+  OutboxEvent.create!(kind: "resume_agent", subject_id: approval.id)
+end
+
+# Continuation worker:
+# 1. Acquire runtime execution claim separately.
+# 2. In a short domain transaction, reload target, re-authorize, check binding,
+#    expiry policy, and domain preconditions, and reserve a durable operation key.
+# 3. Never hold a DB lock across remote HTTP/LLM I/O.
+# 4. Invoke external work with the stable operation key (and If-Match where supported).
+# 5. Persist outcome under owner-token fencing; reconcile uncertain outcomes.</code></pre>
+
+      <p>An <code>after_commit</code> enqueue keeps workers from reading uncommitted rows, yet still leaves a crash window if the process dies between commit and Redis/queue enqueue. A transactional outbox with a unique key and idempotent consumer closes that gap. Be equally explicit about whether your TTL governs <em>when a decision may be submitted</em>, <em>when execution may start</em>, or both—once an irreversible side effect has begun, TTL expiry is not retroactive undo.</p>
+
+      <h3 id="revalidation-to-reapproval">From automatic revalidation to renewed human consent</h3>
+
+      <p>Automatic checks and human-visible diffs operate at different boundaries and are never interchangeable:</p>
+
+      <table>
+        <thead><tr><th>Boundary</th><th>Automatic server responsibility</th><th>Human-facing behavior</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Proposal creation</strong></td><td>Authorize visibility; capture canonical intent and decision-relevant facts from a consistent read</td><td>Show target, parameters, expected effect, scope, and conditions</td></tr>
+          <tr><td><strong>Opening an old card</strong></td><td>Refresh current facts and authorization; compute preliminary materiality check</td><td>Show current status, changes, expiry, and whether the card is still answerable</td></tr>
+          <tr><td><strong>Approval submission</strong></td><td>Authorize actor; verify request ID and displayed revision; atomically reject stale or expired consent</td><td>If materially changed, supersede and ask for fresh review—never accept a stale tab click</td></tr>
+          <tr><td><strong>Worker claim / resume</strong></td><td>Acquire execution claim; load authoritative policy and domain state; check binding, revocation, expiry</td><td>Surface executing, blocked, or superseded status without assuming a live browser</td></tr>
+          <tr><td><strong>Final mutation</strong></td><td>Re-verify and reserve/mutate under the relevant lock or conditional write</td><td>If state shifted again mid-flight, stop and trigger a fresh review if still permitted</td></tr>
+          <tr><td><strong>Completion / reconciliation</strong></td><td>Persist outcome, deduplicate events, reconcile uncertain external effects</td><td>Show what actually happened—not merely that approval succeeded earlier</td></tr>
+        </tbody>
+      </table>
+
+      <p>Never treat a cached UI diff, an LLM-written summary, or an earlier <code>authorize!</code> call as an execution guarantee. And classify changes by <em>consequences</em>, not blindly by <code>updated_at</code> or <code>lock_version</code>:</p>
+
+      <table data-brief>
+        <thead><tr><th>Classification</th><th>Example</th><th>Policy outcome</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Immaterial</strong></td><td>An unrelated metadata timestamp changes; decision-relevant facts match</td><td>Continue after checks—no needless human round trip</td></tr>
+          <tr><td><strong>Material, still permitted</strong></td><td>Campaign #42 moved from Draft (0 recipients) to Scheduled (1,280 recipients), and policy still allows deletion</td><td>Supersede old request; create fresh proposal showing what changed</td></tr>
+          <tr><td><strong>Forbidden or impossible</strong></td><td>Actor lost permission, target was deleted, or policy forbids deleting scheduled campaigns</td><td>Block outright—never offer an approve button that overrides policy</td></tr>
+          <tr><td><strong>Already satisfied</strong></td><td>Another teammate already completed the intended operation</td><td>Reconcile or return a domain no-op—never repeat blindly</td></tr>
+          <tr><td><strong>Unknown / unavailable</strong></td><td>Policy service or target cannot be read, or external outcome is uncertain</td><td>Fail closed for new mutations; retry validation or reconcile</td></tr>
+        </tbody>
+      </table>
+
+      <p>Materiality rules should be domain-owned, deterministic, reviewable, and versioned. An LLM can help summarize a verified before/after diff in plain English, but it must never be the authority deciding authorization or materiality.</p>
+
+      <h3 id="context-aware-ux">Context-aware approval UX: show the change, not just the error</h3>
+
+      <p>Take an illustrative scenario (not observed Lewsnetter UI): at 09:00, the agent proposes <code>delete_campaign(id: 42)</code> on an unused draft. At 15:00, campaign #42 is scheduled for 1,280 recipients. The arguments are byte-for-byte identical, yet the risk is completely different:</p>
+
+      <table>
+        <thead><tr><th>Decision-relevant field</th><th>Original proposal (09:00)</th><th>Current state (15:00)</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Campaign</td><td>#42</td><td>#42</td><td>Same record ID does not mean same intent</td></tr>
+          <tr><td>Status</td><td>Draft</td><td>Scheduled</td><td>Deletion now disrupts a planned send</td></tr>
+          <tr><td>Recipient scope</td><td>0</td><td>1,280</td><td>Potential blast radius expanded</td></tr>
+          <tr><td>Record version</td><td>7</td><td>9</td><td>Technical evidence, not the primary explanation</td></tr>
+          <tr><td>Proposed consequence</td><td>Remove unused draft</td><td>Cancel &amp; remove scheduled broadcast</td><td>Requires a new decision if policy allows it</td></tr>
+        </tbody>
+      </table>
+
+      <p>Instead of a cryptic <code>409 Conflict</code> toast or a silent failure, show plain-language copy backed by an authoritative server proposal revision:</p>
+
+      <blockquote><p>“This request is no longer current. Campaign #42 was a draft when deletion was proposed. It is now scheduled for 1,280 recipients. The original request cannot be used. Review the updated operation before deciding.”</p></blockquote>
+
+      <p>If current policy allows deletion, present an explicit next step (<code>Review updated deletion</code> → <code>Approve updated request</code> / <code>Decline</code>) bound to a <em>new</em> request ID and proposal revision, keeping the original decision immutable for audit and non-redeemable. If policy forbids deleting scheduled campaigns, show the blocked explanation with no approve button. Never leak fields the viewer is no longer authorized to read, never rely on color alone to convey diffs, and make stale browser tabs reject old revisions cleanly rather than broadcasting a misleading success.</p>
+
+      <h3 id="toctou">TOCTOU: the last check is part of the mutation</h3>
+
+      <p>Even fresh approval does not end concurrency. A teammate can edit campaign #42 from version 9 to version 10 in the milliseconds between a human clicking <em>Approve updated request</em> and the worker executing the deletion. That is classic time-of-check/time-of-use (TOCTOU).</p>
+
+      <ul>
+        <li><strong>Local Rails database mutations:</strong> combine fresh authorization and domain preconditions with the write in a short transaction using a concurrency strategy that matches the invariant—<a href="https://api.rubyonrails.org/classes/ActiveRecord/Locking/Pessimistic.html">pessimistic locking</a> (<code>with_lock</code>) when writers coordinate on the locked row, or <a href="https://api.rubyonrails.org/classes/ActiveRecord/Locking/Optimistic.html">optimistic locking</a> (<code>lock_version</code>) / conditional updates checking affected row counts. Watch out for multi-record invariants: adding 500 subscribers to a segment does not necessarily bump the parent campaign's <code>lock_version</code>. Protect the actual predicate (consistent lock ordering, database constraints, coordinated version counters, or serializable transactions with retries where supported), and test PostgreSQL and SQLite isolation assumptions separately.</li>
+        <li><strong>External API mutations:</strong> never hold a Rails <a href="https://api.rubyonrails.org/classes/ActiveRecord/Transactions/ClassMethods.html">database transaction</a> across network I/O. Reserve a durable operation identity under validated local conditions, then send a conditional request (such as an HTTP <code>If-Match</code> ETag or resource version) alongside a stable idempotency key when the downstream API supports both. Remember that an idempotency key prevents duplicate effects—it does not enforce freshness. Where a remote API lacks conditional writes, disclose that residual uncertainty instead of pretending a local check guarantees remote immutability.</li>
+      </ul>
+
+      <figure class="diagram" data-brief>
+        <div class="canvas">
+          <svg viewBox="0 0 760 412" role="img" aria-labelledby="fig3-title fig3-desc">
+            <title id="fig3-title">Automatic revalidation and renewed human consent state flow</title>
+            <desc id="fig3-desc">Conceptual flowchart starting from Resume request. Step 1 checks if actor and tenant are authorized; if No, block without reapproval. Step 2 checks if the decision is valid and bound to canonical intent; if No, reject expired or superseded request. Step 3 acquires a fresh execution claim; if unavailable, return or retry per runtime policy. Step 4 reads authoritative domain state and evaluates policy and preconditions with four branches: Forbidden blocks without reapproval; Unknown stops and fails closed to retry or reconcile; Material change but permitted supersedes the old request, releases the claim, shows a meaningful diff and new proposal, waits without a worker, and loops back on fresh approval or ends without mutation on decline; Valid and same intent proceeds to atomically validate and reserve or mutate, looping back to reread domain state on concurrent TOCTOU conflict, or completing and reconciling external effects on commit.</desc>
+
+            <!-- Top linear gate -->
+            <rect class="box-accent" x="20" y="16" width="136" height="44" rx="6"/>
+            <text class="t-strong t-accent t-mid" x="88" y="42">Resume request</text>
+            <line class="line-accent" x1="156" y1="38" x2="184" y2="38" marker-end="url(#d-arrow-accent)"/>
+
+            <rect class="box" x="190" y="16" width="156" height="44" rx="6"/>
+            <text class="t-strong t-mid" x="268" y="35">1. Actor &amp; tenant</text>
+            <text class="t-soft t-mono t-mid" x="268" y="51">still authorized?</text>
+            <line class="line" x1="346" y1="38" x2="374" y2="38" marker-end="url(#d-arrow)"/>
+            <text class="t-mono t-mute" x="352" y="31">Yes</text>
+
+            <rect class="box" x="380" y="16" width="166" height="44" rx="6"/>
+            <text class="t-strong t-mid" x="463" y="35">2. Decision valid</text>
+            <text class="t-soft t-mono t-mid" x="463" y="51">&amp; bound to intent?</text>
+            <line class="line" x1="546" y1="38" x2="574" y2="38" marker-end="url(#d-arrow)"/>
+            <text class="t-mono t-mute" x="552" y="31">Yes</text>
+
+            <rect class="box" x="580" y="16" width="160" height="44" rx="6"/>
+            <text class="t-strong t-mid" x="660" y="35">3. Acquire fresh</text>
+            <text class="t-soft t-mono t-mid" x="660" y="51">execution claim</text>
+
+            <!-- Early exits row -->
+            <line class="line-dash" x1="268" y1="60" x2="268" y2="88" marker-end="url(#d-arrow)"/>
+            <text class="t-mono t-mute" x="275" y="79">No</text>
+            <rect class="box-soft" x="190" y="92" width="156" height="36" rx="5"/>
+            <text class="t-strong t-mid" x="268" y="114">Block (no reapproval)</text>
+
+            <line class="line-dash" x1="463" y1="60" x2="463" y2="88" marker-end="url(#d-arrow)"/>
+            <text class="t-mono t-mute" x="470" y="79">No</text>
+            <rect class="box-soft" x="380" y="92" width="166" height="36" rx="5"/>
+            <text class="t-strong t-mid" x="463" y="114">Reject stale / expired</text>
+
+            <line class="line-accent" x1="660" y1="60" x2="660" y2="146" marker-end="url(#d-arrow-accent)"/>
+            <text class="t-mono t-accent" x="668" y="108">Claimed</text>
+
+            <!-- Step 4: Read authoritative domain state -->
+            <rect class="box-accent" x="20" y="150" width="720" height="44" rx="6"/>
+            <text class="t-strong t-accent t-mid" x="380" y="170">4. Read authoritative domain state &amp; classify current policy / preconditions</text>
+            <text class="t-soft t-mono t-mid" x="380" y="186">Check target state, aggregates, policy version, tool version, and revocation</text>
+
+            <!-- 4 classification branches -->
+            <line class="line" x1="100" y1="194" x2="100" y2="226" marker-end="url(#d-arrow)"/>
+            <rect class="box-soft" x="20" y="230" width="160" height="58" rx="6"/>
+            <text class="t-label t-mid" x="100" y="248">FORBIDDEN</text>
+            <text class="t-strong t-mid" x="100" y="266">Block outright</text>
+            <text class="t-mute t-mono t-mid" x="100" y="281">Release claim</text>
+
+            <line class="line" x1="278" y1="194" x2="278" y2="226" marker-end="url(#d-arrow)"/>
+            <rect class="box-soft" x="198" y="230" width="160" height="58" rx="6"/>
+            <text class="t-label t-mid" x="278" y="248">UNKNOWN</text>
+            <text class="t-strong t-mid" x="278" y="266">Fail closed</text>
+            <text class="t-mute t-mono t-mid" x="278" y="281">Retry or reconcile</text>
+
+            <line class="line-accent" x1="464" y1="194" x2="464" y2="226" marker-end="url(#d-arrow-accent)"/>
+            <rect class="box" x="376" y="230" width="176" height="84" rx="6"/>
+            <text class="t-label t-accent t-mid" x="464" y="248">MATERIAL · PERMITTED</text>
+            <text class="t-strong t-mid" x="464" y="266">Supersede &amp; release</text>
+            <text class="t-soft t-mid" x="464" y="283">Show before/after diff</text>
+            <text class="t-mute t-mono t-mid" x="464" y="300">Wait for fresh consent</text>
+
+            <line class="line-accent" x1="654" y1="194" x2="654" y2="226" marker-end="url(#d-arrow-accent)"/>
+            <rect class="box-accent" x="568" y="230" width="172" height="84" rx="6"/>
+            <text class="t-label t-accent t-mid" x="654" y="248">SAME INTENT</text>
+            <text class="t-strong t-mid" x="654" y="266">Atomic validate &amp;</text>
+            <text class="t-strong t-mid" x="654" y="283">reserve / mutate</text>
+            <text class="t-soft t-mono t-mid" x="654" y="300">Conflict → recheck</text>
+
+            <!-- Final outcomes -->
+            <line class="line" x1="464" y1="314" x2="464" y2="344" marker-end="url(#d-arrow)"/>
+            <rect class="box-ghost" x="376" y="348" width="176" height="46" rx="6"/>
+            <text class="t-strong t-mid" x="464" y="368">Fresh approve → Step 1</text>
+            <text class="t-mute t-mono t-mid" x="464" y="384">Decline → end safely</text>
+
+            <line class="line-accent" x1="654" y1="314" x2="654" y2="344" marker-end="url(#d-arrow-accent)"/>
+            <rect class="box-accent" x="568" y="348" width="172" height="46" rx="6"/>
+            <text class="t-strong t-accent t-mid" x="654" y="368">Execute &amp; reconcile</text>
+            <text class="t-soft t-mono t-mid" x="654" y="384">Stable op key + fence</text>
+
+            <!-- Note on left bottom -->
+            <rect class="box-soft" x="20" y="330" width="338" height="64" rx="6"/>
+            <text class="t-strong" x="34" y="352">Key invariant</text>
+            <text class="t-soft" x="34" y="370">Never carry an old decision onto a superseded</text>
+            <text class="t-soft" x="34" y="386">proposal; bound retries to avoid reapproval loops.</text>
+          </svg>
+        </div>
+        <figcaption>Figure 3. Conceptual state flow uniting automatic server-side revalidation, visible change disclosure for fresh human consent, and an atomic mutation boundary (proposed design, not a literal implementation in any cited library).</figcaption>
+      </figure>
+
+      <h3 id="conditional-grant">Approval as a conditional grant</h3>
+
+      <p>Put simply, an approval is permission from a specified actor for a specified proposed effect under specified conditions, within a defined policy and time scope. It does not grant authority the actor lacks, freeze a business object, or confer runtime ownership. The runtime helps persist and resume the decision; your domain owns the conditions.</p>
+
+      <blockquote><p>A lease establishes who may execute. Authorization establishes what is permitted. Approval captures human intent. Revalidation establishes whether that intent still applies.</p></blockquote>
+
+      <h2 id="tests-and-observability">Concurrency, recovery, and observability: the tests that matter</h2>
+
+      <p>An architecture diagram is cheap until you try to break it with deterministic concurrency barriers and crash injection. The matrix below lists 34 proposed test invariants (<strong>proposed experiments</strong>, not newly executed benchmark results) covering everything from six-hour restarts to TOCTOU races and redacted diffs.</p>
+
+      <p class="brief-only">Turn the design into verifiable guarantees with deterministic barriers across preview, decision, claim, and commit—testing lease expiry, opposing decisions, revoked membership, material vs. immaterial diffs, TOCTOU, and uncertain external outcomes (T01–T34).</p>
+
+      <p>Start with one test on each side of the approval: revoke the actor’s permission before execution (T11), then change the recipient set while the actor stays authorized (T27). The first should block the mutation. The second should detect a material change even if the parent row version stays the same.</p>
+
+      <ul>
+        <li><strong>Pin versions and adapters:</strong> record exact gem lockfiles, Rails version, database (test PostgreSQL and SQLite separately—do not generalize from one), and queue adapter. Use fake LLM providers and mock downstream APIs, counting calls received by the fake independently of stored tool results.</li>
+        <li><strong>Use barriers instead of sleeps:</strong> place deterministic synchronization barriers at preview, decision persistence, worker claim, and final domain commit, mutating target state or permissions at each barrier across separate database connections/processes.</li>
+        <li><strong>Mutation-test your own guards:</strong> temporarily delete the conditional claim, owner-token fence, expiry check, authorization recheck, semantic fingerprint, or domain lock—confirm the matching test actually fails.</li>
+      </ul>
+
+      <details data-brief>
+        <summary>Open the full 34-scenario verification matrix (T01–T34)</summary>
+        <table>
+          <thead><tr><th>ID</th><th>Scenario</th><th>Invariant to verify</th><th>Target</th></tr></thead>
+          <tbody>
+            <tr><td><code>T01</code></td><td>Pause, advance 6h, resume in new process</td><td>Durable pending input; no worker held by this turn; one continuation if still permitted</td><td>RubyLLM / AA / Lewsnetter</td></tr>
+            <tr><td><code>T02</code></td><td>Normal pause vs. hard kill mid-persistence</td><td>Normal claim cleared; dead active claim expires; pending state recovered</td><td>RubyLLM</td></tr>
+            <tr><td><code>T03</code></td><td>Duplicate delivery while active claim valid</td><td>No competing active attempt inside claim window</td><td>RubyLLM / AA #614/#715</td></tr>
+            <tr><td><code>T04</code></td><td>Fixed eval lease expires while work still runs</td><td>Takeover allowed; stale DB writes fenced; external overlap acknowledged</td><td>AA #614/#715</td></tr>
+            <tr><td><code>T05</code></td><td>Two simultaneous approval submissions</td><td>One effective decision; at most one permitted mutation</td><td>RubyLLM / Lewsnetter / AG-UI</td></tr>
+            <tr><td><code>T06</code></td><td>Approve vs. decline concurrently</td><td>Consistent stored winner and UI; no mutation on effective decline</td><td>Lewsnetter / RubyLLM / AG-UI</td></tr>
+            <tr><td><code>T07</code></td><td>Approve vs. cancel concurrently</td><td>No impossible terminal state; clear cutoff once mutation starts</td><td>AA #672 / host</td></tr>
+            <tr><td><code>T08</code></td><td>Submission right at TTL boundary</td><td>Atomic expiry/decision rule with explicit inclusive/exclusive edge</td><td>AG-UI / host</td></tr>
+            <tr><td><code>T09</code></td><td>Expired interrupt leaves backend question pending</td><td>Explicit reconciliation or replacement; no unintended execution</td><td>AG-UI + RubyLLM</td></tr>
+            <tr><td><code>T10</code></td><td>Team membership revoked after pause</td><td>Decision and mutation authorization reject stale actor</td><td>Lewsnetter #53</td></tr>
+            <tr><td><code>T11</code></td><td>Permission revoked after answer, before tool run</td><td>No unauthorized side effect</td><td>Lewsnetter / host</td></tr>
+            <tr><td><code>T12</code></td><td>Target content, status, or recipients change</td><td>Material change invalidates approval or triggers fresh confirmation</td><td>Proposed host (#80 analogy)</td></tr>
+            <tr><td><code>T13</code></td><td>User sends new message while approval waits</td><td>Explicit supersession or pending-call error policy</td><td>Lewsnetter / RubyLLM</td></tr>
+            <tr><td><code>T14</code></td><td>Worker dies after external action, before DB write</td><td>No blind replay; uncertain outcome reconciled</td><td>RubyLLM + host</td></tr>
+            <tr><td><code>T15</code></td><td>Answer committed; queue enqueue fails</td><td>Work stays discoverable; recovery consumer is idempotent</td><td>Proposed outbox</td></tr>
+            <tr><td><code>T16</code></td><td>Deploy changes tool schema or checkpoint</td><td>Fail closed or migrate explicitly; no silent reinterpretation</td><td>All persisted paths</td></tr>
+            <tr><td><code>T17</code></td><td>Mixed round: one tool completes, one waits</td><td>Completed results retained; prior side effects not repeated</td><td>RubyLLM / AA</td></tr>
+            <tr><td><code>T18</code></td><td>Client disconnects and reconnects during wait</td><td>Restores durable approval and authoritative state, not stale UI</td><td>Lewsnetter / AG-UI</td></tr>
+            <tr><td><code>T19</code></td><td>Heartbeat blocked by DB contention or clock skew</td><td>Observe lease behavior and stale-owner fencing</td><td>RubyLLM</td></tr>
+            <tr><td><code>T20</code></td><td>Remote MCP approval expires at provider/session</td><td>Reject or re-propose safely; never substitute another tool call</td><td>RubyLLM remote approvals</td></tr>
+            <tr><td><code>T21</code></td><td>Trace records tool failure or denial</td><td>Distinguish requested, approved, declined, executed, failed</td><td>AA #665 / telemetry</td></tr>
+            <tr><td><code>T22</code></td><td>Only irrelevant metadata changes while waiting</td><td>No needless reapproval when semantic conditions stay valid</td><td>Proposed host</td></tr>
+            <tr><td><code>T23</code></td><td>Material, permitted change with identical args</td><td>No mutation under old consent; new request + diff + fresh approval</td><td>Proposed host / RubyLLM</td></tr>
+            <tr><td><code>T24</code></td><td>Material change makes action forbidden</td><td>No executable replacement approval and no side effect</td><td>Proposed host</td></tr>
+            <tr><td><code>T25</code></td><td>Old browser tab submits superseded revision</td><td>Stale revision rejected; new request stays undecided; accurate UI</td><td>Proposed host / AG-UI</td></tr>
+            <tr><td><code>T26</code></td><td>Domain changes again after fresh approval (TOCTOU)</td><td>Atomic domain guard fails; re-validate or re-review; no stale mutation</td><td>Proposed Rails host</td></tr>
+            <tr><td><code>T27</code></td><td>Recipient membership changes without bumping parent version</td><td>Aggregate/predicate change detected; parent version not trusted alone</td><td>Proposed Rails host</td></tr>
+            <tr><td><code>T28</code></td><td>Auth revoked between diff generation and decision/run</td><td>No unauthorized disclosure or mutation</td><td>Proposed host</td></tr>
+            <tr><td><code>T29</code></td><td>Validator dependency unavailable, then recovers</td><td>Fail closed while unknown; durable retry or visible blocked state</td><td>Proposed host</td></tr>
+            <tr><td><code>T30</code></td><td>Remote resource version changes after local reservation</td><td>Conditional request (<code>If-Match</code>) rejects stale write where supported</td><td>Proposed external tool</td></tr>
+            <tr><td><code>T31</code></td><td>Reapproval issued, client drops, or outbox redelivers</td><td>Old request stays non-redeemable; new request discoverable</td><td>Proposed host / AG-UI</td></tr>
+            <tr><td><code>T32</code></td><td>External op succeeds, local completion write fails</td><td>Reconcile by stable operation key—never re-ask consent as substitute</td><td>Proposed host / RubyLLM</td></tr>
+            <tr><td><code>T33</code></td><td>Diff includes fields approver cannot currently view</td><td>Redact or block display; zero leakage in UI, logs, or events</td><td>Proposed host</td></tr>
+            <tr><td><code>T34</code></td><td>Policy/materiality rule or tool semantics change on deploy</td><td>Explicit migration or invalidation; no silent consent-scope shift</td><td>Proposed host</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <h3 id="observability">Observability that does not cry wolf</h3>
+
+      <p>Correlate <code>run_id</code>, <code>approval_id</code>, <code>tool_call_id</code>, <code>attempt_id</code>, tenant, and <code>stable_operation_key</code> across structured logs and traces without dumping secrets or raw sensitive diffs. Track <em>waiting approval age</em> separately from queue latency and active execution duration. Alert on <strong>answered-but-not-resumed</strong> work and stuck active runs—never merely because a human legitimately took six hours to reply. Break out revalidation outcomes (<code>unchanged</code>, <code>immaterial</code>, <code>material_superseded</code>, <code>forbidden</code>, <code>unavailable</code>), stale-client conflicts, conditional-write conflicts, lease takeovers, heartbeat failures, and unresolved external outcomes.</p>
+
+      <p>(For capturing tool execution boundaries cleanly, <a href="https://github.com/activeagents/activeagent/pull/665">ActiveAgent #665</a> shows why recording client-side MCP dispatch and soft errors matters alongside ordinary Ruby tool calls; extending traces to full approval-lifecycle telemetry is a natural host-level next step, not something #665 itself implements.)</p>
+
+      <h2 id="conclusion">Conclusion: approval is a durable decision, not a durable lock</h2>
+
+      <p class="brief-only">Fixed eval leases expire on active work; durable approval pauses release compute and persist decisions separately; preserving consent over six hours requires automatic revalidation, visible diffs for material changes, and an atomic mutation boundary.</p>
+
+      <p>For a Rails application that parks tool calls, I would make two decisions explicit:</p>
+
+      <ul>
+        <li><strong>Does the lease expire while an approval sits for hours?</strong> A fixed evaluation lease (#614, #715) can expire while active work is still running, which is why fencing and rescheduling exist. A normal durable approval pause (RubyLLM's persisted Rails path, ActiveAgent's persisted checkpoint flow, Lewsnetter #53) returns and relinquishes active execution ownership; a later continuation acquires a fresh claim rather than stretching a six-hour worker lease. The RubyLLM AG-UI adapter layers an explicit, configurable interrupt expiry on top.</li>
+        <li><strong>Do you recheck preconditions automatically, or show the approver what changed?</strong> Both. Recheck authorization, decision binding, and business preconditions automatically on the server at execution time; block forbidden actions outright; let immaterial changes pass; and when material facts shift while the action stays permitted, supersede the old consent, show a meaningful before/after diff, require fresh approval, and guard the final mutation against TOCTOU.</li>
+      </ul>
+
+      <p>An agent can remember what a person approved. It must still establish whether doing it now is allowed—and whether it is still the same action.</p>
+
+      <h2 id="read-with-ai">Read this with an AI</h2>
+
+      <p>This post is long and structured on purpose so you can walk through it with an AI or apply its design directly inside your own Rails repo. A plain Markdown copy lives at <a href="/blog/when-ai-agents-wait-for-approval.md"><code>/blog/when-ai-agents-wait-for-approval.md</code></a>.</p>
+
+      <p class="brief-only">A plain Markdown copy lives at <a href="/blog/when-ai-agents-wait-for-approval.md"><code>/blog/when-ai-agents-wait-for-approval.md</code></a>. The full post includes copyable prompts for auditing leases, approval TTL, and TOCTOU guards in your own repo.</p>
+
+      <div class="ai-actions" data-brief>
+        <a class="pill solid" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fwhen-ai-agents-wait-for-approval.md%20and%20walk%20me%20through%20the%20four%20clocks%2C%20framework%20differences%2C%20and%20the%20stale-intent%20revalidation%20design%20one%20section%20at%20a%20time." target="_blank" rel="noopener" data-ai="claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask Claude about this post</a>
+        <a class="pill" href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fwhen-ai-agents-wait-for-approval.md%20and%20walk%20me%20through%20the%20four%20clocks%2C%20framework%20differences%2C%20and%20the%20stale-intent%20revalidation%20design%20one%20section%20at%20a%20time." target="_blank" rel="noopener" data-ai="chatgpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask ChatGPT</a>
+        <button class="pill" type="button" data-copy-url="/blog/when-ai-agents-wait-for-approval.md" data-ai="copy_markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-label>Copy as Markdown</span></button>
+      </div>
+
+      <p>Or paste one of these prompts into Cursor, Claude Code, or Codex:</p>
+
+      <ol class="prompts">
+        <li>
+          <div class="prompt-head"><span class="prompt-name">Audit our approval &amp; resume flow</span><button class="pill" type="button" data-copy="#prompt-audit" data-ai="copy_prompt_audit"><span data-label>Copy</span></button></div>
+          <p id="prompt-audit">Read https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval.md. Inspect how this codebase handles human-in-the-loop tool approvals, background leases, and resumption. Report (with exact file paths and lines): (1) whether compute is released during waits, (2) whether approval is conflated with authorization or execution, (3) whether business state is revalidated under a lock at mutation time, and (4) what happens if the worker crashes after an external side effect.</p>
+        </li>
+        <li>
+          <div class="prompt-head"><span class="prompt-name">Design a semantic fingerprint &amp; diff</span><button class="pill" type="button" data-copy="#prompt-diff" data-ai="copy_prompt_diff"><span data-label>Copy</span></button></div>
+          <p id="prompt-diff">Read https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval.md. For our most sensitive AI tool in this repo, propose: (1) which domain fields and aggregates belong in a semantic fingerprint, (2) which changes are immaterial vs. material vs. forbidden, (3) what plain-language before/after diff the UI should show, and (4) the exact Rails locking/conditional-update guard to close TOCTOU.</p>
+        </li>
+        <li>
+          <div class="prompt-head"><span class="prompt-name">Write barrier concurrency tests</span><button class="pill" type="button" data-copy="#prompt-tests" data-ai="copy_prompt_tests"><span data-label>Copy</span></button></div>
+          <p id="prompt-tests">Read https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval.md and look at its verification matrix (T01–T34). Propose the 5 highest-value deterministic concurrency tests for our current Rails stack (PostgreSQL/SQLite + our job adapter) using synchronization barriers rather than sleeps, and show what guard each test breaks if removed.</p>
+        </li>
+      </ol>
+
+      <h2 id="how-this-was-made">How this post was made</h2>
+
+      <p>I wrote this post with AI, and every post here says how it was made:</p>
+
+      <dl class="made" data-brief>
+        <dt>Sources</dt><dd>My merged PRs in ActiveAgent (<code>#614</code>, <code>#664</code>, <code>#665</code>, <code>#672</code>, <code>#713</code>, <code>#715</code>) and Lewsnetter (<code>#35</code>, <code>#53</code>, <code>#54</code>, <code>#61</code>, <code>#80</code>); upstream ActiveAgent issues/PRs (<code>#539</code>, <code>#550</code>, <code>#556</code>); RubyLLM 2.2.0 release notes and 2.2.3 stable guides; AG-UI 1.0.0 security guide; Rails locking/transaction API docs; and my <a href="/blog/production-ai-in-rails-is-background-job-engineering">previous post</a>.</dd>
+        <dt>Draft</dt><dd>Structured from an editorial research dossier and drafted with Antigravity, including the three inline SVG diagrams, comparison tables, and share cards.</dd>
+        <dt>Checks</dt><dd>On 27 November 2026 Codex checked the cited GitHub PR records, Lewsnetter’s lockfile at #53, the RubyLLM 2.2.3 guides, and RubyLLM AG-UI 1.0.0 source. T01–T34 are proposed experiments.</dd>
+        <dt>Review</dt><dd>Reviewed and approved for publication by Andy Wang.</dd>
+      </dl>
+
+      <p>If you spot a version drift, a misread edge case, or a cleaner Rails pattern, tell me on X and I will update this post.</p>
+
+      <h2 id="references">References</h2>
+      <p class="brief-only">Prior post, merged PRs across ActiveAgent and Lewsnetter, RubyLLM 2.2.x docs, AG-UI 1.0.0 guide, and Rails locking/transaction API references.</p>
+
+      <ul>
+        <li><a href="/blog/production-ai-in-rails-is-background-job-engineering">Production AI in Rails is mostly background-job engineering</a> (<a href="/blog/production-ai-in-rails-is-background-job-engineering.md">Markdown edition</a>) — predecessor post</li>
+        <li>ActiveAgent (my PRs): <a href="https://github.com/activeagents/activeagent/pull/614">#614</a> (scoring leases), <a href="https://github.com/activeagents/activeagent/pull/664">#664</a> (pending-run claim), <a href="https://github.com/activeagents/activeagent/pull/665">#665</a> (MCP eval observation), <a href="https://github.com/activeagents/activeagent/pull/672">#672</a> (conditional cancel of <code>awaiting_input</code>), <a href="https://github.com/activeagents/activeagent/pull/713">#713</a> (eval-run claim), <a href="https://github.com/activeagents/activeagent/pull/715">#715</a> (replay fan-out leases)</li>
+        <li>ActiveAgent (upstream pause/resume): <a href="https://github.com/activeagents/activeagent/issues/539">Issue #539</a>, <a href="https://github.com/activeagents/activeagent/pull/550">PR #550</a>, <a href="https://github.com/activeagents/activeagent/pull/556">PR #556</a></li>
+        <li>RubyLLM (upstream): <a href="https://rubyllm.com/tool-execution/">Tool execution guide</a>, <a href="https://rubyllm.com/durable-agents/">Durable agents guide</a> (observed 2.2.3), <a href="https://github.com/crmne/ruby_llm/releases/tag/v2.2.0">v2.2.0 release</a>, <a href="https://github.com/crmne/ruby_llm/issues/503">Issue #503</a>, <a href="https://github.com/crmne/ruby_llm/issues/635">Issue #635</a></li>
+        <li>Lewsnetter (my PRs): <a href="https://github.com/bborn/lewsnetter/pull/35">#35</a> (<code>mcp:read</code> scope), <a href="https://github.com/bborn/lewsnetter/pull/53">#53</a> (in-app tool approvals), <a href="https://github.com/bborn/lewsnetter/pull/54">#54</a> (MCP annotations), <a href="https://github.com/bborn/lewsnetter/pull/61">#61</a> (campaign send claim), <a href="https://github.com/bborn/lewsnetter/pull/80">#80</a> (scheduled-send claim-time revalidation; <a href="https://github.com/bborn/lewsnetter/issues/79">issue #79</a>)</li>
+        <li>RubyLLM AG-UI: <a href="https://rubyllm-ag-ui.wangyaodi.com/security-and-deployment/">Security &amp; deployment guide (1.0.0)</a>, <a href="https://github.com/yorzi/ruby_llm-ag-ui/blob/v1.0.0/docs/_core_features/approval-and-resume.md">Approval &amp; resume guide</a>, <a href="https://github.com/yorzi/ruby_llm-ag-ui">repository</a></li>
+        <li>Rails API docs: <a href="https://api.rubyonrails.org/classes/ActiveRecord/Locking/Optimistic.html">Optimistic locking</a>, <a href="https://api.rubyonrails.org/classes/ActiveRecord/Locking/Pessimistic.html">Pessimistic locking</a>, <a href="https://api.rubyonrails.org/classes/ActiveRecord/Transactions/ClassMethods.html">Transactions</a></li>
+      </ul>
+    </div>
+
+    <footer class="post-end" id="discuss">
+      <div class="post-author">
+        <img src="/assets/andy.jpeg" alt="" width="48" height="48" loading="lazy" decoding="async">
+        <div>
+          <div class="name">Andy Wang</div>
+          <div class="role">Senior Rails &amp; AI product engineer</div>
+        </div>
+      </div>
+
+      <!-- Discussion happens on X, not by email. Until this post has an X thread,
+           "Discuss on X" opens a reply to @yorzi with the link; once it's announced,
+           point it at the thread and change the label to "Reply to the thread". -->
+      <section class="x-talk" aria-labelledby="x-talk-title">
+        <span class="x-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></span>
+        <h2 id="x-talk-title">Talk about this post on X</h2>
+        <p>How are you handling stale approvals or TOCTOU in your AI workflows? Share the failure mode you test first.</p>
+        <div class="x-actions">
+          <a class="pill solid" href="https://x.com/intent/post?text=%40yorzi%20&amp;url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fwhen-ai-agents-wait-for-approval" target="_blank" rel="noopener" data-x="reply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg> Discuss on X</a>
+          <a class="pill" href="https://x.com/intent/follow?screen_name=yorzi" target="_blank" rel="noopener" data-x="follow">Follow @yorzi</a>
+        </div>
+      </section>
+
+      <div class="share-row">
+        <span class="label">Share</span>
+        <a class="pill" href="https://x.com/intent/post?text=When%20an%20AI%20agent%20waits%20six%20hours%20for%20approval%3A%20execution%20leases%2C%20durable%20human%20consent%2C%20and%20claim-time%20revalidation%20in%20Rails.%20By%20%40yorzi&amp;url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fwhen-ai-agents-wait-for-approval" target="_blank" rel="noopener" data-share="x"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg> Share on X</a>
+        <a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fwhen-ai-agents-wait-for-approval" target="_blank" rel="noopener" data-share="linkedin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg> Share on LinkedIn</a>
+        <a class="linked" href="/blog/">All posts →</a>
+      </div>
+    </footer>
+    </div><!-- .post-main -->
+    </div><!-- .post-layout -->
+  </div>
+</article>
+</main>
+
+<!-- ─────────────────────────  FOOTER  ───────────────────────── -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="left">
+      <span>© <span id="yr"></span> Andy Wang</span>
+      <span class="muted">/</span>
+      <span>Oddly Near Far · UTC+8</span>
+    </div>
+    <div class="right">
+      <a href="mailto:wangyaodi@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+      <a href="https://x.com/yorzi" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+      <a href="https://github.com/yorzi" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/yorzi/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="/blog/blog.js"></script>
+</body>
+</html>
