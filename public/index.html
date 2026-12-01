@@ -494,6 +494,14 @@ h1.hero-headline .accent{ color:var(--accent); }
   letter-spacing:.12em; text-transform:uppercase;
 }
 .portrait .meta .line span{ color:var(--accent); margin:0 .35em; }
+.portrait .meta .oss{
+  font-family:var(--f-mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent); text-decoration:none; padding-bottom:2px;
+  border-bottom:1px solid color-mix(in oklab, var(--accent) 35%, transparent);
+  transition:border-color .2s;
+}
+.portrait .meta .oss:hover{ border-bottom-color:var(--accent); }
+.portrait .meta .oss .arr{ margin-left:.4em; }
 
 /* hero stats strip */
 .hero-stats{
@@ -857,6 +865,7 @@ h1.hero-headline .accent{ color:var(--accent); }
         <div class="meta">
           <div class="who">Andy Wang</div>
           <div class="line">Oddly Near Far<span>&middot;</span>UTC+8<span>&middot;</span>2026</div>
+          <a class="oss" href="/oss">Active OSS contributor <span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </aside>
       <script>(()=>{var p=document.getElementById('portraitPhoto');if(!p)return;var i=(Math.floor(Date.now()/86400000)%14)+1;p.src='/assets/portraits/'+i+'.jpg';})();</script>
