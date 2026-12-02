@@ -35,6 +35,9 @@ class PreviewTest(unittest.TestCase):
         for path, status, target in [
             ("/vibecare", 301, "/ai-audits"),
             ("/vibecare.html", 301, "/ai-audits"),
+            ("/feed.xml", 301, "/blog/feed.xml"),
+            ("/favicon.ico", 301, "/assets/favicon.png"),
+            ("/assets/og/vibecare.jpg", 301, "/assets/og/ai-audits.jpg"),
             ("/hire-me.html", 308, "/hire-me"),
             ("/blog/index.html", 308, "/blog/"),
         ]:

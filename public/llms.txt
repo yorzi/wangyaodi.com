@@ -1,6 +1,6 @@
 # Andy Wang
 
-> Andy Wang is a senior Ruby on Rails and AI product engineer based in UTC+8. He has built web applications since 2005, worked with Rails since 2008, and worked remotely with US and European teams since 2011. He is open to senior Rails and AI product engineering roles, and offers two primary services: AI & Codebase Audits (codebase and AI reliability audits, AI & MCP architecture reviews, and demo-to-production hardening—deepest in Rails & Ruby AI, open to general web and MCP apps) and Rails Maintenance & AI Integration Support (ongoing monthly care for Rails and Rails + AI apps). Key-flow Accessibility Reviews & Fixes are available inside either service or standalone.
+> Andy Wang is a senior Ruby on Rails and AI product engineer working remotely from Xi'an, China (UTC+8). He has built Rails applications since 2008. He is open to senior engineering roles and works directly with teams on AI codebase audits, Rails maintenance and accessibility reviews.
 
 Key facts:
 
@@ -11,6 +11,13 @@ Key facts:
 - Target roles: Senior / Staff Ruby on Rails Engineer, Senior AI Product Engineer (Rails / Full-Stack), Applied AI / Agent Reliability Engineer, Senior Full-Stack Product Engineer (Rails + Hotwire / React). Open to full-time remote roles or long-term direct remote contracts from UTC+8 with US & European overlap.
 - Contact: wangyaodi@gmail.com. He works directly with hiring teams and clients; there is no agency or account manager.
 - To discuss a role or service, email wangyaodi@gmail.com with a few lines about the team or app.
+
+## Find a source by question
+
+- Which roles fit Andy, and how does he work remotely? See [target roles](https://www.wangyaodi.com/hire-me#roles) and [remote work questions](https://www.wangyaodi.com/hire-me#faq).
+- What does Rails maintenance include? Compare the [assessment and fixed-scope repair](https://www.wangyaodi.com/rails-maintenance#start) with [monthly hours and support limits](https://www.wangyaodi.com/rails-maintenance#care).
+- What will an AI audit deliver? Read the [codebase audit scope](https://www.wangyaodi.com/ai-audits#audit) or the [MCP architecture review scope](https://www.wangyaodi.com/ai-audits#architecture).
+- What public evidence supports the engineering claims? Follow the [upstream pull requests by project](https://www.wangyaodi.com/oss#projects) and the [accessibility audit with its test limits](https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa).
 
 ## Pages
 
@@ -36,7 +43,7 @@ Every post is written with AI from Andy's own work, says how it was made, and ha
 
 ## Optional
 
-- [Full site content](https://www.wangyaodi.com/llms-full.txt): Everything above in more detail, including service terms and FAQs.
+- [Detailed site guide](https://www.wangyaodi.com/llms-full.txt): Sourced profile, service scopes, support limits and article summaries.
 - [X](https://x.com/yorzi): Posts and updates.
 - [GitHub](https://github.com/yorzi): Code and maintained projects.
 - [LinkedIn](https://www.linkedin.com/in/yorzi/): Work history and recommendations.

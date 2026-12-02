@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI &amp; Codebase Audits: Architecture &amp; Hardening</title>
-<meta name="description" content="Codebase audits, AI &amp; MCP architecture reviews, and demo-to-production hardening. Deepest in Rails &amp; Ruby AI; open to general web and MCP apps.">
+<meta name="description" content="Andy Wang reviews AI applications before launch, tracing jobs, permissions and tool calls. Get findings tied to your code and a prioritized plan for fixes.">
 <meta name="author" content="Andy Wang">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="help" type="text/plain" title="Site guide and source links" href="/llms.txt">
 <link rel="canonical" href="https://www.wangyaodi.com/ai-audits">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
@@ -16,7 +17,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://www.wangyaodi.com/ai-audits">
 <meta property="og:title" content="AI &amp; Codebase Audits: Architecture &amp; Hardening">
-<meta property="og:description" content="Find what breaks before your users do. Codebase audits, AI &amp; MCP architecture reviews, and demo-to-production hardening from a senior Rails &amp; AI engineer.">
+<meta property="og:description" content="Andy Wang reviews AI applications before launch, tracing jobs, permissions and tool calls. Get findings tied to your code and a prioritized plan for fixes.">
 <meta property="og:image" content="https://www.wangyaodi.com/assets/og/ai-audits.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +25,7 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI &amp; Codebase Audits: Architecture &amp; Hardening">
-<meta name="twitter:description" content="Find what breaks before your users do. Codebase audits, AI &amp; MCP architecture reviews, and demo-to-production hardening from a senior Rails &amp; AI engineer.">
+<meta name="twitter:description" content="Andy Wang reviews AI applications before launch, tracing jobs, permissions and tool calls. Get findings tied to your code and a prioritized plan for fixes.">
 <meta name="twitter:image" content="https://www.wangyaodi.com/assets/og/ai-audits.jpg">
 <meta name="twitter:image:alt" content="AI and codebase audits: find what breaks before your users do.">
 
@@ -37,8 +38,8 @@
       "@id": "https://www.wangyaodi.com/ai-audits#webpage",
       "url": "https://www.wangyaodi.com/ai-audits",
       "name": "AI & Codebase Audits: Architecture & Hardening",
-      "description": "Codebase audits, AI & MCP architecture reviews, and demo-to-production hardening. Deepest in Rails & Ruby AI; open to general web and MCP apps.",
-      "dateModified": "2026-11-26",
+      "description": "Andy Wang reviews AI applications before launch, tracing jobs, permissions and tool calls. Get findings tied to your code and a prioritized plan for fixes.",
+      "dateModified": "2026-12-02",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://www.wangyaodi.com/assets/og/ai-audits.jpg",
@@ -674,12 +675,12 @@ ol.steps li strong{ color:var(--ink); font-weight:500; }
 <section id="top-hero" class="has-bg">
   <div class="wrap">
     <p class="section-label">AI &amp; codebase audits · Architecture, reliability &amp; hardening</p>
-    <h1 class="display reveal">Find what breaks before your <em>users</em> do.</h1>
-    <p class="lede reveal">Codebase audits, AI &amp; MCP architecture reviews,<br>and demo-to-production hardening.</p>
-    <p class="prose reveal">I read your codebase cold, trace where concurrency, permissions, external calls or user flows fail, and help you fix what matters—deepest in Rails &amp; Ruby AI, and open to general web and MCP apps. Already running a stable Rails app? See <a href="/rails-maintenance">Rails maintenance</a>, or <a href="/accessibility">standalone accessibility reviews</a>.</p>
+    <h1 class="display reveal">Codebase audits for <em>AI applications</em>.</h1>
+    <p class="lede reveal">Before launch, I trace what happens when a job runs twice, a tool call loses permission, or a provider times out. You get the evidence and a fix plan in priority order.</p>
+    <p class="prose reveal">I work most deeply in Rails and Ruby AI. For other web and MCP apps, I can <a href="#architecture">review the architecture</a> and agree with your team who will implement the fixes. Already running a stable Rails app? See <a href="/rails-maintenance">Rails maintenance</a>, or <a href="/accessibility">standalone accessibility reviews</a>.</p>
 
     <div class="btn-row reveal">
-      <a href="mailto:wangyaodi@gmail.com?subject=AI%20%26%20codebase%20audits%20enquiry" class="btn">Tell me about your app <span class="arr">↗</span></a>
+      <!--email_off--><a href="mailto:wangyaodi@gmail.com?subject=AI%20%26%20codebase%20audits%20enquiry" class="btn">Tell me about your app <span class="arr">↗</span></a><!--/email_off-->
       <button type="button" class="btn ghost" data-copy-email="wangyaodi@gmail.com" data-lead-topic="AI &amp; codebase audits enquiry">Copy email</button>
       <span class="copy-status" role="status"></span>
     </div>
@@ -919,7 +920,7 @@ ol.steps li strong{ color:var(--ink); font-weight:500; }
       <h2>Tell me about <em>your app</em>.</h2>
       <p class="prose">What does it do, what's it built with, and what are you trying to get ready for production? I'll give you a straight answer on whether an audit, architecture review or hardening sprint is the right place to start.</p>
       <div class="btn-row">
-        <a href="mailto:wangyaodi@gmail.com?subject=AI%20%26%20codebase%20audits%20enquiry" class="btn">Email Andy <span class="arr">↗</span></a>
+        <!--email_off--><a href="mailto:wangyaodi@gmail.com?subject=AI%20%26%20codebase%20audits%20enquiry" class="btn">Email Andy <span class="arr">↗</span></a><!--/email_off-->
         <button type="button" class="btn ghost" data-copy-email="wangyaodi@gmail.com" data-lead-topic="AI &amp; codebase audits enquiry">Copy email</button>
         <span class="copy-status" role="status"></span>
       </div>
@@ -972,7 +973,7 @@ ol.steps li strong{ color:var(--ink); font-weight:500; }
       <span>Oddly Near Far · UTC+8</span>
     </div>
     <div class="right">
-      <a href="mailto:wangyaodi@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+      <!--email_off--><a href="mailto:wangyaodi@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a><!--/email_off-->
       <a href="https://x.com/yorzi" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
       <a href="https://github.com/yorzi" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
       <a href="https://www.linkedin.com/in/yorzi/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
