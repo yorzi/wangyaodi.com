@@ -669,7 +669,6 @@ def build(texts, data):
                  full, "public/llms-full.txt", "the last-updated date")
     paths = ["/oss"]
     if home != texts[HOME]:
-        home = subst(modified, advance_date, home, "public/index.html", "the JSON-LD dateModified")
         paths.append("/")
     sitemap = texts[SITEMAP]
     for path in paths:

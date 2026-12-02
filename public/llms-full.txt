@@ -2,7 +2,7 @@
 
 > Senior Ruby on Rails and AI product engineer, based in UTC+8. Building web applications since 2005, on Rails since 2008, remote with US and European teams since 2011. Open to senior Rails and AI product engineering roles, AI & Codebase Audits (architecture, reliability and demo-to-production hardening), and Rails Maintenance & AI Integration Support, with Accessibility Reviews & Fixes available inside either service or standalone.
 
-This file is the full text version of https://www.wangyaodi.com/ for language models and AI search tools. The short index is at https://www.wangyaodi.com/llms.txt. Last updated 2 December 2026.
+This guide summarizes the profile and services at https://www.wangyaodi.com/. Each section links to its source. The blog section links to each article and its complete Markdown text. Use https://www.wangyaodi.com/llms.txt to find a source by question. Last updated 2 December 2026.
 
 ## Profile
 
@@ -63,7 +63,7 @@ Andy is open to senior and staff remote roles (full-time or long-term direct rem
 
 Source: https://www.wangyaodi.com/ai-audits
 
-Codebase audits, AI and MCP architecture reviews, and demo-to-production hardening for teams shipping AI features, agent workflows or apps built with AI coding tools (Cursor, Claude Code, Lovable or Bolt). The headline is "Find what breaks before your users do." Backed by Andy's public upstream open-source fixes across RubyLLM, ActiveAgent, Lewsnetter, MCP Ruby SDK, Chatwoot and Rails. The [background-job engineering article](https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering) walks through 12 of those contributions.
+Codebase audits, AI and MCP architecture reviews, and demo-to-production hardening for teams shipping AI features, agent workflows or apps built with AI coding tools (Cursor, Claude Code, Lovable or Bolt). Backed by Andy's public upstream open-source fixes across RubyLLM, ActiveAgent, Lewsnetter, MCP Ruby SDK, Chatwoot and Rails. The [background-job engineering article](https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering) walks through 12 of those contributions.
 
 ### Ways to work together
 
@@ -121,7 +121,7 @@ Ruby on Rails maintenance and AI integration support for existing Rails SaaS app
 
 Source: https://www.wangyaodi.com/accessibility
 
-Andy finds what stops people finishing the important tasks in a web app, such as sign-up, checkout or a key form, fixes it in the client's code, and checks back so it stays fixed. The headline is "Can everyone sign up and check out?" It focuses on people who use a keyboard instead of a mouse, a screen reader, or heavy zoom. Automated scanners help, but they cannot tell whether a real person can get to the end. It suits product teams and agencies who want practical engineering help rather than a badge. WCAG 2.2 is used as a guide. It is not a certificate, a full-site compliance statement or legal advice.
+Andy finds what stops people finishing the important tasks in a web app, such as sign-up, checkout or a key form, fixes it in the client's code, and checks back so it stays fixed. See the [published accessibility audit of this site](https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa) for the contrast changes, keyboard checks and limits of the evidence. It focuses on people who use a keyboard instead of a mouse, a screen reader, or heavy zoom. Automated scanners help, but they cannot tell whether a real person can get to the end. It suits product teams and agencies who want practical engineering help rather than a badge. WCAG 2.2 is used as a guide. It is not a certificate, a full-site compliance statement or legal advice.
 
 ### Three steps
 

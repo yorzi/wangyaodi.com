@@ -1,2 +1,5 @@
 /vibecare /ai-audits 301
 /vibecare.html /ai-audits 301
+/feed.xml /blog/feed.xml 301
+/favicon.ico /assets/favicon.png 301
+/assets/og/vibecare.jpg /assets/og/ai-audits.jpg 301
