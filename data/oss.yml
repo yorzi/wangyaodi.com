@@ -257,6 +257,18 @@ projects:
     name: "Lewsnetter"
     about: "A Rails email-marketing app: newsletters over SES, subscriptions, bounces and stats."
     prs:
+      - number: 154
+        merged: "2026-12-02"
+        title: "fix(ai): use a Cloudflare gateway that stores the API key"
+      - number: 153
+        merged: "2026-12-02"
+        title: "fix(ses): match bounced addresses stored with capitals"
+      - number: 152
+        merged: "2026-12-02"
+        title: "fix(lewsnetter-rails): use the external id on destroy"
+      - number: 151
+        merged: "2026-12-02"
+        title: "fix(sequences): edit a step email only through its step"
       - number: 146
         merged: "2026-12-01"
         title: "fix(sequences): record a send against the current enrollment"
@@ -559,6 +571,34 @@ projects:
       - number: 692
         merged: "2026-11-20"
         title: "fix: cancel in-flight requests when their session ends"
+  - repo: "Coolhand-Labs/squishling"
+    name: "squishling"
+    about: "Run a method as its Ruby implementation or an LLM call, returning the same schema-validated typed result."
+    prs:
+      - number: 180
+        merged: "2026-12-02"
+        title: "Leave a label Coolhand would reject undeclared"
+      - number: 179
+        merged: "2026-12-02"
+        title: "Keep the Coolhand request ID when a declaration is skipped"
+      - number: 177
+        merged: "2026-12-02"
+        title: "Cap OpenAI-compatible timeouts at 24 hours"
+      - number: 176
+        merged: "2026-12-02"
+        title: "Recognize the OpenAI PDF endpoint regardless of host case"
+      - number: 153
+        merged: "2026-11-30"
+        title: "Report every completed sample and its attempted models"
+      - number: 152
+        merged: "2026-11-30"
+        title: "Type results through chained and recursive schema references"
+      - number: 136
+        merged: "2026-11-30"
+        title: "Verify include_when: keywords on squish_rescue escalations"
+      - number: 135
+        merged: "2026-11-28"
+        title: "Handle non-object schemas in DisagreementError and Judge#verdict"
   - repo: "shakacode/react_on_rails"
     name: "React on Rails"
     about: "React components in Rails, with server rendering."
@@ -599,22 +639,6 @@ projects:
         merged: "2015-12-01"
         title: "#133 unnecessary gem if not server rendering"
         summary: "Drop an unnecessary gem when server rendering is off"
-  - repo: "Coolhand-Labs/squishling"
-    name: "squishling"
-    about: "Run a method as its Ruby implementation or an LLM call, returning the same schema-validated typed result."
-    prs:
-      - number: 153
-        merged: "2026-11-30"
-        title: "Report every completed sample and its attempted models"
-      - number: 152
-        merged: "2026-11-30"
-        title: "Type results through chained and recursive schema references"
-      - number: 136
-        merged: "2026-11-30"
-        title: "Verify include_when: keywords on squish_rescue escalations"
-      - number: 135
-        merged: "2026-11-28"
-        title: "Handle non-object schemas in DisagreementError and Judge#verdict"
   - repo: "SourceLabsLLC/administrate_batch_actions"
     name: "Administrate Batch Actions"
     about: "Batch actions for Administrate admin dashboards."
@@ -639,6 +663,9 @@ projects:
     name: "miru-web"
     about: "Miru | Time Tracking and Invoicing and Employee Benefits. Built using Ruby On Rails and ReactJS"
     prs:
+      - number: 2575
+        merged: "2026-12-02"
+        title: "fix: total analytics expenses in the company base currency"
       - number: 2573
         merged: "2026-11-30"
         title: "fix: respect employment dates in weekly timesheet reminders"
@@ -648,6 +675,21 @@ projects:
       - number: 2568
         merged: "2026-11-29"
         title: "v3.11.1: fix company timezone consistency in API requests"
+  - repo: "rails/rails"
+    name: "Rails"
+    about: "The Ruby on Rails framework."
+    prs:
+      - number: 60096
+        merged: "2026-12-02"
+        title: "Fix first(n) on ordered disable_joins association scopes"
+      - number: 59853
+        merged: "2026-11-18"
+        title: "Fix numericality parity checks raising for non-finite values"
+      - number: 59442
+        merged: "2026-11-01"
+        title: "Fix Ractor proxy savepoint rollback after before_commit"
+        summary: "Fix savepoint rollback through the Ractor connection proxy after `before_commit`"
+        featured: true
   - repo: "we-promise/sure"
     name: "Sure"
     about: "A self-hosted, open-source personal finance app."
@@ -671,18 +713,16 @@ projects:
       - number: 16699
         merged: "2026-11-17"
         title: "fix(mcp): consume OAuth callback state atomically"
-  - repo: "rails/rails"
-    name: "Rails"
-    about: "The Ruby on Rails framework."
+  - repo: "kigster/llm-evals"
+    name: "llm-evals"
+    about: "A CLI for comparing LLMs and prompt configurations over datasets, with custom adapters and scorers for your own application."
     prs:
-      - number: 59853
-        merged: "2026-11-18"
-        title: "Fix numericality parity checks raising for non-finite values"
-      - number: 59442
-        merged: "2026-11-01"
-        title: "Fix Ractor proxy savepoint rollback after before_commit"
-        summary: "Fix savepoint rollback through the Ractor connection proxy after `before_commit`"
-        featured: true
+      - number: 25
+        merged: "2026-12-02"
+        title: "Keep a run going when a tracker raises"
+      - number: 24
+        merged: "2026-12-02"
+        title: "Give each experiment its own adapter"
   - repo: "Studiosity/carmen-rails"
     name: "carmen-rails"
     about: "Country and region select helpers for Rails."
