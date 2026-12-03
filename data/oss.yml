@@ -15,7 +15,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-02"
+  last_verified: "2026-12-03"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   excluded_repos:
@@ -26,6 +26,18 @@ projects:
     name: "RubyLLM"
     about: "One Ruby API for OpenAI, Anthropic, Gemini and other providers, with Rails persistence built in."
     prs:
+      - number: 1919
+        merged: "2026-12-03"
+        title: "Keep teardown assertion failures inside their trial"
+      - number: 1915
+        merged: "2026-12-03"
+        title: "Forward config and mimeType in Gemini file attachments"
+      - number: 1914
+        merged: "2026-12-03"
+        title: "Redact streaming transcription provider errors"
+      - number: 1913
+        merged: "2026-12-03"
+        title: "Use protocol config when inlining Anthropic URL sources"
       - number: 1905
         merged: "2026-12-01"
         title: "Classify and redact Mistral conversation stream errors"
@@ -257,6 +269,24 @@ projects:
     name: "Lewsnetter"
     about: "A Rails email-marketing app: newsletters over SES, subscriptions, bounces and stats."
     prs:
+      - number: 171
+        merged: "2026-12-03"
+        title: "docs: correct deploy and architecture statements"
+      - number: 169
+        merged: "2026-12-03"
+        title: "docs(mcp): name the tools the server has"
+      - number: 167
+        merged: "2026-12-03"
+        title: "fix(mcp): build the metadata URL from the request origin"
+      - number: 165
+        merged: "2026-12-03"
+        title: "fix(oauth): answer 400 to a non-object registration"
+      - number: 163
+        merged: "2026-12-03"
+        title: "fix(events): read form-encoded auto_create as a boolean"
+      - number: 161
+        merged: "2026-12-03"
+        title: "fix(import): store list attributes from CSV as arrays"
       - number: 154
         merged: "2026-12-02"
         title: "fix(ai): use a Cloudflare gateway that stores the API key"
@@ -417,6 +447,21 @@ projects:
     name: "ActiveAgent"
     about: "A Rails framework for building AI agents."
     prs:
+      - number: 732
+        merged: "2026-12-03"
+        title: "Refuse a schema tools range filter that cannot apply"
+      - number: 731
+        merged: "2026-12-03"
+        title: "Pass a catalog set's keys and models to a project run"
+      - number: 730
+        merged: "2026-12-03"
+        title: "Keep cache_control on a single Anthropic text block"
+      - number: 729
+        merged: "2026-12-03"
+        title: "Clear a Symbol tool_choice in the RubyLLM provider"
+      - number: 674
+        merged: "2026-12-03"
+        title: "Fail a run as lost when its worker stops"
       - number: 717
         merged: "2026-11-17"
         title: "Refuse media content the RubyLLM provider would drop"
@@ -526,6 +571,9 @@ projects:
     name: "MCP Ruby SDK"
     about: "The official Ruby SDK for the Model Context Protocol servers and clients."
     prs:
+      - number: 736
+        merged: "2026-12-03"
+        title: "fix: validate transport timeouts and input round limits"
       - number: 740
         merged: "2026-12-01"
         title: "fix: start the Timeout thread before the tests run"
