@@ -859,7 +859,14 @@ h1.hero-headline .accent{ color:var(--accent); }
           <div class="line">Oddly Near Far<span>&middot;</span>UTC+8<span>&middot;</span>2026</div>
         </div>
       </aside>
-      <script>(()=>{var p=document.getElementById('portraitPhoto');if(!p)return;var i=(Math.floor(Date.now()/86400000)%14)+1;p.src='/assets/portraits/'+i+'.jpg';})();</script>
+      <script>
+        (() => {
+          const portrait = document.getElementById('portraitPhoto');
+          const day = Math.floor(Date.now() / 86400000);
+          const filename = (day % 14 + 1) + '.jpg';
+          portrait.src = new URL(filename, portrait.src).href;
+        })();
+      </script>
     </div>
 
     <div class="hero-stats reveal">
