@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-04"
+  last_verified: "2026-12-05"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -613,6 +613,18 @@ projects:
     about: "The official Ruby SDK for the Model Context Protocol servers and clients."
     contribution: "I worked on request cancellation and session shutdown in the official Ruby SDK for the Model Context Protocol."
     prs:
+      - number: 758
+        merged: "2026-12-04"
+        title: "fix: reject false pagination cursors"
+      - number: 755
+        merged: "2026-12-04"
+        title: "fix: forward metadata when defining a server prompt"
+      - number: 754
+        merged: "2026-12-04"
+        title: "fix: validate tool definitions before registration"
+      - number: 753
+        merged: "2026-12-04"
+        title: "fix: forward template arguments in get_prompt"
       - number: 736
         merged: "2026-12-03"
         title: "fix: validate transport timeouts and input round limits"
@@ -730,6 +742,31 @@ projects:
         merged: "2015-12-01"
         title: "#133 unnecessary gem if not server rendering"
         summary: "Drop an unnecessary gem when server rendering is off"
+  - repo: "rails/rails"
+    name: "Rails"
+    about: "The Ruby on Rails framework."
+    contribution: "I fixed Active Record edge cases in savepoint rollbacks and ordered association queries."
+    prs:
+      - number: 60099
+        merged: "2026-12-04"
+        title: "Generate scaffold partials where model rendering looks"
+      - number: 60098
+        merged: "2026-12-04"
+        title: "Align scaffold route helpers with the selected model"
+      - number: 60097
+        merged: "2026-12-03"
+        title: "Reset the JS fallback when view formats change"
+      - number: 60096
+        merged: "2026-12-02"
+        title: "Fix first(n) on ordered disable_joins association scopes"
+      - number: 59853
+        merged: "2026-11-18"
+        title: "Fix numericality parity checks raising for non-finite values"
+      - number: 59442
+        merged: "2026-11-01"
+        title: "Fix Ractor proxy savepoint rollback after before_commit"
+        summary: "Fix savepoint rollback through the Ractor connection proxy after `before_commit`"
+        featured: true
   - repo: "SourceLabsLLC/administrate_batch_actions"
     name: "Administrate Batch Actions"
     about: "Batch actions for Administrate admin dashboards."
@@ -750,25 +787,6 @@ projects:
         merged: "2021-08-19"
         title: "update router to meet the post method and avoid conflicts "
         summary: "Update the router to the POST method and avoid conflicts"
-  - repo: "rails/rails"
-    name: "Rails"
-    about: "The Ruby on Rails framework."
-    contribution: "I fixed Active Record edge cases in savepoint rollbacks and ordered association queries."
-    prs:
-      - number: 60097
-        merged: "2026-12-03"
-        title: "Reset the JS fallback when view formats change"
-      - number: 60096
-        merged: "2026-12-02"
-        title: "Fix first(n) on ordered disable_joins association scopes"
-      - number: 59853
-        merged: "2026-11-18"
-        title: "Fix numericality parity checks raising for non-finite values"
-      - number: 59442
-        merged: "2026-11-01"
-        title: "Fix Ractor proxy savepoint rollback after before_commit"
-        summary: "Fix savepoint rollback through the Ractor connection proxy after `before_commit`"
-        featured: true
   - repo: "saeloun/miru-web"
     name: "miru-web"
     about: "Miru | Time Tracking and Invoicing and Employee Benefits. Built using Ruby On Rails and ReactJS"
