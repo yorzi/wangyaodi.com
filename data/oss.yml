@@ -53,6 +53,9 @@ projects:
       - number: 1935
         merged: "2026-12-04"
         title: "Map streamed Responses citations onto delivered text"
+      - number: 1933
+        merged: "2026-12-04"
+        title: "Raise ConnectionError when a transcription stream ends early"
       - number: 1931
         merged: "2026-12-04"
         title: "Return a Refusal from System One judgments"
@@ -300,6 +303,12 @@ projects:
     about: "A Rails email-marketing app: newsletters over SES, subscriptions, bounces and stats."
     contribution: "I corrected newsletter recipient counts and made queued jobs recheck whether a scheduled email should still go out."
     prs:
+      - number: 175
+        merged: "2026-12-04"
+        title: "fix(sequences): retain exclusions across directory imports"
+      - number: 173
+        merged: "2026-12-04"
+        title: "fix(renderer): check the active MJML for preview text"
       - number: 171
         merged: "2026-12-03"
         title: "docs: correct deploy and architecture statements"

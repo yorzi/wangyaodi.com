@@ -143,11 +143,11 @@ Andy finds what stops people finishing the important tasks in a web app, such as
 
 Source: https://www.wangyaodi.com/oss
 
-As of 4 December 2026, Andy has 232 pull requests merged upstream by project maintainers, across 20 projects, with the first upstream merge in 2014. Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration.
+As of 4 December 2026, Andy has 235 pull requests merged upstream by project maintainers, across 20 projects, with the first upstream merge in 2014. Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration.
 
-- RubyLLM (crmne/ruby_llm): 81 merged PRs in 2026, for example: Keep a chat's file listing complete when one file vanishes during a write; Propagate chat cancellation to child fibers and Async tasks; Continue Gemini long-decode responses within a single assistant turn.
+- RubyLLM (crmne/ruby_llm): 82 merged PRs in 2026, for example: Keep a chat's file listing complete when one file vanishes during a write; Propagate chat cancellation to child fibers and Async tasks; Continue Gemini long-decode responses within a single assistant turn.
 - Rails (rails/rails): 4 merged PRs in 2026, for example: Fix savepoint rollback through the Ractor connection proxy after before_commit.
-- Lewsnetter (bborn/lewsnetter): 56 merged PRs in 2026, for example: Exclude already-delivered recipients from contact counters; Scope click actions to the current enrollment; Revalidate scheduled sends when claiming queued jobs.
+- Lewsnetter (bborn/lewsnetter): 58 merged PRs in 2026, for example: Exclude already-delivered recipients from contact counters; Scope click actions to the current enrollment; Revalidate scheduled sends when claiming queued jobs.
 - ActiveAgent (activeagents/activeagent): 35 merged PRs in 2026, for example: Record client-side MCP tool calls in eval replays; Claim a pending run atomically, so a duplicate job can't execute it twice; Prevent overlapping evaluation jobs from scoring twice.
 - MCP Ruby SDK (modelcontextprotocol/ruby-sdk): 16 merged PRs in 2026, for example: Cancel in-flight requests when their session ends.
 - Other projects: 40 merged PRs across 15 projects (Administrate Batch Actions, BigCommerce API, carmen-rails, Chatwoot, kt-paperclip, Langchain.rb, Langchain.rb Rails, llm-evals, miru-web, quepid, Rabel, React on Rails, squishling, Sure, Talorys), 2014–2026, including: Remove the jquery_ujs dependency (React on Rails); Clearer --help output for the install generator (React on Rails); Start the project CHANGELOG from past release notes (React on Rails); Stop the generator from overwriting application.js (React on Rails).
