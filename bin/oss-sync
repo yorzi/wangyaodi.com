@@ -527,10 +527,16 @@ def render_index_project(p):
     return out
 
 
+def latest_merge(p):
+    return max(pr["merged"] for pr in p["prs"])
+
+
 def split_projects(projects, selected_repos):
     by_repo = {p["repo"]: p for p in projects}
     selected = [by_repo.pop(repo) for repo in selected_repos if repo in by_repo]
+    # Most recently merged project first, then the busier one, then by name.
     others = sorted(by_repo.values(), key=lambda p: project_name(p).casefold())
+    others.sort(key=lambda p: (latest_merge(p), len(p["prs"])), reverse=True)
     return selected, others
 
 
