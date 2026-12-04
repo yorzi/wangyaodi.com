@@ -151,7 +151,7 @@ author's own repositories and anything listed under `meta.excluded_repos` or
 into someone else's repository is reported so it can be excluded by hand.
 The sync checks that every search page is complete and the distinct PR count matches GitHub's total before it removes records.
 
-The page opens with selected upstream projects. The lead project shows up to two example PRs and each additional pick shows one. Other projects appear alphabetically in a compact index. Opening a row reveals up to five PRs, and each project links to its complete merged-PR list on GitHub. New projects enter the index automatically.
+The page opens with selected upstream projects. The lead project shows up to two example PRs and each additional pick shows one. Other projects appear in a compact index, newest merge first (then more PRs, then name). Opening a row reveals up to five PRs, and each project links to its complete merged-PR list on GitHub. New projects enter the index automatically.
 
 Edit `data/oss.yml` and run `bin/oss-sync --render` to update the page.
 
