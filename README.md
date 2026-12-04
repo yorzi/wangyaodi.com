@@ -151,28 +151,16 @@ author's own repositories and anything listed under `meta.excluded_repos` or
 into someone else's repository is reported so it can be excluded by hand.
 The sync checks that every search page is complete and the distinct PR count matches GitHub's total before it removes records.
 
-The page shows projects with four or more merged PRs as rows, each with its
-featured PRs in place (or the newest five) and an "All N on GitHub" link to
-that repository's merged-PR filter. Smaller projects share an "Other
-projects" table (project, what was merged, year, a link to the GitHub
-filter), followed by one GitHub search link across all of them. The top of
-the page shows the stats. The homepage shows a generated contribution count in Background and links to `/oss`. Each project item is generated one per line, so a weekly
-refresh reads as a small `git diff`.
+The page opens with selected upstream projects. The lead project shows up to two example PRs and each additional pick shows one. Other projects appear alphabetically in a compact index. Opening a row reveals up to five PRs, and each project links to its complete merged-PR list on GitHub. New projects enter the index automatically.
 
-To change how something reads, edit `data/oss.yml` and run
-`bin/oss-sync --render`:
+Edit `data/oss.yml` and run `bin/oss-sync --render` to update the page.
 
-- `featured: true` on a pull request shows it in place on its project and
-  uses it as an example in `llms-full.txt`. Keep about three to five per
-  large project; the rest are linked on GitHub.
-- `summary:` rewords one pull request. Without it the upstream PR title is
-  used, cleaned of `fix(scope):` prefixes. Text in backticks renders as code.
-- `name:` and `about:` describe a project; `about` defaults to the GitHub
-  repository description.
-- `meta.description` (the share description) and `meta.llms_intro` (the
-  `llms-full.txt` summary) take `{total}`, `{projects}`, `{first}` and
-  `{second}`.
-- Projects are ordered by merged count, so a new project needs no placement.
+- `meta.selected_projects` lists repository names in display order. Put the lead project first. A project can be selected after a single merge.
+- `contribution` describes the author's work on a selected project. The page falls back to the project's `about` text.
+- `featured: true` on a PR gives it priority when choosing examples for the page and `llms-full.txt`. Without featured PRs, the most recent merges supply the examples.
+- `summary` rewords a PR title. Text in backticks renders as code.
+- `name` and `about` describe a project. The default description comes from GitHub.
+- `meta.description` (the share description) and `meta.llms_intro` (the full-text summary) accept `{total}`, `{projects}`, `{first}` and `{second}`. The last two refer to the projects with the most merges.
 
 Then run `bin/check-site` and push. `bin/check-site` also runs
 `bin/oss-sync --check`, so a page that was edited by hand, or a record that
