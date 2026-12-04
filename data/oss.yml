@@ -26,6 +26,27 @@ projects:
     name: "RubyLLM"
     about: "One Ruby API for OpenAI, Anthropic, Gemini and other providers, with Rails persistence built in."
     prs:
+      - number: 1945
+        merged: "2026-12-04"
+        title: "Raise TimeoutError when research polling hits its deadline"
+      - number: 1943
+        merged: "2026-12-04"
+        title: "Reject a read_file character offset past the end"
+      - number: 1941
+        merged: "2026-12-04"
+        title: "Keep matches when search_files runs out of time"
+      - number: 1939
+        merged: "2026-12-04"
+        title: "Find a bare alias through every provider's target"
+      - number: 1937
+        merged: "2026-12-04"
+        title: "Mark a Rails form question only when its answer is stored"
+      - number: 1935
+        merged: "2026-12-04"
+        title: "Map streamed Responses citations onto delivered text"
+      - number: 1931
+        merged: "2026-12-04"
+        title: "Return a Refusal from System One judgments"
       - number: 1919
         merged: "2026-12-03"
         title: "Keep teardown assertion failures inside their trial"
