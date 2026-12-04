@@ -1,5 +1,7 @@
 import json
+import re
 import runpy
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -40,3 +42,49 @@ class SyncTest(unittest.TestCase):
         found = self.fetch([search_page([1], 2), search_page([2], 2)])
         refreshed = sync["merge_data"](data, found, False)
         self.assertEqual([p["number"] for p in refreshed["projects"][0]["prs"]], [2, 1])
+
+
+class ProjectDisplayTest(unittest.TestCase):
+    def setUp(self):
+        self.data = {"meta": {"author": "contributor", "last_verified": "2026-12-04"}, "projects": []}
+        for name, count in [("Zulu", 8), ("Alpha", 3), ("Core", 1)]:
+            prs = [{"number": n, "merged": "2026-12-01", "title": f"Change {n}"} for n in range(count, 0, -1)]
+            self.data["projects"].append({"repo": f"org/{name}", "name": name, "prs": prs})
+
+    def test_refresh_preserves_editorial_order_notes_and_bounded_previews(self):
+        selected = ["org/Core", "org/Alpha"]
+        self.data["meta"]["selected_projects"] = selected
+        self.data["projects"][2]["contribution"] = "Queues & retries"
+        self.data["projects"][1]["prs"][-1]["featured"] = True
+        found = {p["repo"]: [dict(number=pr["number"]) for pr in p["prs"]] for p in self.data["projects"]}
+        found["org/Zulu"].append({"number": 9, "_merged": "2026-12-04", "_title": "New merge"})
+        refreshed = sync["merge_data"](self.data, found, False)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "oss.yml"
+            path.write_text(sync["dump_data"](refreshed), encoding="utf-8")
+            saved = sync["load_data"](path)
+        self.assertEqual(saved["meta"]["selected_projects"], selected)
+        page = sync["render"](saved)["projects"]
+        self.assertEqual(re.findall(r'<article class="selected-project" id="([^"]+)"', page), ["p-core", "p-alpha"])
+        self.assertIn("Queues &amp; retries", page)
+        self.assertIn('org/Alpha/pull/1"', page)
+        self.assertNotIn('org/Alpha/pull/3"', page)
+        self.assertEqual(page.count('id="p-zulu"'), 1)
+        self.assertIn('<details class="index-project" id="p-zulu">', page)
+        self.assertEqual(page.count("org/Zulu/pull/"), 5)
+        self.assertIn("9 merged PRs for Zulu on GitHub", page)
+
+    def test_old_or_removed_selections_fall_back_to_the_alphabetical_index(self):
+        for meta in ({}, {"selected_projects": ["org/Removed"]}):
+            with self.subTest(meta=meta):
+                self.data["meta"].update(meta)
+                result = sync["render"](self.data)
+                self.assertNotIn("<article", result["projects"])
+                self.assertNotIn("Selected projects", result["stats"])
+                self.assertEqual(re.findall(r'<details class="index-project" id="([^"]+)"', result["projects"]),
+                                 ["p-alpha", "p-core", "p-zulu"])
+
+    def test_all_selected_projects_have_no_empty_index_or_jump_link(self):
+        self.data["meta"]["selected_projects"] = [p["repo"] for p in self.data["projects"]]
+        result = sync["render"](self.data)
+        self.assertNotIn("other-projects", result["projects"] + result["stats"])

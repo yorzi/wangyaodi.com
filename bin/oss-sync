@@ -22,9 +22,8 @@ authored by the account in meta.author; merged by the project's maintainers
 (PRs in the author's own repositories, the repositories under
 meta.excluded_repos and the PRs under meta.excluded_prs are left out).
 
-data/oss.yml is written by this script. Hand-edit only `summary:`, `featured:`,
-a project's `name`/`about`, and the meta text and exclusion lists; everything
-else is refreshed from GitHub. Re-run with --render after editing.
+data/oss.yml keeps editorial fields alongside the GitHub record. Edit the
+selected projects, contribution notes and PR summaries there, then --render.
 """
 
 import datetime
@@ -34,6 +33,7 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "oss.yml")
@@ -44,12 +44,8 @@ LLMS_FULL = os.path.join(ROOT, "public", "llms-full.txt")
 SITEMAP = os.path.join(ROOT, "public", "sitemap.xml")
 SITE = "https://www.wangyaodi.com"
 
-# A project with at least MAJOR merged PRs gets its own row; smaller ones
-# share the "Other projects" table. A major project with more than IN_PLACE
-# PRs shows its featured ones (or the newest IN_PLACE) and links to the rest
-# on GitHub.
-MAJOR = 4
-IN_PLACE = 5
+# Keep the expanded project index readable even for a large repository.
+INDEX_PREVIEW = 5
 
 HEADER = """\
 # Open-source record for public/oss.html, the LLM files and the /oss lastmod.
@@ -58,8 +54,10 @@ HEADER = """\
 # request merged by that project's maintainers. Do not hand-edit numbers,
 # dates or titles. You may edit:
 #   summary:        how one pull request reads (`code` renders as code)
-#   featured: true  show the PR in place on its project and in llms-full.txt
+#   featured: true  prefer this PR when choosing examples
 #   name:/about:    how a project is named and described
+#   contribution:   a short account of your work on a selected project
+#   selected_projects: ordered list of repos to highlight, lead project first
 #   meta text       description and llms_intro ({total}, {projects},
 #                   {first}, {second} are filled in)
 #   excluded_repos / excluded_prs ("owner/repo#123") to leave work out
@@ -73,10 +71,10 @@ DEFAULT_DESCRIPTION = ("{total} pull requests merged upstream across {projects} 
                        "projects, including {first} and {second} — reliability and integration work.")
 DEFAULT_INTRO = "Most of the work is reliability and Rails integration."
 
-PROJECT_KEYS = ("repo", "name", "about", "prs")
+PROJECT_KEYS = ("repo", "name", "about", "contribution", "prs")
 PR_KEYS = ("number", "merged", "title", "summary", "featured")
 META_ORDER = ("author", "last_verified", "description", "llms_intro")
-META_LISTS = ("excluded_repos", "excluded_prs")
+META_LISTS = ("selected_projects", "excluded_repos", "excluded_prs")
 
 
 class DataError(Exception):
@@ -108,8 +106,7 @@ def load_data(path=DATA):
         raise SystemExit(f"{os.path.relpath(path, ROOT)} is missing; run bin/oss-sync to create it")
     meta, projects = {}, []
     mode, list_key, cur, cur_pr, in_prs = None, None, None, None, False
-    for lineno, raw in enumerate(open(path, encoding="utf-8"), 1):
-        line = raw.rstrip("\n")
+    for lineno, line in enumerate(Path(path).read_text(encoding="utf-8").split("\n"), 1):
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
             continue
@@ -203,6 +200,11 @@ def validate(meta, projects):
     for k in META_LISTS:
         if not isinstance(meta[k], list):
             raise DataError(f"data/oss.yml: meta.{k} must be a list")
+    selected = meta["selected_projects"]
+    if any(not isinstance(repo, str) or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo) for repo in selected):
+        raise DataError("data/oss.yml: selected_projects entries must look like owner/repo")
+    if len(set(selected)) != len(selected):
+        raise DataError("data/oss.yml: selected_projects lists the same repo twice")
     for ref in meta["excluded_prs"]:
         if not re.fullmatch(r"[\w.-]+/[\w.-]+#\d+", str(ref)):
             raise DataError(f'data/oss.yml: excluded_prs entry "{ref}" must look like owner/repo#123')
@@ -214,6 +216,8 @@ def validate(meta, projects):
         if repo in seen:
             raise DataError(f"data/oss.yml: {repo} is listed twice")
         seen.add(repo)
+        if "contribution" in p and not isinstance(p["contribution"], str):
+            raise DataError(f"data/oss.yml: {repo} contribution must be text")
         if not p.get("prs"):
             raise DataError(f"data/oss.yml: {repo} has no pull requests; remove the project instead")
         numbers = set()
@@ -254,10 +258,9 @@ def dump_data(data):
     out.append("projects:")
     for p in projects:
         out.append(f'  - repo: {_q(p["repo"])}')
-        if p.get("name"):
-            out.append(f'    name: {_q(p["name"])}')
-        if p.get("about"):
-            out.append(f'    about: {_q(p["about"])}')
+        for key in ("name", "about", "contribution"):
+            if p.get(key):
+                out.append(f'    {key}: {_q(p[key])}')
         out.append("    prs:")
         for pr in p["prs"]:
             out.append(f'      - number: {pr["number"]}')
@@ -468,16 +471,15 @@ def repo_prs_url(p):
     return f'https://github.com/{p["repo"]}/pulls?q=is%3Apr+author%3A{p["_author"]}+is%3Amerged'
 
 
-def search_url(author, repos=()):
-    """A GitHub search for the author's merged public PRs, optionally in some repos."""
+def search_url(author):
+    """A GitHub search for the author's merged public PRs."""
     q = f"is%3Apr+is%3Amerged+is%3Apublic+author%3A{author}"
-    q += "".join(f"+repo%3A{r.replace('/', '%2F')}" for r in repos)
     return f"https://github.com/search?q={q}&amp;type=pullrequests"
 
 
 def pr_item(p, pr):
-    return (f'<li><span class="ref"><a href="https://github.com/{p["repo"]}/pull/{pr["number"]}" {EXT}>'
-            f'#{pr["number"]}</a></span><span class="what">{mono(display(pr))}</span></li>')
+    return (f'<li><a href="https://github.com/{p["repo"]}/pull/{pr["number"]}" {EXT}>'
+            f'<span class="ref">#{pr["number"]}</span> <span>{mono(display(pr))}</span></a></li>')
 
 
 def pr_list(p, prs, pad):
@@ -486,51 +488,50 @@ def pr_list(p, prs, pad):
             + [f"{pad}</ul>"])
 
 
-def project_head(p, tag, pad):
+def all_prs_link(p):
     n = len(p["prs"])
-    lines = [f'{pad}<{tag} class="name"><a href="https://github.com/{p["repo"]}" {EXT}>'
-             f'{html.escape(project_name(p))}</a></{tag}>',
-             f'{pad}<p class="meta"><span class="count">{n} merged</span> · {years(p["prs"])} · '
-             f'<a href="{repo_prs_url(p)}" {EXT}>{html.escape(p["repo"])}</a></p>']
-    if p.get("about"):
-        lines.append(f'{pad}<p class="about">{mono(p["about"])}</p>')
-    return lines
+    label = f'{n} merged PR{"s" if n != 1 else ""}'
+    return (f'<a class="linked" href="{repo_prs_url(p)}" {EXT} '
+            f'aria-label="{label} for {html.escape(project_name(p))} on GitHub">{label} ↗</a>')
 
 
-def render_major(p):
-    prs = p["prs"]
-    out = [f'      <article class="oss-project reveal" id="{anchor(p)}">',
-           '        <div class="p-side">']
-    out += project_head(p, "h3", "          ")
-    out += ['        </div>', '        <div class="p-list">']
-    if len(prs) <= IN_PLACE:
-        out += pr_list(p, prs, "          ")
-    else:
-        shown = featured(p) or prs[:IN_PLACE]
-        label = "Selected" if featured(p) else "Newest"
-        out.append(f'          <p class="pr-year">{label}</p>')
-        out += pr_list(p, shown, "          ")
-        out.append(f'          <p class="more mono"><a class="linked" href="{repo_prs_url(p)}" {EXT}>'
-                   f'All {len(prs)} on GitHub &rarr;</a></p>')
-    out += ['        </div>', '      </article>']
+def render_selected(p, lead):
+    name = html.escape(project_name(p))
+    out = [f'      <article class="selected-project" id="{anchor(p)}">',
+           f'        <h3><a href="https://github.com/{p["repo"]}" {EXT}>{name}</a></h3>']
+    note = p.get("contribution") or p.get("about")
+    if note:
+        out.append(f'        <p class="contribution">{mono(note)}</p>')
+    examples = featured(p) or p["prs"]
+    out += pr_list(p, examples[:2 if lead else 1], "        ")
+    out += [f'        <p class="project-meta">{all_prs_link(p)} <span>· {years(p["prs"])}</span></p>',
+            '      </article>']
     return out
 
 
-def render_minor(p):
-    n = len(p["prs"])
-    what = "".join(f'<span class="item">{mono(display(pr))}</span>' for pr in p["prs"])
-    return [f'        <tr id="{anchor(p)}">'
-            f'<th scope="row"><a href="https://github.com/{p["repo"]}" {EXT}>{html.escape(project_name(p))}</a></th>'
-            f'<td class="what">{what}</td>'
-            f'<td class="yr">{years(p["prs"])}</td>'
-            f'<td class="n"><a href="{repo_prs_url(p)}" {EXT}>{n} PR{"s" if n != 1 else ""} &nearr;</a></td></tr>']
+def render_index_project(p):
+    prs = p["prs"]
+    n = len(prs)
+    out = [f'      <details class="index-project" id="{anchor(p)}">',
+           f'        <summary><span class="index-name">{html.escape(project_name(p))}</span> '
+           f'<span class="index-year">{years(prs)}</span> <span class="index-count">{n} '
+           f'PR{"s" if n != 1 else ""}</span></summary>',
+           '        <div class="index-work">']
+    if p.get("about"):
+        out.append(f'          <p>{mono(p["about"])}</p>')
+    preview = prs if n <= INDEX_PREVIEW else featured(p) or prs
+    out += pr_list(p, preview[:INDEX_PREVIEW], "          ")
+    out += [f'          <p class="project-meta"><a class="linked" href="https://github.com/{p["repo"]}" {EXT}>'
+            f'{html.escape(p["repo"])}</a> <span>·</span> {all_prs_link(p)}</p>',
+            '        </div>', '      </details>']
+    return out
 
 
-def split_projects(projects):
-    major = [p for p in projects if len(p["prs"]) >= MAJOR]
-    minor = sorted((p for p in projects if len(p["prs"]) < MAJOR), key=lambda p: p["repo"].lower())
-    minor.sort(key=lambda p: max(pr["merged"] for pr in p["prs"]), reverse=True)
-    return major, minor
+def split_projects(projects, selected_repos):
+    by_repo = {p["repo"]: p for p in projects}
+    selected = [by_repo.pop(repo) for repo in selected_repos if repo in by_repo]
+    others = sorted(by_repo.values(), key=lambda p: project_name(p).casefold())
+    return selected, others
 
 
 def render(data):
@@ -542,42 +543,46 @@ def render(data):
     first = min(int(pr["merged"][:4]) for p in projects for pr in p["prs"])
     flagship = projects[0]
     verified = fmt_long(meta["last_verified"])
-    major, minor = split_projects(projects)
+    selected, others = split_projects(projects, meta.get("selected_projects", []))
 
+    projects_label = "Selected projects" if selected else "Project index"
+    jumps = [f'<a class="linked" href="#projects">{projects_label} ↓</a>']
+    if selected and others:
+        jumps.append('<a class="linked" href="#other-projects">Other projects ↓</a>')
+    jumps.append('<a class="linked" href="#maintained">Projects I maintain ↓</a>')
     out_stats = "\n".join([
-        '    <div class="oss-stats reveal">',
-        f'      <div class="cell"><div class="num">{n_total}</div><div class="lbl">PRs merged upstream</div></div>',
-        f'      <div class="cell"><div class="num">{n_projects}</div><div class="lbl">upstream projects</div></div>',
-        f'      <div class="cell"><div class="num">{merged_this_year(data)}</div><div class="lbl">merged in {year}</div></div>',
-        f'      <div class="cell"><div class="num">{len(flagship["prs"])}</div><div class="lbl">into {html.escape(project_name(flagship))}</div></div>',
+        '    <div class="oss-record">',
+        '      <dl class="oss-stats">',
+        f'        <div><dt>PRs merged upstream</dt><dd>{n_total}</dd></div>',
+        f'        <div><dt>Upstream projects</dt><dd>{n_projects}</dd></div>',
+        f'        <div><dt>Merged in {year}</dt><dd>{merged_this_year(data)}</dd></div>',
+        f'        <div><dt>Into {html.escape(project_name(flagship))}</dt><dd>{len(flagship["prs"])}</dd></div>',
+        '      </dl>',
+        f'      <p class="oss-note">First merge in {first} · Verified <time datetime="{meta["last_verified"]}">{verified}</time></p>',
         '    </div>',
-        f'    <p class="oss-note mono muted reveal">Verified on '
-        f'<time datetime="{meta["last_verified"]}">{verified}</time> · '
-        f'first upstream merge {first} · <a class="linked" href="#projects">by project &darr;</a></p>',
+        '    <nav class="oss-jumps" aria-label="On this page">' + ' '.join(jumps) + '</nav>',
     ])
 
-    proj = ['    <div class="oss-projects">']
-    for p in major:
-        proj += render_major(p)
-    proj.append('    </div>')
-    if minor:
-        n_minor = sum(len(p["prs"]) for p in minor)
-        proj += [f'    <h3 class="oss-h3 reveal">Other projects <span class="muted">· '
-                 f'{len(minor)} projects, {n_minor} merged</span></h3>',
-                 '    <div class="oss-table-wrap reveal">',
-                 '      <table class="oss-table">',
-                 '        <thead><tr><th scope="col">Project</th><th scope="col">What was merged</th>'
-                 '<th scope="col">Year</th><th scope="col" class="n">GitHub</th></tr></thead>',
-                 '        <tbody>']
-        for p in minor:
-            proj += render_minor(p)
-        proj += ['        </tbody>', '      </table>', '    </div>']
-    links = []
-    if minor:
-        links.append(f'<a class="linked" href="{search_url(meta["author"], [p["repo"] for p in minor])}" {EXT}>'
-                     f'These {n_minor} on GitHub &rarr;</a>')
-    links.append(f'<a class="linked" href="{search_url(meta["author"])}" {EXT}>Every merged PR on GitHub &rarr;</a>')
-    proj.append('    <p class="section-more mono muted reveal">' + " &nbsp;·&nbsp; ".join(links) + '</p>')
+    proj = []
+    if selected:
+        proj += ['    <h2 class="display">Selected <em>upstream projects</em></h2>',
+                 '    <div class="selected-grid">']
+        for i, p in enumerate(selected):
+            proj += render_selected(p, lead=(i == 0))
+        proj.append('    </div>')
+    if others:
+        heading = 'Other projects' if selected else 'Upstream projects'
+        n_other = sum(len(p["prs"]) for p in others)
+        proj += ['    <div class="index-heading" id="other-projects">',
+                 f'      <h2>{heading}</h2>',
+                 f'      <p>{len(others)} project{"s" if len(others) != 1 else ""} · '
+                 f'{n_other} merged PR{"s" if n_other != 1 else ""}</p>', '    </div>',
+                 '    <div class="project-index">']
+        for p in others:
+            proj += render_index_project(p)
+        proj.append('    </div>')
+    proj.append(f'    <p class="section-more mono"><a class="linked" href="{search_url(meta["author"])}" {EXT}>'
+                'Search my merged PRs on GitHub ↗</a></p>')
     out_projects = "\n".join(proj)
 
     llms_line = (f'- Open source: {n_total} pull requests merged upstream as of {verified}, '
@@ -589,16 +594,16 @@ def render(data):
     full = [f'As of {verified}, Andy has {n_total} pull requests merged upstream by project '
             f'maintainers, across {n_projects} projects, with the first upstream merge in {first}. '
             + fill(meta.get("llms_intro") or DEFAULT_INTRO, data), ""]
-    for p in major:
+    for p in selected:
         examples = [plain(pr) for pr in (featured(p) or p["prs"])[:3]]
         full.append(f'- {project_name(p)} ({p["repo"]}): {len(p["prs"])} merged PRs in {years(p["prs"])}, '
                     'for example: ' + "; ".join(examples) + '.')
-    if minor:
-        prs = [pr for p in minor for pr in p["prs"]]
-        names = ", ".join(project_name(p) for p in minor)
-        line = (f'- Other projects: {len(prs)} merged PRs across {len(minor)} projects '
+    if others:
+        prs = [pr for p in others for pr in p["prs"]]
+        names = ", ".join(project_name(p) for p in others)
+        line = (f'- {heading}: {len(prs)} merged PRs across {len(others)} projects '
                 f'({names}), {years(prs)}')
-        picks = [f'{plain(pr)} ({project_name(p)})' for p in minor for pr in featured(p)]
+        picks = [f'{plain(pr)} ({project_name(p)})' for p in others for pr in featured(p)]
         full.append(line + (', including: ' + "; ".join(picks) if picks else "") + '.')
 
     home_signal = (
