@@ -2,7 +2,7 @@
 
 > Senior Ruby on Rails and AI product engineer, based in UTC+8. Building web applications since 2005, on Rails since 2008, remote with US and European teams since 2011. Open to senior Rails and AI product engineering roles, AI & Codebase Audits (architecture, reliability and demo-to-production hardening), and Rails Maintenance & AI Integration Support, with Accessibility Reviews & Fixes available inside either service or standalone.
 
-This guide summarizes the profile and services at https://www.wangyaodi.com/. Each section links to its source. The blog section links to each article and its complete Markdown text. Use https://www.wangyaodi.com/llms.txt to find a source by question. Last updated 3 December 2026.
+This guide summarizes the profile and services at https://www.wangyaodi.com/. Each section links to its source. The blog section links to each article and its complete Markdown text. Use https://www.wangyaodi.com/llms.txt to find a source by question. Last updated 4 December 2026.
 
 ## Profile
 
@@ -143,7 +143,7 @@ Andy finds what stops people finishing the important tasks in a web app, such as
 
 Source: https://www.wangyaodi.com/oss
 
-As of 3 December 2026, Andy has 223 pull requests merged upstream by project maintainers, across 20 projects, with the first upstream merge in 2014. Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration.
+As of 4 December 2026, Andy has 225 pull requests merged upstream by project maintainers, across 20 projects, with the first upstream merge in 2014. Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration.
 
 - RubyLLM (crmne/ruby_llm): 74 merged PRs in 2026, for example: Keep a chat's file listing complete when one file vanishes during a write; Propagate chat cancellation to child fibers and Async tasks; Continue Gemini long-decode responses within a single assistant turn.
 - Lewsnetter (bborn/lewsnetter): 56 merged PRs in 2026, for example: Exclude already-delivered recipients from contact counters; Scope click actions to the current enrollment; Revalidate scheduled sends when claiming queued jobs.
@@ -152,8 +152,9 @@ As of 3 December 2026, Andy has 223 pull requests merged upstream by project mai
 - squishling (Coolhand-Labs/squishling): 8 merged PRs in 2026, for example: Leave a label Coolhand would reject undeclared; Keep the Coolhand request ID when a declaration is skipped; Cap OpenAI-compatible timeouts at 24 hours.
 - React on Rails (shakacode/react_on_rails): 8 merged PRs in 2015–2016, for example: Remove the jquery_ujs dependency; Clearer --help output for the install generator; Start the project CHANGELOG from past release notes.
 - Administrate Batch Actions (SourceLabsLLC/administrate_batch_actions): 4 merged PRs in 2021, for example: Toggle action buttons from the selection; Pass html_options through the helper and update the specs; Refine the helper and update the specs.
+- Rails (rails/rails): 4 merged PRs in 2026, for example: Fix savepoint rollback through the Ractor connection proxy after before_commit.
 - miru-web (saeloun/miru-web): 4 merged PRs in 2026, for example: Total analytics expenses in the company base currency; Respect employment dates in weekly timesheet reminders; Exclude deleted invoices from accounts aging.
-- Other projects: 18 merged PRs across 12 projects (llm-evals, Rails, quepid, Sure, Chatwoot, Talorys, Langchain.rb Rails, Langchain.rb, kt-paperclip, carmen-rails, BigCommerce API, Rabel), 2014–2026, including: Fix savepoint rollback through the Ractor connection proxy after before_commit (Rails).
+- Other projects: 16 merged PRs across 11 projects (quepid, llm-evals, Sure, Chatwoot, Talorys, Langchain.rb Rails, Langchain.rb, kt-paperclip, carmen-rails, BigCommerce API, Rabel), 2014–2026.
 
 ### Maintained projects
 

@@ -15,7 +15,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-03"
+  last_verified: "2026-12-04"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   excluded_repos:
@@ -707,6 +707,24 @@ projects:
         merged: "2021-08-19"
         title: "update router to meet the post method and avoid conflicts "
         summary: "Update the router to the POST method and avoid conflicts"
+  - repo: "rails/rails"
+    name: "Rails"
+    about: "The Ruby on Rails framework."
+    prs:
+      - number: 60097
+        merged: "2026-12-03"
+        title: "Reset the JS fallback when view formats change"
+      - number: 60096
+        merged: "2026-12-02"
+        title: "Fix first(n) on ordered disable_joins association scopes"
+      - number: 59853
+        merged: "2026-11-18"
+        title: "Fix numericality parity checks raising for non-finite values"
+      - number: 59442
+        merged: "2026-11-01"
+        title: "Fix Ractor proxy savepoint rollback after before_commit"
+        summary: "Fix savepoint rollback through the Ractor connection proxy after `before_commit`"
+        featured: true
   - repo: "saeloun/miru-web"
     name: "miru-web"
     about: "Miru | Time Tracking and Invoicing and Employee Benefits. Built using Ruby On Rails and ReactJS"
@@ -723,21 +741,6 @@ projects:
       - number: 2568
         merged: "2026-11-29"
         title: "v3.11.1: fix company timezone consistency in API requests"
-  - repo: "rails/rails"
-    name: "Rails"
-    about: "The Ruby on Rails framework."
-    prs:
-      - number: 60096
-        merged: "2026-12-02"
-        title: "Fix first(n) on ordered disable_joins association scopes"
-      - number: 59853
-        merged: "2026-11-18"
-        title: "Fix numericality parity checks raising for non-finite values"
-      - number: 59442
-        merged: "2026-11-01"
-        title: "Fix Ractor proxy savepoint rollback after before_commit"
-        summary: "Fix savepoint rollback through the Ractor connection proxy after `before_commit`"
-        featured: true
   - repo: "we-promise/sure"
     name: "Sure"
     about: "A self-hosted, open-source personal finance app."
@@ -771,6 +774,16 @@ projects:
       - number: 24
         merged: "2026-12-02"
         title: "Give each experiment its own adapter"
+  - repo: "o19s/quepid"
+    name: "quepid"
+    about: "Improve your OpenSearch, Elasticsearch, Solr, Vectara, Algolia and Custom Search search quality."
+    prs:
+      - number: 1929
+        merged: "2026-12-03"
+        title: "fix: Cut Jev's state down to its size limit"
+      - number: 1918
+        merged: "2026-11-28"
+        title: "fix: recognize JudgementFinalizer out-of-scale annotations in Judgement#unrateable_reason"
   - repo: "Studiosity/carmen-rails"
     name: "carmen-rails"
     about: "Country and region select helpers for Rails."
@@ -803,13 +816,6 @@ projects:
         merged: "2021-12-14"
         title: "Add rails 7 version specific fix for AttachmentSizeValidator"
         summary: "Rails 7 fix for AttachmentSizeValidator"
-  - repo: "o19s/quepid"
-    name: "quepid"
-    about: "Improve your OpenSearch, Elasticsearch, Solr, Vectara, Algolia and Custom Search search quality."
-    prs:
-      - number: 1918
-        merged: "2026-11-28"
-        title: "fix: recognize JudgementFinalizer out-of-scale annotations in Judgement#unrateable_reason"
   - repo: "patterns-ai-core/langchainrb"
     name: "Langchain.rb"
     about: "Build LLM-powered applications in Ruby."
