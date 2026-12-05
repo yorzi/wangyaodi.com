@@ -572,25 +572,32 @@ def render(data):
     ])
 
     proj = []
+    search_link = (f'    <p class="section-more mono"><a class="linked" href="{search_url(meta["author"])}" {EXT}>'
+                   'Search my merged PRs on GitHub ↗</a></p>')
     if selected:
-        proj += ['    <h2 class="display">Selected <em>upstream projects</em></h2>',
+        proj += ['<section class="selected-band" aria-labelledby="selected-heading">',
+                 '  <div class="wrap">',
+                 '    <h2 class="display" id="selected-heading">Selected <em>upstream projects</em></h2>',
                  '    <div class="selected-grid">']
         for p in selected:
             proj += render_selected(p)
         proj.append('    </div>')
+        if not others:
+            proj.append(search_link)
+        proj += ['  </div>', '</section>']
     if others:
         heading = 'Other projects' if selected else 'Upstream projects'
         n_other = sum(len(p["prs"]) for p in others)
-        proj += ['    <div class="index-heading" id="other-projects">',
-                 f'      <h2>{heading}</h2>',
+        proj += ['<section class="directory-band" id="other-projects" aria-labelledby="directory-heading">',
+                 '  <div class="wrap">',
+                 '    <div class="index-heading">',
+                 f'      <h2 id="directory-heading">{heading}</h2>',
                  f'      <p>{len(others)} project{"s" if len(others) != 1 else ""} · '
                  f'{n_other} merged PR{"s" if n_other != 1 else ""}</p>', '    </div>',
                  '    <ul class="project-index" role="list">']
         for p in others:
             proj += render_index_project(p)
-        proj.append('    </ul>')
-    proj.append(f'    <p class="section-more mono"><a class="linked" href="{search_url(meta["author"])}" {EXT}>'
-                'Search my merged PRs on GitHub ↗</a></p>')
+        proj += ['    </ul>', search_link, '  </div>', '</section>']
     out_projects = "\n".join(proj)
 
     llms_line = (f'- Open source: {n_total} pull requests merged upstream as of {verified}, '
