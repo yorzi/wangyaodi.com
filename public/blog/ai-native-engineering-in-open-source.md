@@ -12,7 +12,7 @@ This is the Markdown copy of the post, for AI tools and agents. The web page has
 
 On 22 April 2026, Sierra published [The AI-native interview](https://sierra.ai/blog/the-ai-native-interview). They removed their coding and algorithm interviews and replaced them with an AI-native onsite: candidates plan a product, build it with the AI tools of their choice, then review it with the interviewers. Because that onsite tests building from zero, Sierra also began piloting a debugging interview for taking a feature “from 1->N in an existing, messy codebase”: candidates get a medium-sized codebase and a colleague's draft pull request, then review and improve it while iterating with coding agents.
 
-That pilot describes most of my working days. From 16 September to 4 December 2026, upstream maintainers merged 223 of my pull requests across 12 public Ruby and AI repositories, part of the 241 merged pull requests across 20 projects on my [open-source page](https://www.wangyaodi.com/oss). Most are reliability fixes in code I did not write: concurrency races, savepoint rollbacks, stale background jobs and stream shutdown order.
+Much of that pilot looks like my working days. From 16 September to 4 December 2026, upstream maintainers merged 223 of my pull requests across 12 public Ruby and AI repositories, part of the 241 merged pull requests across 20 projects on my [open-source page](https://www.wangyaodi.com/oss). Most are reliability fixes in code I did not write: concurrency races, savepoint rollbacks, stale background jobs and stream shutdown order. One difference matters, though. In open source I choose the problem and cut its scope myself. A candidate in Sierra's round inherits a colleague's draft of a cross-cutting feature with the scope already set, and has to work out what the author intended before deciding whether to repair the approach or replace it.
 
 **In short:** Sierra is piloting a debugging interview: improve a colleague's draft pull request in an existing codebase while working with coding agents. Five of my 223 recently merged open-source pull requests, in Rails, ActiveAgent, RubyLLM, Lewsnetter and MCP Ruby SDK, show the workflow I use for that kind of work: find the broken invariant, pivot when the first design fails, judge AI review suggestions, and prove the fix.
 
@@ -42,11 +42,11 @@ In an existing codebase with coding agents in the editor, I read that as four ha
 
 Working in 12 codebases I did not write over 80 days pushed me to make those habits repeatable. Each pull request goes through the same loop, with a clear line between what I hand to an AI tool and what I check myself.
 
-> **Figure 1. The loop behind these pull requests. AI tools speed up mapping, scaffolding and critique; scoping, pivoting and verification stay with me.**
+> **Figure 1. The four steps of this post as one loop. AI tools speed up mapping, scaffolding and critique; choosing the bug, the design and the fix, and proving it, stay with me.**
 >
 > Four-step workflow for fixes in an existing codebase, separating AI assistance from my own judgment.
 >
-> Four steps from left to right. Step 1, Find: pick one invariant and trace state across a queue, lock or stream; AI maps the call graph and sibling paths; I isolate one bug and split off side findings. Step 2, Scope: fix the invariant where the state is owned; AI inspects the repository's existing conventions; I pick the smallest safe mechanism. Step 3, Pivot: let CI, older adapters and review break the design; AI reviewers look for missed races; I switch designs and name the trade-offs. Step 4, Prove: tests that force the bug, mutation checks and stated limits; AI drafts the test harness and checks the PR description against the diff; I revert each guard and report the gaps.
+> Four steps from left to right, matching the four sections of this post. Step 1, Find the invariant: trace one rule across a queue, lock or stream; AI maps the call graph and sibling paths; I isolate one bug and split off side findings. Step 2, Pivot when it fails: let CI and older adapters break the first design; AI finds existing patterns in the repository; I switch designs and name the trade-offs. Step 3, Judge AI suggestions: AI reviewers attack the diff and propose fixes; I pick the fix that needs the least and prove it with a test. Step 4, Prove the fix: forced races, mutation checks and stated limits; AI drafts the test harness and checks the PR description against the diff; I revert each guard and report the gaps.
 
 ## Find the broken invariant (Rails #59442 · Lewsnetter #80)
 
@@ -211,9 +211,10 @@ Sierra's redesign reflects what teams now need from senior engineers: someone wh
 
 ## Limits worth knowing
 
-**In short:** Five selected pull requests illustrate a repeatable workflow for existing codebases. They are not a controlled study, and they don't cover building a product from zero.
+**In short:** Five selected pull requests illustrate a repeatable workflow for existing codebases. They are not a controlled study, they don't cover building a product from zero, and in each one I chose the problem instead of inheriting someone else's draft.
 
 - **Selected examples, not a study:** I chose these five from the 223 merged in that period because each shows a decision you can inspect in a diff, a review thread or a test. They don't measure merge rates, the time AI tools saved, or how often these bugs occur in deployed apps, and they don't mean every fix needs a 4.5-to-1 test ratio.
+- **Choosing the problem is not inheriting it:** In open source I pick bugs with a clear boundary, an explicit invariant and an observable result, and split side issues into separate pull requests. Sierra's round hands you a colleague's draft with its scope already set. Recovering another person's intent and deciding whether to repair or rewrite their approach is a different skill, and these examples show it only in part: the pivot in ActiveAgent `#664` replaced my own first design, not someone else's.
 - **1-to-N debugging is only half of Sierra's process:** Open-source bug fixes exercise system understanding, debugging, scoping and verification well. They don't replace 0-to-1 product framing, customer conversations or owning a product roadmap over years.
 - **Local environments still have blind spots:** Rails `#59442` was not run on PostgreSQL or MySQL locally, and ActiveAgent `#664` covered PostgreSQL with a standalone probe of one statement. CI matrices and targeted probes close part of that gap, not all of it.
 - **AI capabilities keep moving:** Sierra says the level of AI allowed in its debugging interview is still undecided, because new models can zero-shot many fixes. The durable skill is not a particular prompt or tool; it is framing the invariant, checking constraints and proving the fix.
