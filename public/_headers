@@ -16,6 +16,6 @@ https://:project.pages.dev/*
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
 
-# Images and the resume keep their file names when they change, so cache them for a day, not forever.
+# Images use stable file names and are cached for one day.
 /assets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
