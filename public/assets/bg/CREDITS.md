@@ -4,7 +4,7 @@ The six photographs listed below come from [Unsplash](https://unsplash.com/licen
 
 | File | Used on | Photo | Photographer |
 | --- | --- | --- | --- |
-| `desk.jpg` | Home hero | https://unsplash.com/photos/wLCtMeH6cw4 | Ghost (@ghost2002) |
+| `desk.jpg` | Home hero and Open source maintained projects | https://unsplash.com/photos/wLCtMeH6cw4 | Ghost (@ghost2002) |
 | `shavings.jpg` | Home services & AI & codebase audits hero | https://unsplash.com/photos/hdW4rZPHe2g | Clem Onojeghuo (@clemono) |
 | `sea.jpg` | Home contact | https://unsplash.com/photos/IZ01rjX0XQA | Thomas Vimare (@vimarethomas) |
 | `watch.jpg` | Rails maintenance hero | https://unsplash.com/photos/HNsBsXOmfEM | Ruben Caldera (@scdone123) |

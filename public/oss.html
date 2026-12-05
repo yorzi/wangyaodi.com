@@ -286,38 +286,58 @@ h2.display{
 }
 h1.display em, h2.display em{ font-family:var(--f-serif); font-style:italic; font-weight:400; font-size:1.1em; letter-spacing:-0.01em; color:var(--ink); }
 
-/* first section under a sticky nav, no hero above it */
-#oss{ padding: clamp(34px, 5vw, 68px) 0 clamp(24px, 3vw, 38px); }
-#projects{ padding: clamp(40px, 5vw, 68px) 0; border-top:1px solid var(--rule); }
-#maintained{ border-top:1px solid var(--rule); }
-
-/* ─────────────────────────  IMAGE BANDS  ───────────────────────── */
-/* A grayscale photo from assets/bg (credits in assets/bg/CREDITS.md) under a
-   wash of the theme's own colour behind the introduction and figures.
-   Dark themes dim the photo instead of inverting it. */
-.has-bg{ isolation:isolate; overflow:hidden; --wash:var(--bg); --bg-pos:center; }
-.has-bg::before,
-.has-bg::after{ content:""; position:absolute; inset:0; pointer-events:none; }
-.has-bg::before{
-  z-index:-2; bottom:auto; height:min(100%, 880px); /* tall sections keep the photo at the top */
-  background:var(--bg-img) var(--bg-pos)/cover no-repeat; filter:grayscale(1) contrast(1.05);
-  -webkit-mask-image:linear-gradient(to bottom, #000 70%, transparent);
-  mask-image:linear-gradient(to bottom, #000 70%, transparent);
+/* ─────────────────────────  SECTION BACKGROUNDS  ───────────────────────── */
+:root{
+  --hero-bg:#1c2c3d; --hero-link:#b5d9ff;
+  --selected-bg:#e6edf2; --directory-bg:#f6f1e7; --maintained-bg:#e0e9e2;
 }
-.has-bg.flip::before{ transform:scaleX(-1); }
-.has-bg::after{
-  z-index:-1;
-  background:linear-gradient(100deg,
-    var(--wash) 0%,
-    color-mix(in oklab, var(--wash) 90%, transparent) 42%,
-    color-mix(in oklab, var(--wash) 78%, transparent) 100%);
+html[data-theme="ink"]{
+  --hero-bg:#101923; --hero-link:var(--accent);
+  --selected-bg:#18212c; --directory-bg:#211e1a; --maintained-bg:#192921;
 }
-html[data-theme="ink"] .has-bg::before,
-html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65) contrast(1.1); }
+html[data-theme="terminal"]{
+  --hero-bg:#0a1d18; --hero-link:var(--accent);
+  --selected-bg:#112d25; --directory-bg:#101f17; --maintained-bg:#1b3227;
+}
+#oss{
+  --ink:#f6f8fa; --ink-soft:#dee7ed; --ink-mute:#c1d0da; --rule:rgb(221 234 244 / 30%);
+  --accent:var(--hero-link); --accent-ink:var(--hero-bg);
+  padding:clamp(40px,5vw,76px) 0 clamp(28px,3.5vw,48px);
+  background-color:var(--hero-bg);
+  background-image:linear-gradient(100deg, var(--hero-bg) 5%, color-mix(in srgb,var(--hero-bg) 93%,transparent) 46%, color-mix(in srgb,var(--hero-bg) 70%,transparent)),
+    url('/assets/bg/type.jpg');
+  background-position:center, center 52%; background-size:cover;
+  color:var(--ink);
+}
+.selected-band, .directory-band, #maintained{
+  padding:clamp(40px,5vw,72px) 0; border-top:1px solid var(--rule);
+}
+.selected-band{
+  --grid-line:color-mix(in srgb,var(--ink) 5%,transparent);
+  background-color:var(--selected-bg);
+  background-image:linear-gradient(100deg,var(--selected-bg) 8%,transparent 95%),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px),
+    linear-gradient(var(--grid-line) 1px,transparent 1px);
+  background-size:auto,48px 48px,48px 48px;
+}
+.directory-band{ background:var(--directory-bg); }
+#maintained{ background:var(--maintained-bg); isolation:isolate; }
+#maintained::before{
+  content:""; position:absolute; inset:0 0 auto auto; z-index:-1; pointer-events:none;
+  width:min(80%,1100px); height:min(100%,360px);
+  background:linear-gradient(to bottom,transparent 35%,var(--maintained-bg)),
+    linear-gradient(100deg,var(--maintained-bg) 5%,color-mix(in srgb,var(--maintained-bg) 90%,transparent) 55%,color-mix(in srgb,var(--maintained-bg) 72%,transparent)),
+    url('/assets/bg/desk.jpg') center 50%/cover no-repeat;
+}
+html[data-theme="ink"] :is(.selected-band,.directory-band,#maintained){ --ink-mute:#aaa599; }
+html[data-theme="terminal"] :is(.selected-band,.directory-band,#maintained){ --ink-mute:#a0bdac; }
 @media (max-width:720px){
-  .has-bg::after{ background:color-mix(in oklab, var(--wash) 86%, transparent); }
+  #oss{ background-image:linear-gradient(115deg, color-mix(in srgb,var(--hero-bg) 98%,transparent), color-mix(in srgb,var(--hero-bg) 86%,transparent)),url('/assets/bg/type.jpg'); }
+  #maintained::before{ width:100%; height:240px; opacity:.55; }
 }
-#oss.has-bg{ --bg-img:url('/assets/bg/type.jpg'); --bg-pos:center 50%; }
+@media (forced-colors:active){
+  #oss, .selected-band, #maintained::before{ background-image:none; }
+}
 
 /* ─────────────────────────  OPEN SOURCE  ───────────────────────── */
 .oss-intro{ max-width:72ch; text-wrap:pretty; }
@@ -376,7 +396,6 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
 
 /* Other upstream projects */
 .index-heading{ display:flex; flex-wrap:wrap; gap:4px 18px; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
-.selected-grid + .index-heading{ margin-top:clamp(42px,5vw,74px); }
 .index-heading h2{ margin:0; font:700 clamp(24px,2.5vw,32px)/1.2 var(--f-display); letter-spacing:-.035em; }
 .index-heading p, .index-year{ margin:0; font:400 12px/1.5 var(--f-mono); color:var(--ink-mute); }
 .project-index{ display:grid; grid-template-columns:minmax(0,1fr); column-gap:clamp(26px,4vw,52px); margin:0; padding:0; list-style:none; }
@@ -394,7 +413,7 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
   #projects, #maintained, #other-projects, .selected-project, .index-project{ scroll-margin-top:108px; }
 }
 @media(max-width:360px){
-  #projects > .wrap{ padding-inline:14px; }
+  #projects .wrap{ padding-inline:14px; }
   .selected-project:first-child{ padding-inline:9px; }
   .pr-links{ column-gap:4px; }
   .pr-links .pr-total{ padding-inline-start:4px; }
@@ -503,11 +522,11 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
 
 <main id="main">
 <!-- ─────────────────────────  OPEN SOURCE  ───────────────────────── -->
-<section id="oss" class="has-bg">
+<section id="oss" aria-labelledby="oss-title">
   <div class="wrap oss-overview">
     <div>
       <p class="section-label">Open source</p>
-      <h1 class="display">My open-source work in <em>Ruby, Rails and AI</em>.</h1>
+      <h1 class="display" id="oss-title">My open-source work in <em>Ruby, Rails and AI</em>.</h1>
       <div class="oss-intro">
         <p>I contribute fixes to the projects I build on, from rolling back a Rails database transaction to cancelling an AI tool call. The counts cover pull requests merged by upstream maintainers.</p>
       </div>
@@ -529,10 +548,11 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
 </section>
 
 <!-- ─────────────────────────  PROJECTS  ───────────────────────── -->
-<section id="projects">
-  <div class="wrap">
+<div id="projects">
     <!-- oss:projects:start -->
-    <h2 class="display">Selected <em>upstream projects</em></h2>
+<section class="selected-band" aria-labelledby="selected-heading">
+  <div class="wrap">
+    <h2 class="display" id="selected-heading">Selected <em>upstream projects</em></h2>
     <div class="selected-grid">
       <article class="selected-project" id="p-ruby-llm">
         <header>
@@ -585,8 +605,12 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
         </div>
       </article>
     </div>
-    <div class="index-heading" id="other-projects">
-      <h2>Other projects</h2>
+  </div>
+</section>
+<section class="directory-band" id="other-projects" aria-labelledby="directory-heading">
+  <div class="wrap">
+    <div class="index-heading">
+      <h2 id="directory-heading">Other projects</h2>
       <p>15 projects · 40 merged PRs</p>
     </div>
     <ul class="project-index" role="list">
@@ -667,15 +691,16 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
       </li>
     </ul>
     <p class="section-more mono"><a class="linked" href="https://github.com/search?q=is%3Apr+is%3Amerged+is%3Apublic+author%3Ayorzi&amp;type=pullrequests" target="_blank" rel="noopener">Search my merged PRs on GitHub ↗</a></p>
-    <!-- oss:projects:end -->
   </div>
 </section>
+    <!-- oss:projects:end -->
+</div>
 
 <!-- ─────────────────────────  MAINTAINED  ───────────────────────── -->
-<section id="maintained">
+<section id="maintained" aria-labelledby="maintained-heading">
   <div class="wrap">
     <p class="section-label">Maintained</p>
-    <h2 class="display reveal">Projects I maintain, mostly <em>RubyLLM</em> and Rails extensions.</h2>
+    <h2 class="display reveal" id="maintained-heading">Projects I maintain, mostly <em>RubyLLM</em> and Rails extensions.</h2>
     <div class="oss-intro reveal">
       <p>Unofficial community projects — small, focused, and documented in their READMEs, including what they don't do yet.</p>
     </div>
