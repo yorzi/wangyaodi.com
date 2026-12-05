@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-05"
+  last_verified: "2026-12-07"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -35,6 +35,18 @@ projects:
     about: "A Ruby library for calling AI providers through one API and storing conversations in Rails."
     contribution: "I fixed file listings during concurrent writes, made cancellation reach child tasks, and kept long Gemini replies in one chat turn."
     prs:
+      - number: 1955
+        merged: "2026-12-05"
+        title: "Resume the task that asked a question"
+      - number: 1953
+        merged: "2026-12-05"
+        title: "Retry batch answers after message callbacks fail"
+      - number: 1917
+        merged: "2026-12-05"
+        title: "Reject embedding batch results with mismatched count"
+      - number: 1864
+        merged: "2026-12-05"
+        title: "Apply Agent.context before resolving model on create"
       - number: 1945
         merged: "2026-12-04"
         title: "Raise TimeoutError when research polling hits its deadline"
@@ -303,6 +315,18 @@ projects:
     about: "A Rails app for sending newsletters and email sequences through Amazon SES."
     contribution: "I fixed contact counts, stopped old clicks from changing a new enrollment, and prevented canceled campaigns from sending."
     prs:
+      - number: 189
+        merged: "2026-12-06"
+        title: "fix(sequences): clear exclusions when a sequence is deleted"
+      - number: 188
+        merged: "2026-12-06"
+        title: "fix(sequences): show cohorts on a single-sequence index"
+      - number: 183
+        merged: "2026-12-05"
+        title: "fix(ses): keep the first delivery timestamp"
+      - number: 181
+        merged: "2026-12-05"
+        title: "fix(ses): persist topic routes before subscribing"
       - number: 175
         merged: "2026-12-04"
         title: "fix(sequences): retain exclusions across directory imports"
@@ -613,6 +637,24 @@ projects:
     about: "The official Ruby library for building Model Context Protocol clients and servers."
     contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
     prs:
+      - number: 768
+        merged: "2026-12-06"
+        title: "fix: isolate subscription listener reporting failures"
+      - number: 766
+        merged: "2026-12-06"
+        title: "fix: validate stdio arguments before starting the process"
+      - number: 764
+        merged: "2026-12-06"
+        title: "fix: preserve explicit null structured tool results"
+      - number: 759
+        merged: "2026-12-06"
+        title: "fix: isolate default completion results"
+      - number: 757
+        merged: "2026-12-06"
+        title: "fix: read sampling and roots capabilities through the shared lookup"
+      - number: 756
+        merged: "2026-12-05"
+        title: "fix: guard optional discovery identity metadata"
       - number: 758
         merged: "2026-12-04"
         title: "fix: reject false pagination cursors"
@@ -675,6 +717,48 @@ projects:
       - number: 692
         merged: "2026-11-20"
         title: "fix: cancel in-flight requests when their session ends"
+        featured: true
+  - repo: "rails/rails"
+    name: "Rails"
+    about: "A full-stack Ruby framework for building web applications."
+    contribution: "I corrected scaffold partial paths and fixed two Active Record bugs in ordered association queries and savepoint rollbacks."
+    prs:
+      - number: 60093
+        merged: "2026-12-06"
+        title: "Preserve an empty alt on Action Text attachments"
+      - number: 60152
+        merged: "2026-12-05"
+        title: "Return an enumerator for blockless inherited options iteration"
+      - number: 60135
+        merged: "2026-12-05"
+        title: "Return an owned tempfile when opening local blob IO"
+      - number: 60134
+        merged: "2026-12-05"
+        title: "Clean up tempfiles when opening a blob fails"
+      - number: 60133
+        merged: "2026-12-05"
+        title: "Avoid counting scoped associations for default async jobs"
+      - number: 60099
+        merged: "2026-12-04"
+        title: "Generate scaffold partials where model rendering looks"
+        featured: true
+      - number: 60098
+        merged: "2026-12-04"
+        title: "Align scaffold route helpers with the selected model"
+      - number: 60097
+        merged: "2026-12-03"
+        title: "Reset the JS fallback when view formats change"
+      - number: 60096
+        merged: "2026-12-02"
+        title: "Fix first(n) on ordered disable_joins association scopes"
+        featured: true
+      - number: 59853
+        merged: "2026-11-18"
+        title: "Fix numericality parity checks raising for non-finite values"
+      - number: 59442
+        merged: "2026-11-01"
+        title: "Fix Ractor proxy savepoint rollback after before_commit"
+        summary: "Fix savepoint rollback through the Ractor connection proxy after `before_commit`"
         featured: true
   - repo: "Coolhand-Labs/squishling"
     name: "squishling"
@@ -746,33 +830,6 @@ projects:
         merged: "2015-12-01"
         title: "#133 unnecessary gem if not server rendering"
         summary: "Drop an unnecessary gem when server rendering is off"
-  - repo: "rails/rails"
-    name: "Rails"
-    about: "A full-stack Ruby framework for building web applications."
-    contribution: "I corrected scaffold partial paths and fixed two Active Record bugs in ordered association queries and savepoint rollbacks."
-    prs:
-      - number: 60099
-        merged: "2026-12-04"
-        title: "Generate scaffold partials where model rendering looks"
-        featured: true
-      - number: 60098
-        merged: "2026-12-04"
-        title: "Align scaffold route helpers with the selected model"
-      - number: 60097
-        merged: "2026-12-03"
-        title: "Reset the JS fallback when view formats change"
-      - number: 60096
-        merged: "2026-12-02"
-        title: "Fix first(n) on ordered disable_joins association scopes"
-        featured: true
-      - number: 59853
-        merged: "2026-11-18"
-        title: "Fix numericality parity checks raising for non-finite values"
-      - number: 59442
-        merged: "2026-11-01"
-        title: "Fix Ractor proxy savepoint rollback after before_commit"
-        summary: "Fix savepoint rollback through the Ractor connection proxy after `before_commit`"
-        featured: true
   - repo: "SourceLabsLLC/administrate_batch_actions"
     name: "Administrate Batch Actions"
     about: "An extension for performing bulk actions in Administrate dashboards."
@@ -811,6 +868,20 @@ projects:
       - number: 2568
         merged: "2026-11-29"
         title: "v3.11.1: fix company timezone consistency in API requests"
+  - repo: "o19s/quepid"
+    name: "quepid"
+    about: "A tool for measuring how relevant a search engine’s results are."
+    contribution: "I fixed how the search assistant trims saved data and how the app reports AI ratings outside the scoring scale."
+    prs:
+      - number: 1927
+        merged: "2026-12-05"
+        title: "fix: Count judge activity sparkline days on SQLite"
+      - number: 1929
+        merged: "2026-12-03"
+        title: "fix: Cut Jev's state down to its size limit"
+      - number: 1918
+        merged: "2026-11-28"
+        title: "fix: recognize JudgementFinalizer out-of-scale annotations in Judgement#unrateable_reason"
   - repo: "we-promise/sure"
     name: "Sure"
     about: "A self-hosted, open-source personal finance app."
@@ -847,17 +918,6 @@ projects:
       - number: 24
         merged: "2026-12-02"
         title: "Give each experiment its own adapter"
-  - repo: "o19s/quepid"
-    name: "quepid"
-    about: "A tool for measuring how relevant a search engine’s results are."
-    contribution: "I fixed how the search assistant trims saved data and how the app reports AI ratings outside the scoring scale."
-    prs:
-      - number: 1929
-        merged: "2026-12-03"
-        title: "fix: Cut Jev's state down to its size limit"
-      - number: 1918
-        merged: "2026-11-28"
-        title: "fix: recognize JudgementFinalizer out-of-scale annotations in Judgement#unrateable_reason"
   - repo: "Studiosity/carmen-rails"
     name: "carmen-rails"
     about: "Country and region select helpers for Rails."
