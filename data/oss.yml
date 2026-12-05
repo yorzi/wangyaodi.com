@@ -35,6 +35,18 @@ projects:
     about: "A Ruby library for calling AI providers through one API and storing conversations in Rails."
     contribution: "I fixed file listings during concurrent writes, made cancellation reach child tasks, and kept long Gemini replies in one chat turn."
     prs:
+      - number: 1955
+        merged: "2026-12-05"
+        title: "Resume the task that asked a question"
+      - number: 1953
+        merged: "2026-12-05"
+        title: "Retry batch answers after message callbacks fail"
+      - number: 1917
+        merged: "2026-12-05"
+        title: "Reject embedding batch results with mismatched count"
+      - number: 1864
+        merged: "2026-12-05"
+        title: "Apply Agent.context before resolving model on create"
       - number: 1945
         merged: "2026-12-04"
         title: "Raise TimeoutError when research polling hits its deadline"
@@ -613,6 +625,9 @@ projects:
     about: "The official Ruby library for building Model Context Protocol clients and servers."
     contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
     prs:
+      - number: 756
+        merged: "2026-12-05"
+        title: "fix: guard optional discovery identity metadata"
       - number: 758
         merged: "2026-12-04"
         title: "fix: reject false pagination cursors"
@@ -675,6 +690,42 @@ projects:
       - number: 692
         merged: "2026-11-20"
         title: "fix: cancel in-flight requests when their session ends"
+        featured: true
+  - repo: "rails/rails"
+    name: "Rails"
+    about: "A full-stack Ruby framework for building web applications."
+    contribution: "I corrected scaffold partial paths and fixed two Active Record bugs in ordered association queries and savepoint rollbacks."
+    prs:
+      - number: 60152
+        merged: "2026-12-05"
+        title: "Return an enumerator for blockless inherited options iteration"
+      - number: 60135
+        merged: "2026-12-05"
+        title: "Return an owned tempfile when opening local blob IO"
+      - number: 60134
+        merged: "2026-12-05"
+        title: "Clean up tempfiles when opening a blob fails"
+      - number: 60099
+        merged: "2026-12-04"
+        title: "Generate scaffold partials where model rendering looks"
+        featured: true
+      - number: 60098
+        merged: "2026-12-04"
+        title: "Align scaffold route helpers with the selected model"
+      - number: 60097
+        merged: "2026-12-03"
+        title: "Reset the JS fallback when view formats change"
+      - number: 60096
+        merged: "2026-12-02"
+        title: "Fix first(n) on ordered disable_joins association scopes"
+        featured: true
+      - number: 59853
+        merged: "2026-11-18"
+        title: "Fix numericality parity checks raising for non-finite values"
+      - number: 59442
+        merged: "2026-11-01"
+        title: "Fix Ractor proxy savepoint rollback after before_commit"
+        summary: "Fix savepoint rollback through the Ractor connection proxy after `before_commit`"
         featured: true
   - repo: "Coolhand-Labs/squishling"
     name: "squishling"
@@ -746,33 +797,6 @@ projects:
         merged: "2015-12-01"
         title: "#133 unnecessary gem if not server rendering"
         summary: "Drop an unnecessary gem when server rendering is off"
-  - repo: "rails/rails"
-    name: "Rails"
-    about: "A full-stack Ruby framework for building web applications."
-    contribution: "I corrected scaffold partial paths and fixed two Active Record bugs in ordered association queries and savepoint rollbacks."
-    prs:
-      - number: 60099
-        merged: "2026-12-04"
-        title: "Generate scaffold partials where model rendering looks"
-        featured: true
-      - number: 60098
-        merged: "2026-12-04"
-        title: "Align scaffold route helpers with the selected model"
-      - number: 60097
-        merged: "2026-12-03"
-        title: "Reset the JS fallback when view formats change"
-      - number: 60096
-        merged: "2026-12-02"
-        title: "Fix first(n) on ordered disable_joins association scopes"
-        featured: true
-      - number: 59853
-        merged: "2026-11-18"
-        title: "Fix numericality parity checks raising for non-finite values"
-      - number: 59442
-        merged: "2026-11-01"
-        title: "Fix Ractor proxy savepoint rollback after before_commit"
-        summary: "Fix savepoint rollback through the Ractor connection proxy after `before_commit`"
-        featured: true
   - repo: "SourceLabsLLC/administrate_batch_actions"
     name: "Administrate Batch Actions"
     about: "An extension for performing bulk actions in Administrate dashboards."
