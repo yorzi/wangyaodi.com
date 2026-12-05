@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-native engineering in open source — Andy Wang</title>
+<meta name="description" content="How I find bugs, pivot when a first fix breaks, use AI tools critically, and verify pull requests across 12 unfamiliar open-source codebases.">
+<meta name="author" content="Andy Wang">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="help" type="text/plain" title="Site guide and source links" href="/llms.txt">
+<link rel="canonical" href="https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="alternate" type="application/atom+xml" title="Andy Wang — Blog" href="/blog/feed.xml">
+<link rel="alternate" type="text/markdown" title="This post in Markdown, for AI tools" href="/blog/ai-native-engineering-in-open-source.md">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Andy Wang">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source">
+<meta property="og:title" content="AI-native engineering in open source">
+<meta property="og:description" content="How I find bugs, pivot when a first fix breaks, use AI tools critically, and verify pull requests across 12 unfamiliar open-source codebases.">
+<meta property="og:image" content="https://www.wangyaodi.com/assets/og/blog-ai-native-engineering-in-open-source.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI-native engineering in open source: 223 merged PRs across 12 repositories, and five fixes examined in detail across Rails, ActiveAgent, RubyLLM, Lewsnetter, and MCP Ruby SDK.">
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:author" content="https://www.wangyaodi.com/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI-native engineering in open source">
+<meta name="twitter:description" content="How I find bugs, pivot when a first fix breaks, use AI tools critically, and verify pull requests across 12 unfamiliar open-source codebases.">
+<meta name="twitter:image" content="https://www.wangyaodi.com/assets/og/blog-ai-native-engineering-in-open-source.jpg">
+<meta name="twitter:site" content="@yorzi">
+<meta name="twitter:creator" content="@yorzi">
+<meta name="twitter:image:alt" content="AI-native engineering in open source: 223 merged PRs across 12 repositories, and five fixes examined in detail across Rails, ActiveAgent, RubyLLM, Lewsnetter, and MCP Ruby SDK.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source#post",
+      "url": "https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source",
+      "mainEntityOfPage": "https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source",
+      "headline": "AI-native engineering in open source",
+      "description": "How I find bugs, pivot when a first fix breaks, use AI tools critically, and verify pull requests across 12 unfamiliar open-source codebases.",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "image": [
+        "https://www.wangyaodi.com/assets/og/blog-ai-native-engineering-in-open-source.jpg",
+        "https://www.wangyaodi.com/assets/blog/ai-native-engineering-in-open-source/summary.jpg"
+      ],
+      "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "text/markdown",
+        "contentUrl": "https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source.md"
+      },
+      "keywords": ["AI-native engineering", "open source", "debugging", "Ruby on Rails", "verification", "coding agents"],
+      "author": { "@id": "https://www.wangyaodi.com/#person" },
+      "publisher": { "@id": "https://www.wangyaodi.com/#person" },
+      "isPartOf": { "@id": "https://www.wangyaodi.com/blog/#blog" },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+(() => {
+  if (location.origin !== 'https://www.wangyaodi.com') return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-10DB1YDXR8', { content_group: 'blog' });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-10DB1YDXR8';
+  document.head.append(tag);
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Montserrat:wght@500;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<!-- theme & reading mode: set before the page draws, so neither flashes -->
+<script>(()=>{document.documentElement.classList.add('js');try{var t=localStorage.getItem('wyd_theme_v1');if(t!=='paper'&&t!=='ink'&&t!=='terminal')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';document.documentElement.setAttribute('data-theme',t);var m=new URLSearchParams(location.search).get('read')||localStorage.getItem('wyd_read_mode');if(m==='brief')document.documentElement.setAttribute('data-read','brief');}catch(e){}})();</script>
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+
+<a id="top"></a>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ─────────────────────────  NAV  ───────────────────────── -->
+<nav class="nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <div class="brand-wrap">
+      <a href="/" class="brand"><span class="dot" aria-hidden="true"></span><strong>Andy Wang</strong><span>— senior rails &amp; ai product engineer</span></a>
+      <a href="/hire-me" class="nav-hire">hire me</a>
+    </div>
+    <div style="display:flex; align-items:center; gap:18px;">
+      <div class="nav-links">
+        <a href="/#work">work</a>
+        <a href="/#services">services</a>
+        <a href="/oss">oss</a>
+        <a href="/blog/" class="active">blog</a>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-term" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4 17 10 11 4 5"></polyline>
+          <line x1="12" y1="19" x2="20" y2="19"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─────────────────────────  POST  ───────────────────────── -->
+<main id="main">
+<article class="post">
+  <div class="wrap">
+    <header class="post-head">
+      <p class="post-meta">
+        <a href="/blog/">← Blog</a><span class="sep">/</span>
+        <time datetime="2026-12-05">5 Dec 2026</time><span class="sep">·</span>
+        <span data-reading-time>16 min read</span><span class="sep">·</span>
+        <a class="post-made" href="#how-this-was-made" title="Written with AI from my merged open-source pull requests and Sierra's interview post, checked against GitHub">Written with AI</a><span class="sep">·</span>
+        <span class="post-tags" aria-label="Topics"><span>#OpenSource</span><span>#AI</span><span>#Rails</span><span>#Testing</span></span>
+      </p>
+      <h1>AI-native engineering in <em>open source</em></h1>
+      <div class="read-mode" role="group" aria-label="Reading mode">
+        <button type="button" data-read-mode="full" aria-pressed="true"><b>Full post</b><span data-read-time="full"></span></button>
+        <button type="button" data-read-mode="brief" aria-pressed="false"><b>Brief</b><span data-read-time="brief"></span></button>
+      </div>
+      <p class="dek">Sierra's AI-native interview focuses on judgment, pivoting, and 1-to-N debugging in messy codebases. Here is the workflow behind 223 merged open-source pull requests, from finding a broken invariant to proving the fix.</p>
+    </header>
+
+    <div class="post-layout">
+    <aside class="post-rail" aria-label="On this page">
+      <div class="post-rail-inner">
+        <details class="toc">
+          <summary>On this page</summary>
+          <p class="rail-label">On this page</p>
+          <ol data-toc></ol>
+        </details>
+        <div class="rail-block">
+          <p class="rail-label">Share</p>
+          <div class="rail-share">
+            <a class="icon-btn" href="https://x.com/intent/post?text=AI-native%20engineering%20in%20open%20source%3A%20how%20I%20find%20bugs%2C%20pivot%20when%20fixes%20break%2C%20use%20AI%20critically%2C%20and%20prove%20pull%20requests%20across%2012%20codebases.%20By%20%40yorzi&amp;url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fai-native-engineering-in-open-source" target="_blank" rel="noopener" data-share="x" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+            <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fai-native-engineering-in-open-source" target="_blank" rel="noopener" data-share="linkedin" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </div>
+        <div class="rail-block">
+          <p class="rail-label">Read with AI</p>
+          <div class="rail-actions">
+            <a class="pill" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fai-native-engineering-in-open-source.md%20and%20walk%20me%20through%20the%20four-stage%201-to-N%20workflow%20using%20its%20five%20open-source%20pull%20requests%3A%20one%20section%20at%20a%20time%2C%20in%20plain%20words%2C%20with%20one%20question%20for%20me%20after%20each%20section%20before%20you%20move%20on." target="_blank" rel="noopener" data-ai="claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask Claude</a>
+            <a class="pill" href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fai-native-engineering-in-open-source.md%20and%20walk%20me%20through%20the%20four-stage%201-to-N%20workflow%20using%20its%20five%20open-source%20pull%20requests%3A%20one%20section%20at%20a%20time%2C%20in%20plain%20words%2C%20with%20one%20question%20for%20me%20after%20each%20section%20before%20you%20move%20on." target="_blank" rel="noopener" data-ai="chatgpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask ChatGPT</a>
+            <button class="pill" type="button" data-copy-url="/blog/ai-native-engineering-in-open-source.md" data-ai="copy_markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-label>Copy Markdown</span></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="post-main">
+    <div class="prose">
+      <svg class="figure-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="d-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-mute"/></marker>
+          <marker id="d-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-accent"/></marker>
+          <pattern id="d-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="hatch-line"/></pattern>
+        </defs>
+      </svg>
+
+      <p>On 22 April 2026, Sierra published <a href="https://sierra.ai/blog/the-ai-native-interview">The AI-native interview</a>, explaining why they dropped bare coding and algorithm rounds. Typing syntax into an editor no longer reflects daily engineering work. Instead, they redesigned hiring around initiative, ownership, judgment, system understanding, and a piloted debugging interview: give an engineer an existing medium-sized codebase and a draft pull request, and watch how they inspect, iterate with coding agents, and get it ready for production.</p>
+
+      <p>That piloted debugging round looks a lot like my daily open-source routine. Between 16 September and 4 December 2026 (80 days), upstream maintainers merged 223 of my pull requests across 12 public Ruby and AI repositories, bringing my <a href="/oss">public record</a> to 241 merged pull requests across 20 projects. Almost all of them are 1-to-N reliability fixes inside codebases I did not write: concurrency races, savepoint rollbacks, stale background jobs, and stream shutdown ordering.</p>
+
+      <p class="brief-only">Sierra's AI-native interview shifts hiring from syntax recall to judgment, pivoting, system understanding, and 1-to-N debugging with coding agents. Using five merged pull requests across Rails, ActiveAgent, RubyLLM, Lewsnetter, and MCP Ruby SDK (out of 223 merged in late 2026), this post lays out the daily workflow I use to find broken invariants, pivot when constraints push back, review AI suggestions critically, and prove a fix with deterministic tests.</p>
+
+      <div class="facts" role="list">
+        <div role="listitem"><b>223</b><span>merged PRs across 12 repos, 16 Sep to 4 Dec 2026</span></div>
+        <div role="listitem"><b>5</b><span>upstream repositories examined in detail below</span></div>
+        <div role="listitem"><b>103</b><span>changed lines of production code across those 5 PRs</span></div>
+        <div role="listitem"><b>466</b><span>changed lines of tests and changelog across those 5 PRs</span></div>
+      </div>
+
+      <p>This post walks through the four stages of that workflow in order: finding a real defect in an unfamiliar repository, pivoting when a first strategy breaks under runtime constraints, using AI tools without outsourcing root-cause judgment, and turning verification into the main deliverable. If you only have a minute, this image summarizes the post:</p>
+
+      <figure class="wide">
+        <a href="/assets/blog/ai-native-engineering-in-open-source/summary.jpg"><img src="/assets/blog/ai-native-engineering-in-open-source/summary.jpg" alt="Summary of the post. AI-native engineering in open source: four stages from five merged pull requests across Rails, ActiveAgent, RubyLLM, Lewsnetter, and MCP Ruby SDK. Stage 1, Find an invariant break (Rails #59442, Lewsnetter #80): trace promised behavior across boundaries such as proxy transactions or queued jobs, and split unrelated bugs into their own PR. Stage 2, Pivot under real constraints (ActiveAgent #664, MCP Ruby SDK #709): when Rails 7.2 SQLite deferred transactions turned with_lock into BusyException, switch to a single conditional UPDATE and document ordering trade-offs openly. Stage 3, Keep root-cause judgment with AI (RubyLLM #1676): CodeRabbit caught a hidden-folder race and suggested Find.prune inside rescue; moving the hidden-name check before File.lstat solved the race and skipped temp files altogether. Stage 4, Ship verification as the deliverable: deterministic barriers instead of sleeps, mutation checks on every guard, and honest local test limits. Totals across the five PRs: 103 lines of production code against 466 lines of tests and changelog, drawn from 223 merged PRs across 12 repos between 16 September and 4 December 2026." width="1200" height="1500" loading="lazy" decoding="async"></a>
+        <figcaption>The post in one image. <a href="/assets/blog/ai-native-engineering-in-open-source/summary.jpg">Open it full size</a> to save or share it.</figcaption>
+      </figure>
+
+      <h2 id="what-the-interview-actually-tests">What an AI-native interview actually tests</h2>
+      <p class="brief-only">Sierra splits 0-to-1 prototyping from 1-to-N production engineering. Coding agents make the first draft fast, so engineering value concentrates in scoping, system understanding, pivoting when stuck, and proving behavior.</p>
+
+      <p>Sierra's post makes a sharp distinction between building from zero and maintaining software in production. They note that vibe-coding an app is easy; getting it into production in a scalable way is the harder problem. That is why they replaced their bare coding phone screen with system design, turned the onsite into a Plan, Build, and Review loop with AI tools open, and began piloting a 1-to-N debugging round on an existing codebase.</p>
+
+      <p>Look past the interview format and you see four concrete engineering habits that matter every day when coding agents are in the editor:</p>
+
+      <ul>
+        <li><strong>Problem framing and system understanding:</strong> locating where a contract breaks across layers rather than patching a symptom at the surface.</li>
+        <li><strong>Agency and pivoting:</strong> dropping a first approach as soon as a database, protocol, or CI matrix pushes back.</li>
+        <li><strong>Critical use of AI tools:</strong> using agents to map code, draft scaffolding, and challenge commits without accepting shallow patches.</li>
+        <li><strong>Ownership through verification:</strong> backing a small code change with deterministic reproductions, mutation checks, and plain statements of what was not tested.</li>
+      </ul>
+
+      <p>Working across 12 unfamiliar open-source repositories in 80 days forced me to make those four habits repeatable. Every merged pull request goes through the same loop, with a clear boundary between what I ask an AI tool to do and what I verify myself.</p>
+
+      <figure class="diagram">
+        <div class="canvas">
+          <svg viewBox="0 0 820 230" role="img" aria-labelledby="fig-loop-title fig-loop-desc">
+            <title id="fig-loop-title">Four-stage 1-to-N open-source workflow separating human judgment from AI assistance</title>
+            <desc id="fig-loop-desc">Four sequential steps from left to right. Step 1, Find an invariant: pick one contract crossing a boundary; AI maps callers and siblings, human picks the real defect and splits scope. Step 2, Scope and design: choose the layer that owns the rule; AI drafts options, human compares constraints and trade-offs. Step 3, Pivot under reality: test against CI, old versions, and reviewers; AI flags edge cases, human switches mechanism instead of stacking workarounds. Step 4, Prove and ship: deterministic reproduction and mutation checks; AI drafts harness and checks diffs, human verifies every line and states limits.</desc>
+
+            <rect x="10" y="14" width="184" height="196" rx="6" class="box"/>
+            <text x="24" y="36" class="t-label">Step 1 · Find</text>
+            <text x="24" y="58" class="t-head">Pick one invariant</text>
+            <text x="24" y="80" class="t-soft">Trace state across a</text>
+            <text x="24" y="96" class="t-soft">queue, lock, or stream.</text>
+            <line x1="24" y1="114" x2="180" y2="114" class="rule"/>
+            <text x="24" y="132" class="t-mono t-mute">AI: map call graph</text>
+            <text x="24" y="150" class="t-mono t-mute">and sibling paths</text>
+            <text x="24" y="176" class="t-mono t-accent">Human: isolate 1 bug</text>
+            <text x="24" y="194" class="t-mono t-accent">and split side finds</text>
+
+            <line x1="194" y1="112" x2="214" y2="112" class="line" marker-end="url(#d-arrow)"/>
+
+            <rect x="216" y="14" width="184" height="196" rx="6" class="box"/>
+            <text x="230" y="36" class="t-label">Step 2 · Scope</text>
+            <text x="230" y="58" class="t-head">Choose the layer</text>
+            <text x="230" y="80" class="t-soft">Fix the invariant where</text>
+            <text x="230" y="96" class="t-soft">the state is owned.</text>
+            <line x1="230" y1="114" x2="386" y2="114" class="rule"/>
+            <text x="230" y="132" class="t-mono t-mute">AI: inspect existing</text>
+            <text x="230" y="150" class="t-mono t-mute">repo conventions</text>
+            <text x="230" y="176" class="t-mono t-accent">Human: pick minimal</text>
+            <text x="230" y="194" class="t-mono t-accent">safe mechanism</text>
+
+            <line x1="400" y1="112" x2="420" y2="112" class="line" marker-end="url(#d-arrow)"/>
+
+            <rect x="422" y="14" width="184" height="196" rx="6" class="box"/>
+            <text x="436" y="36" class="t-label">Step 3 · Pivot</text>
+            <text x="436" y="58" class="t-head">Test constraints</text>
+            <text x="436" y="80" class="t-soft">Let CI, older adapters,</text>
+            <text x="436" y="96" class="t-soft">and review break it.</text>
+            <line x1="436" y1="114" x2="592" y2="114" class="rule"/>
+            <text x="436" y="132" class="t-mono t-mute">AI: adversarial review</text>
+            <text x="436" y="150" class="t-mono t-mute">for missed races</text>
+            <text x="436" y="176" class="t-mono t-accent">Human: switch design</text>
+            <text x="436" y="194" class="t-mono t-accent">and name trade-offs</text>
+
+            <line x1="606" y1="112" x2="626" y2="112" class="line-accent" marker-end="url(#d-arrow-accent)"/>
+
+            <rect x="628" y="14" width="182" height="196" rx="6" class="box-accent"/>
+            <text x="642" y="36" class="t-label">Step 4 · Prove</text>
+            <text x="642" y="58" class="t-head">Ship the evidence</text>
+            <text x="642" y="80" class="t-soft">Deterministic tests,</text>
+            <text x="642" y="96" class="t-soft">mutations, and limits.</text>
+            <line x1="642" y1="114" x2="796" y2="114" class="rule"/>
+            <text x="642" y="132" class="t-mono t-mute">AI: draft harness,</text>
+            <text x="642" y="150" class="t-mono t-mute">check PR claims</text>
+            <text x="642" y="176" class="t-mono t-accent">Human: revert each</text>
+            <text x="642" y="194" class="t-mono t-accent">guard, report gaps</text>
+          </svg>
+        </div>
+        <figcaption>Figure 1. The four-stage loop behind my 1-to-N pull requests. AI speeds up mapping, scaffolding, and adversarial critique; human judgment owns scoping, pivoting, and verification.</figcaption>
+      </figure>
+
+      <h2 id="finding-real-problems">Finding real problems in an unfamiliar codebase <span class="mono muted">Rails #59442 · Lewsnetter #80</span></h2>
+      <p class="brief-only">I enter a new repository by testing one promised invariant across a state boundary: proxy to main connection, or job enqueue to job execution. Two fixes in Rails and Lewsnetter show how scoping one defect cleanly gets merged fast.</p>
+
+      <p>People often ask how you find meaningful bugs in a repository you cloned ten minutes ago. I do not hunt for style cleanups or speculative refactors. I pick one contract the project already promises and follow state across a boundary where time, concurrency, or another process can change it.</p>
+
+      <p>In Active Record, one such boundary is the Ractor connection proxy. While working on a separate Rails pull request (<code>#59440</code>), I noticed that when a <code>before_commit</code> callback raised while a savepoint committed, the proxy left that savepoint open on the main side. <code>TransactionManager#commit_transaction</code> had already popped the savepoint before <code>within_new_transaction</code> rolled it back, so <code>rollback_savepoint_transaction</code> saw it was no longer <code>current_transaction</code> and skipped the main-side rollback. The savepoint's writes stayed visible, and the main side ended up one transaction deeper than the proxy.</p>
+
+      <p>Instead of sneaking that fix into <code>#59440</code>, I opened its own issue (<code>#59441</code>) and a focused pull request, <a href="https://github.com/rails/rails/pull/59442">rails/rails#59442</a>. That scope split mattered. The fix itself took 6 added lines and 5 deleted lines in <code>abstract_proxy_adapter.rb</code>. I chose to compare transaction depths rather than savepoint names because the main side can represent a savepoint with a <code>RestartParentTransaction</code>, which has no savepoint name. Rails core maintainer Ryuta Kamizono merged it two days later with no back-and-forth.</p>
+
+      <p>The same habit works in application code. In <a href="https://github.com/bborn/lewsnetter/pull/80">bborn/lewsnetter#80</a>, the boundary was the gap between enqueueing a scheduled newsletter and running it. <code>ScheduledCampaignDispatchJob</code> checked that a campaign was due and had an audience, then enqueued <code>SendCampaignJob</code>. By the time a worker picked up that job, a user could have pulled the campaign back to draft, postponed <code>scheduled_for</code>, or removed its segment. Because <code>SendCampaignJob</code> only checked <code>sendable?</code>, it sent anyway.</p>
+
+      <p>The fix carried intent across the queue boundary by passing <code>from_scheduler: true</code> and rechecking all three scheduling rules under the claim lock. Manual sends and jobs already sitting in the queue before the deploy did not pass the flag, so rolling upgrades stayed safe. Maintainer Bruno Bornsztein merged it the same day and left a comment showing what good scoping buys:</p>
+
+      <blockquote><p>Reproduced #79 on master: a queued send still went out after cancel or postpone, and mailed the whole list once the segment was removed. All three skip with this. I added a test for the next-tick unschedule and folded the duplicated claim branch. Manual sends had the same stale-queue gap, so master now re-checks the audience on every claim (d3ab5be). Merged, thanks.</p></blockquote>
+
+      <div class="lesson"><b>What it taught me</b>You do not need months of repo history to find bugs that matter. Trace one promised invariant across a boundary (proxy to main connection, enqueue to worker, file write to directory scan), choose the right identifier for that layer, and split every unrelated defect you uncover into its own pull request.</div>
+
+      <h2 id="pivoting-strategies">Pivoting when your first strategy breaks <span class="mono muted">ActiveAgent #664 · MCP Ruby SDK #709</span></h2>
+      <p class="brief-only">Copying a pattern from an adjacent file is only a starting hypothesis. When Rails 7.2 CI broke a row-lock claim in ActiveAgent #664, I switched to a single conditional UPDATE; in MCP Ruby SDK #709, I reordered teardown and stated the new trade-off explicitly.</p>
+
+      <p>Sierra's post calls out agency in one sharp question: "do they pivot when they get stuck?" In real 1-to-N codebases, getting stuck rarely means you cannot write Ruby. It means your first plausible fix collides with a database engine, an older framework version, or an ordering constraint you did not see on the first pass.</p>
+
+      <h3 id="activeagent-664-pivot">When copying the local pattern broke on Rails 7.2</h3>
+
+      <p>In <a href="https://github.com/activeagents/activeagent/pull/664">activeagents/activeagent#664</a>, <code>AgentExecutionJob</code> loaded an <code>AgentRun</code>, checked <code>return if run.finished? || run.awaiting_input?</code> in Ruby, and then called <code>run.update!(status: :running)</code>. Two workers that loaded the same pending run both started a generation, paying for a duplicate provider call and repeating tool side effects.</p>
+
+      <p>My first commit on the branch (<code>56b3fb56</code>) used <code>run.with_lock</code>, copying how <code>AgentResumeJob#claim_pause</code> already claimed paused runs in the same codebase. Local tests on Rails 8 passed. Then CI ran the <code>rails7.gemfile</code> job and exposed why that strategy was wrong: SQLite under Rails 7.2 opens deferred transactions, so when two workers overlap inside <code>with_lock</code>, the loser's write after its locked read is refused once the winner commits. Instead of declining quietly, the duplicate job raised <code>SQLite3::BusyException</code> ("database is locked").</p>
+
+      <figure class="diagram">
+        <div class="canvas">
+          <svg viewBox="0 0 820 262" role="img" aria-labelledby="fig-pivot-title fig-pivot-desc">
+            <title id="fig-pivot-title">Strategy pivot in ActiveAgent pull request 664 from row lock to conditional update</title>
+            <desc id="fig-pivot-desc">Two rows comparing Commit 1 and Commit 2 in ActiveAgent pull request 664 under SQLite on Rails 7.2. Top row, Strategy 1 (commit 56b3fb56): two workers enter run.with_lock, SQLite opens a deferred transaction on Rails 7.2, Worker A commits status running, and Worker B's write fails with SQLite3::BusyException instead of declining. Bottom row, Strategy 2 (commit b3e7406a): both workers execute one conditional UPDATE where id matches and status is pending; Worker A updates 1 row, reloads, broadcasts, and runs once; Worker B updates 0 rows and returns cleanly before calling any provider.</desc>
+
+            <text x="12" y="24" class="t-label">Strategy 1 · commit 56b3fb56 (with_lock)</text>
+            <rect x="12" y="34" width="176" height="72" rx="6" class="box"/>
+            <text x="26" y="58" class="t-strong">Two workers overlap</text>
+            <text x="26" y="78" class="t-mono t-soft">run.with_lock</text>
+            <text x="26" y="95" class="t-mono t-mute">copied from claim_pause</text>
+
+            <line x1="188" y1="70" x2="218" y2="70" class="line" marker-end="url(#d-arrow)"/>
+
+            <rect x="220" y="34" width="246" height="72" rx="6" class="box"/>
+            <text x="234" y="58" class="t-strong">CI rails7.gemfile hits SQLite</text>
+            <text x="234" y="78" class="t-soft">Rails 7.2 opens deferred txn;</text>
+            <text x="234" y="95" class="t-soft">loser writes after winner commits</text>
+
+            <line x1="466" y1="70" x2="496" y2="70" class="line" marker-end="url(#d-arrow)"/>
+
+            <rect x="498" y="34" width="308" height="72" rx="6" class="box-ghost"/>
+            <text x="512" y="58" class="t-strong">Duplicate fails loudly</text>
+            <text x="512" y="78" class="t-mono t-soft">SQLite3::BusyException</text>
+            <text x="512" y="95" class="t-mute">no second run, but job crashes</text>
+
+            <line x1="12" y1="128" x2="806" y2="128" class="rule"/>
+
+            <text x="12" y="152" class="t-label">Strategy 2 · commit b3e7406a (conditional UPDATE)</text>
+            <rect x="12" y="162" width="236" height="84" rx="6" class="box"/>
+            <text x="26" y="186" class="t-strong">Single conditional write</text>
+            <text x="26" y="206" class="t-mono t-soft">WHERE id = ? AND</text>
+            <text x="26" y="223" class="t-mono t-soft">status = pending</text>
+            <text x="26" y="239" class="t-mono t-mute">update_all (no txn lock held)</text>
+
+            <line x1="248" y1="204" x2="278" y2="204" class="line-accent" marker-end="url(#d-arrow-accent)"/>
+
+            <rect x="280" y="162" width="240" height="84" rx="6" class="box-accent"/>
+            <text x="294" y="186" class="t-strong">Winner: 1 row changed</text>
+            <text x="294" y="206" class="t-mono t-soft">run.reload</text>
+            <text x="294" y="223" class="t-mono t-soft">run.broadcast_update</text>
+            <text x="294" y="239" class="t-soft">executes LLM once</text>
+
+            <line x1="520" y1="204" x2="550" y2="204" class="line-accent" marker-end="url(#d-arrow-accent)"/>
+
+            <rect x="552" y="162" width="254" height="84" rx="6" class="box-accent"/>
+            <text x="566" y="186" class="t-strong">Loser: 0 rows changed</text>
+            <text x="566" y="206" class="t-mono t-soft">return false</text>
+            <text x="566" y="223" class="t-soft">declines cleanly on SQLite</text>
+            <text x="566" y="239" class="t-soft">(Rails 7.2 &amp; 8) and PG 17</text>
+          </svg>
+        </div>
+        <figcaption>Figure 2. The strategy pivot in ActiveAgent #664. CI caught a Rails 7.2 SQLite deferred-transaction conflict that local Rails 8 runs hid, leading to commit b3e7406a.</figcaption>
+      </figure>
+
+      <p>Thirty minutes later, commit <code>b3e7406a</code> replaced <code>with_lock</code> with one conditional <code>update_all</code>, matching <code>CodeSessionJob#start</code> elsewhere in the repo. Because <code>update_all</code> skips Active Record callbacks, the helper explicitly reloads the record and broadcasts the status change:</p>
+
+      <pre><code># actionagent/app/jobs/action_agent/agent_execution_job.rb (#664)
+def claim_pending(run)
+  now = Time.current
+  claimed = AgentRun.where(id: run.id, status: AgentRun.statuses[:pending])
+    .update_all(status: AgentRun.statuses[:running], started_at: now, updated_at: now)
+  return false if claimed.zero?
+
+  run.reload
+  run.broadcast_update
+  true
+end</code></pre>
+
+      <p>I also wrote a forked-process test using an <code>IO.pipe</code> that held another worker's claim uncommitted while the job tried to claim. That test reproduced the exact Rails 7.2 <code>database is locked</code> failure on the old commit and passed on both Rails 7.2 and Rails 8 with the conditional update, alongside a standalone probe of 50 forced races on PostgreSQL 17. Because I did not try to bury a worker-crash lease inside the same PR, I stated that limit plainly in the description as a separate decision.</p>
+
+      <h3 id="mcp-sdk-709-ordering">Naming the trade-off when reordering teardown</h3>
+
+      <p>Sometimes the pivot is about sequence rather than data access. In <a href="https://github.com/modelcontextprotocol/ruby-sdk/pull/709">modelcontextprotocol/ruby-sdk#709</a> (a follow-up to <code>#692</code> and <code>#698</code>), terminating a stateful HTTP session ran teardown in the wrong order. <code>cleanup_session_unsafe</code> woke threads waiting on nested server-to-client requests with <code>:session_closed</code> before canceling their tokens, and <code>release_session</code> closed GET and POST streams before calling <code>cancel_all_incoming</code>. Closing a stream on a stalled peer can block for up to <code>stream_write_timeout:</code> (10 seconds by default), leaving in-flight requests running behind it.</p>
+
+      <p>Reordering teardown to cancel requests first, wake remaining waits second, and close streams last (still outside <code>@mutex</code>) fixed both bugs. Measured on <code>main</code> (<code>00868f7</code>) against the branch with a GET stream whose <code>close</code> blocked until released:</p>
+
+      <table>
+        <thead>
+          <tr><th>Scenario during session DELETE</th><th>Before (#709)</th><th>After (#709)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Incoming SSE request while stream close blocks</td>
+            <td><code>tool_calls(cancelled?)=[false]</code>; wrote result to POST stream</td>
+            <td><code>tool_calls(cancelled?)=[]</code>; wrote <code>""</code></td>
+          </tr>
+          <tr>
+            <td>Request waiting on nested elicitation</td>
+            <td><code>RuntimeError</code> (<code>cancelled?</code> false); recorded <code>error: :internal_error</code></td>
+            <td><code>MCP::CancelledError</code> (<code>cancelled?</code> true); recorded <code>cancelled: true</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Every ordering change creates a mirror trade-off. Here, moving cancellation ahead of stream closes meant a blocking <code>on_cancel</code> hook can now delay closing the streams instead of a stalled close leaving requests running. I wrote that trade-off directly into the PR's Breaking Changes section and noted exactly where the PR could be split into two if maintainer Koichi ITO preferred. He merged it the next day.</p>
+
+      <div class="lesson"><b>What it taught me</b>When a constraint breaks your first approach, do not patch around it with retries or sleeps. Capture the failure in a test, switch to a mechanism that satisfies the constraint cleanly, and tell the reviewer the exact trade-off the new design introduces.</div>
+
+      <h2 id="using-ai-without-outsourcing-judgment">Using AI tools without outsourcing judgment <span class="mono muted">RubyLLM #1676</span></h2>
+      <p class="brief-only">AI coding agents and reviewers are strong at mapping call sites, drafting harnesses, and spotting edge cases, but they often patch one layer too late. In RubyLLM #1676, accepting an AI review's bug report while rejecting its suggested patch produced a cleaner 4-line fix.</p>
+
+      <p>In my daily workflow, coding agents such as Claude Code, Codex, and Antigravity do real work on every repository. They are strongest in three places:</p>
+
+      <ul>
+        <li><strong>Cold-start mapping:</strong> tracing call paths across an unfamiliar repo and finding sibling sites once one bug pattern shows up (for example, once check-then-act appeared in <code>AgentExecutionJob</code> <code>#664</code>, checking <code>AgentRun#cancel!</code> in <code>#672</code> and <code>ScenarioEvaluationRunner#call</code> in <code>#713</code>).</li>
+        <li><strong>Mechanical scaffolding:</strong> drafting deterministic test wrappers, local reproduction scripts, and checking PR descriptions against actual diffs.</li>
+        <li><strong>Adversarial critique:</strong> running a second agent or an automated reviewer such as CodeRabbit to attack my first commit and hunt for races I missed.</li>
+      </ul>
+
+      <p>Where AI usage goes wrong is treating a review suggestion or a passing patch as the end of thinking. <a href="https://github.com/crmne/ruby_llm/pull/1676">crmne/ruby_llm#1676</a> is a clean example of separating an AI reviewer's valid finding from its proposed implementation.</p>
+
+      <p>In RubyLLM, <code>FileStore::Directory#list</code> walked a chat folder using Ruby's <code>Find</code> and called <code>File.lstat</code> on each path. The store's own <code>#write</code> method writes a hidden temporary file and renames it into place, and <code>#list</code> does not take the store lock. In a tight loop of writes on one thread and listings on another, about 4% of listings hit <code>Errno::ENOENT</code> between <code>Find</code> reading the directory and <code>#walk</code> calling <code>File.lstat</code>. The outer rescue turned the entire listing into <code>[]</code>, telling the language model the chat had no files.</p>
+
+      <p>My first commit (<code>ed046017</code>) rescued <code>Errno::ENOENT</code> and <code>Errno::ENOTDIR</code> inside the loop with <code>next</code>. CodeRabbit reviewed the PR, requested changes, and caught a real edge case: if a hidden directory vanished during <code>File.lstat</code> and was recreated before <code>Find</code> moved on, rescuing with <code>next</code> skipped <code>Find.prune</code>, so <code>Find</code> descended into the recreated hidden directory and listed its non-hidden children. CodeRabbit suggested replacing <code>next</code> with <code>Find.prune</code> inside the rescue block.</p>
+
+      <figure class="diagram">
+        <div class="canvas">
+          <svg viewBox="0 0 820 278" role="img" aria-labelledby="fig-rubyllm-title fig-rubyllm-desc">
+            <title id="fig-rubyllm-title">Comparing the bug, the AI reviewer suggestion, and the root-cause fix in RubyLLM pull request 1676</title>
+            <desc id="fig-rubyllm-desc">Three horizontal paths in FileStore::Directory#walk. Row 1, Original main: File.lstat runs before checking hidden names; a concurrent write removes a hidden temp file, raising ENOENT, and list returns empty array. Row 2, AI review suggestion on commit ed046017: rescue ENOENT and ENOTDIR with Find.prune; this fixes the recreated hidden folder edge case, but still calls File.lstat on every hidden temp file created by write. Row 3, Final commit 2b74112f: run Find.prune for hidden names before File.lstat, then rescue ENOENT and ENOTDIR for visible paths; hidden folders and write temp files are pruned without ever calling lstat.</desc>
+
+            <text x="12" y="24" class="t-label">1 · Original main</text>
+            <rect x="12" y="34" width="180" height="50" rx="6" class="box"/>
+            <text x="26" y="63" class="t-mono">File.lstat(path)</text>
+            <line x1="192" y1="59" x2="224" y2="59" class="line" marker-end="url(#d-arrow)"/>
+            <rect x="226" y="34" width="234" height="50" rx="6" class="box"/>
+            <text x="240" y="56" class="t-mono">temp file renamed away</text>
+            <text x="240" y="73" class="t-mute">raises Errno::ENOENT</text>
+            <line x1="460" y1="59" x2="492" y2="59" class="line" marker-end="url(#d-arrow)"/>
+            <rect x="494" y="34" width="312" height="50" rx="6" class="box-ghost"/>
+            <text x="508" y="56" class="t-strong">Whole listing returns []</text>
+            <text x="508" y="73" class="t-mute">~4% of concurrent listings lost all files</text>
+
+            <text x="12" y="114" class="t-label">2 · AI review suggestion (patch inside rescue)</text>
+            <rect x="12" y="124" width="180" height="50" rx="6" class="box"/>
+            <text x="26" y="153" class="t-mono">File.lstat(path)</text>
+            <line x1="192" y1="149" x2="224" y2="149" class="line" marker-end="url(#d-arrow)"/>
+            <rect x="226" y="124" width="234" height="50" rx="6" class="box"/>
+            <text x="240" y="146" class="t-mono">rescue ENOENT =&gt; Find.prune</text>
+            <text x="240" y="163" class="t-mute">handles vanished hidden dir</text>
+            <line x1="460" y1="149" x2="492" y2="149" class="line" marker-end="url(#d-arrow)"/>
+            <rect x="494" y="124" width="312" height="50" rx="6" class="box"/>
+            <text x="508" y="146" class="t-soft">Still stats hidden temp files</text>
+            <text x="508" y="163" class="t-mute">fixes symptom one step too late</text>
+
+            <text x="12" y="204" class="t-label">3 · Final commit 2b74112f (prune hidden names first)</text>
+            <rect x="12" y="214" width="240" height="50" rx="6" class="box-accent"/>
+            <text x="26" y="236" class="t-strong">Find.prune if hidden</text>
+            <text x="26" y="253" class="t-mono t-soft">basename.start_with?('.')</text>
+            <line x1="252" y1="239" x2="282" y2="239" class="line-accent" marker-end="url(#d-arrow-accent)"/>
+            <rect x="284" y="214" width="236" height="50" rx="6" class="box-accent"/>
+            <text x="298" y="236" class="t-mono">File.lstat(path)</text>
+            <text x="298" y="253" class="t-mono t-soft">rescue ENOENT, ENOTDIR</text>
+            <line x1="520" y1="239" x2="550" y2="239" class="line-accent" marker-end="url(#d-arrow-accent)"/>
+            <rect x="552" y="214" width="254" height="50" rx="6" class="box-accent"/>
+            <text x="566" y="236" class="t-strong">Hidden paths never hit lstat</text>
+            <text x="566" y="253" class="t-soft">visible files stay intact</text>
+          </svg>
+        </div>
+        <figcaption>Figure 3. RubyLLM #1676. CodeRabbit found a real hidden-folder race; moving the hidden-name check above File.lstat fixed the root cause instead of patching only the rescue branch.</figcaption>
+      </figure>
+
+      <p>The finding was right, and the proposed fix was one step too late. A hidden name needs no <code>File.lstat</code> call to know it should be pruned. Moving <code>Find.prune if File.basename(path).start_with?('.')</code> above <code>File.lstat(path)</code> in commit <code>2b74112f</code> fixed the recreated-hidden-folder bug and stopped <code>#write</code>'s hidden temporary files from ever being statted in the first place:</p>
+
+      <pre><code># lib/ruby_llm/file_store/directory.rb (#1676)
+Find.find(start) do |path|
+  next if path == root
+
+  Find.prune if File.basename(path).start_with?('.')
+  stat = File.lstat(path)
+  files &lt;&lt; stored_file(path, stat) if stat.file?
+rescue Errno::ENOENT, Errno::ENOTDIR
+  next
+end</code></pre>
+
+      <p>That 4-line production change (+3 additions, -1 deletion) shipped with 49 lines of deterministic specs that inject deletions, renames, folder-to-file swaps, and hidden-folder disappearance right inside a <code>File.lstat</code> wrapper, with zero sleeps.</p>
+
+      <div class="lesson"><b>What it taught me</b>Treat AI tools as fast mappers and sharp critics, never as the final judge of architecture. When an AI reviewer flags a real failure mode, ask whether moving an invariant one line earlier removes the whole class of race instead of patching the rescue path.</div>
+
+      <h2 id="verification-is-the-deliverable">Verification is the deliverable, not the patch</h2>
+      <p class="brief-only">Across these five PRs in five repositories, 103 lines were production code and 466 lines were tests and changelog. Deterministic reproductions, mutation checks, and honest test limits are what earn a maintainer's trust.</p>
+
+      <p>When coding agents can draft a 15-line patch in ten seconds, the patch alone proves very little. What convinces an upstream maintainer who does not know you is the verification around it.</p>
+
+      <p>Across the five pull requests in this post, counting additions plus deletions from GitHub, 103 changed lines were production code and 466 changed lines were tests and changelog (453 lines of tests and 13 lines of changelog). That ratio matches my earlier series on this site: 130 library lines against 534 of tests and docs in <a href="/blog/learning-mcp-by-fixing-rubyllm">RubyLLM's MCP client</a>, and 854 code lines against 2,170 of tests and docs in <a href="/blog/production-ai-in-rails-is-background-job-engineering">ActiveAgent and Lewsnetter</a>.</p>
+
+      <figure class="diagram">
+        <div class="canvas">
+          <div class="legend" aria-hidden="true">
+            <span><i style="background:var(--accent)"></i>production code</span>
+            <span><i style="background:var(--ink-mute)"></i>tests and changelog</span>
+          </div>
+          <svg viewBox="0 0 820 218" role="img" aria-labelledby="fig-ratio-title fig-ratio-desc">
+            <title id="fig-ratio-title">Lines added plus removed across five merged pull requests, production code against tests and changelog</title>
+            <desc id="fig-ratio-desc">Horizontal stacked bar chart of changed lines (additions plus deletions) for five pull requests across five repositories. Rails #59442: 11 production code, 31 tests (42 total). ActiveAgent #664: 32 production code, 180 tests and changelog (212 total). RubyLLM #1676: 4 production code, 49 tests (53 total). Lewsnetter #80: 21 production code, 118 tests (139 total). MCP Ruby SDK #709: 35 production code, 88 tests (123 total). Combined total: 103 lines of production code and 466 lines of tests and changelog (569 total).</desc>
+
+            <line x1="186" y1="8" x2="186" y2="196" class="rule"/>
+
+            <g class="row">
+              <title>Rails #59442: 11 production code, 31 tests (42 total)</title>
+              <rect x="0" y="14" width="820" height="32" class="hit"/>
+              <text x="176" y="34" class="t-mono t-end">Rails #59442</text>
+              <rect x="192" y="21" width="24" height="18" rx="2" class="bar-a"/>
+              <rect x="218" y="21" width="69" height="18" rx="2" class="bar-b"/>
+              <text x="296" y="34" class="t-mono t-soft">11 code · 31 tests</text>
+            </g>
+
+            <g class="row">
+              <title>ActiveAgent #664: 32 production code, 180 tests and changelog (212 total)</title>
+              <rect x="0" y="50" width="820" height="32" class="hit"/>
+              <text x="176" y="70" class="t-mono t-end">ActiveAgent #664</text>
+              <rect x="192" y="57" width="71" height="18" rx="2" class="bar-a"/>
+              <rect x="265" y="57" width="400" height="18" rx="2" class="bar-b"/>
+              <text x="674" y="70" class="t-mono t-soft">32 · 180 (167t + 13c)</text>
+            </g>
+
+            <g class="row">
+              <title>RubyLLM #1676: 4 production code, 49 tests (53 total)</title>
+              <rect x="0" y="86" width="820" height="32" class="hit"/>
+              <text x="176" y="106" class="t-mono t-end">RubyLLM #1676</text>
+              <rect x="192" y="93" width="9" height="18" rx="2" class="bar-a"/>
+              <rect x="203" y="93" width="109" height="18" rx="2" class="bar-b"/>
+              <text x="321" y="106" class="t-mono t-soft">4 code · 49 tests</text>
+            </g>
+
+            <g class="row">
+              <title>Lewsnetter #80: 21 production code, 118 tests (139 total)</title>
+              <rect x="0" y="122" width="820" height="32" class="hit"/>
+              <text x="176" y="142" class="t-mono t-end">Lewsnetter #80</text>
+              <rect x="192" y="129" width="47" height="18" rx="2" class="bar-a"/>
+              <rect x="241" y="129" width="262" height="18" rx="2" class="bar-b"/>
+              <text x="512" y="142" class="t-mono t-soft">21 code · 118 tests</text>
+            </g>
+
+            <g class="row">
+              <title>MCP Ruby SDK #709: 35 production code, 88 tests (123 total)</title>
+              <rect x="0" y="158" width="820" height="32" class="hit"/>
+              <text x="176" y="178" class="t-mono t-end">MCP Ruby SDK #709</text>
+              <rect x="192" y="165" width="78" height="18" rx="2" class="bar-a"/>
+              <rect x="272" y="165" width="196" height="18" rx="2" class="bar-b"/>
+              <text x="477" y="178" class="t-mono t-soft">35 code · 88 tests</text>
+            </g>
+
+            <text x="192" y="210" class="t-mono t-mute">Total: 103 production lines vs 466 tests and changelog (453 tests, 13 changelog)</text>
+          </svg>
+          <details>
+            <summary>Show the numbers as a table</summary>
+            <table>
+              <thead>
+                <tr><th>Pull request</th><th>Repository</th><th>Production code</th><th>Tests &amp; changelog</th><th>Merged</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><a href="https://github.com/rails/rails/pull/59442">#59442</a></td><td>rails/rails</td><td>11 (+6/-5)</td><td>31 tests</td><td>1 Nov 2026</td></tr>
+                <tr><td><a href="https://github.com/activeagents/activeagent/pull/664">#664</a></td><td>activeagents/activeagent</td><td>32 (+26/-6)</td><td>167 tests + 13 changelog</td><td>31 Oct 2026</td></tr>
+                <tr><td><a href="https://github.com/crmne/ruby_llm/pull/1676">#1676</a></td><td>crmne/ruby_llm</td><td>4 (+3/-1)</td><td>49 tests</td><td>16 Nov 2026</td></tr>
+                <tr><td><a href="https://github.com/bborn/lewsnetter/pull/80">#80</a></td><td>bborn/lewsnetter</td><td>21 (+16/-5)</td><td>118 tests</td><td>22 Nov 2026</td></tr>
+                <tr><td><a href="https://github.com/modelcontextprotocol/ruby-sdk/pull/709">#709</a></td><td>modelcontextprotocol/ruby-sdk</td><td>35 (+21/-14)</td><td>88 tests</td><td>23 Nov 2026</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+        <figcaption>Figure 4. Changed lines (additions plus deletions) from GitHub across the five pull requests. Tests and changelog account for 466 of 569 changed lines.</figcaption>
+      </figure>
+
+      <p>The ratio is a side effect of five habits I run before opening a pull request:</p>
+
+      <ol>
+        <li><strong>Make the bug deterministic without sleeps.</strong> Use a synchronization primitive or stub that forces the bad interleaving every single run: <code>Concurrent::CyclicBarrier.new(2)</code> at <code>AgentRun.find</code> and an <code>IO.pipe</code> across a forked worker in ActiveAgent <code>#664</code>, a <code>File.lstat</code> wrapper in RubyLLM <code>#1676</code>, or a blocking stream <code>close</code> in MCP Ruby SDK <code>#709</code>.</li>
+        <li><strong>Mutation-check every piece of the fix.</strong> Before calling a PR done, I revert each condition, guard, reload, or ordering change one at a time and confirm a test turns red. In ActiveAgent <code>#664</code>, reverting the status condition failed 7 tests, reload failed 1, broadcast failed 1, and <code>started_at</code> failed 2. In Rails <code>#59442</code>, forcing the depth to either value, ignoring it, or dropping the nil default each failed a test. In Lewsnetter <code>#80</code>, disabling any of the three scheduling checks failed a test.</li>
+        <li><strong>Guard what must stay unchanged.</strong> Every fix names its non-goals and tests them: permission errors still abort listings in RubyLLM <code>#1676</code>; manual sends and pre-deploy queued jobs keep working in Lewsnetter <code>#80</code>; unrelated wake-ups still unblock in MCP Ruby SDK <code>#709</code>.</li>
+        <li><strong>Report exact test runs and honest gaps.</strong> In Rails <code>#59442</code>, I listed 10,195 runs on <code>sqlite3</code> and 9,460 on <code>sqlite3_ractor</code>, named the one local error that needed the <code>pg</code> gem, and wrote plainly that PostgreSQL and MySQL were not run locally. In ActiveAgent <code>#664</code>, I noted that the dummy app schema did not load on PostgreSQL and ran a standalone 50-race probe on PostgreSQL 17 instead.</li>
+        <li><strong>Write for a reviewer who has five minutes.</strong> Lead with the broken invariant, show measured before-and-after output, state any ordering or scope trade-off up front, and keep one pull request to one change.</li>
+      </ol>
+
+      <div class="lesson"><b>What it taught me</b>A mutation check is the fastest cure for AI-generated test theater. If you can delete a line of your fix and the suite still passes, either the line is unnecessary or the test never proved it.</div>
+
+      <h2 id="daily-workflow-checklist">Six habits to steal for your own codebase</h2>
+      <p class="brief-only">Whether you are maintaining a company Rails app, reviewing a colleague's draft PR, or sitting in an AI-native debugging round, the same six habits apply.</p>
+
+      <p>You do not need to contribute to open source to practice this. Every one of these habits transfers straight to reviewing a teammate's pull request or hardening an existing production service:</p>
+
+      <ol data-brief>
+        <li><strong>Start from one invariant, not a symptom.</strong> Ask what promise breaks across a queue, lock, transaction, or process boundary. (Rails #59442, Lewsnetter #80)</li>
+        <li><strong>Reproduce deterministically before editing production code.</strong> Replace sleeps with barriers, pipes, or targeted stubs so the test fails on <code>main</code> every run. (ActiveAgent #664, RubyLLM #1676)</li>
+        <li><strong>Pivot fast when real constraints push back.</strong> When CI, another database engine, or an older Rails version cracks your first design, keep the failing test and swap mechanisms. (ActiveAgent #664)</li>
+        <li><strong>Use AI as mapper and critic, keep root-cause ownership.</strong> Let agents find sibling call sites and attack your diff, then check whether the real fix belongs one step earlier. (RubyLLM #1676)</li>
+        <li><strong>Mutation-test every guard you add.</strong> Revert each condition and side effect one by one; if nothing fails, strengthen the test or delete the code. (All five PRs)</li>
+        <li><strong>State trade-offs and untested gaps in the PR description.</strong> Honest limits speed up review more than claiming total coverage ever will. (Rails #59442, MCP Ruby SDK #709)</li>
+      </ol>
+
+      <p>Sierra's interview redesign reflects a broader shift in what teams actually need from senior engineers: someone who can drop into an existing system, use modern AI tools with discipline, pivot when reality disagrees with the first plan, and leave behind changes that are smaller, clearer, and better tested than what was there before. You can inspect all 241 of my merged pull requests on my <a href="/oss">open-source page</a>, or see how I work with product teams on <a href="/hire-me">my hire-me page</a>.</p>
+
+      <h2 id="limits">Limits worth knowing</h2>
+      <p class="brief-only">Five selected pull requests illustrate a repeatable 1-to-N workflow, not a controlled benchmark, and they do not cover 0-to-1 product discovery or every production database matrix.</p>
+
+      <ul>
+        <li><strong>Selected examples, not a statistical study:</strong> The five pull requests above were chosen from 223 merged pull requests in late 2026 because each shows a distinct part of the workflow (discovery, strategy pivot, AI review judgment, ordering trade-offs, and maintainer handoff). They do not measure merge rates across open source or imply every bug needs a 4.5-to-1 test ratio.</li>
+        <li><strong>1-to-N debugging is only half of Sierra's loop:</strong> Open-source bug fixes exercise system understanding, debugging, scoping, and verification well. They do not replace 0-to-1 product framing, customer interviews, or owning a company's business roadmap over years.</li>
+        <li><strong>Local environments still have blind spots:</strong> As recorded in Rails <code>#59442</code> (PostgreSQL and MySQL not run locally) and ActiveAgent <code>#664</code> (dummy app schema unable to load on PostgreSQL), local runs rarely match every production target; CI matrices and targeted standalone probes fill part of that gap, not all of it.</li>
+        <li><strong>AI capabilities keep moving:</strong> Sierra explicitly notes that the amount of AI allowed in their piloted debugging interview is still TBD as models zero-shot more fixes. The durable skill is not a particular prompt or tool; it is framing the invariant, checking constraints, and proving the fix.</li>
+      </ul>
+
+      <h2 id="read-with-ai">Read this with an AI</h2>
+
+      <p>This post is structured so you can walk through it with a chat assistant or apply its checklist directly inside your own repository with a coding agent. A plain Markdown copy, without the page around it, lives at <a href="/blog/ai-native-engineering-in-open-source.md"><code>/blog/ai-native-engineering-in-open-source.md</code></a>. Chat assistants and coding agents such as Claude Code or Codex can read it straight from that address.</p>
+
+      <p class="brief-only">A Markdown copy of this post, made for chat assistants and coding agents, is at <a href="/blog/ai-native-engineering-in-open-source.md"><code>/blog/ai-native-engineering-in-open-source.md</code></a>. The full post has ready-made prompts for learning the workflow and auditing a draft PR.</p>
+
+      <div class="ai-actions" data-brief>
+        <a class="pill solid" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fai-native-engineering-in-open-source.md%20and%20walk%20me%20through%20the%20four-stage%201-to-N%20workflow%20using%20its%20five%20open-source%20pull%20requests%3A%20one%20section%20at%20a%20time%2C%20in%20plain%20words%2C%20with%20one%20question%20for%20me%20after%20each%20section%20before%20you%20move%20on." target="_blank" rel="noopener" data-ai="claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask Claude about this post</a>
+        <a class="pill" href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fai-native-engineering-in-open-source.md%20and%20walk%20me%20through%20the%20four-stage%201-to-N%20workflow%20using%20its%20five%20open-source%20pull%20requests%3A%20one%20section%20at%20a%20time%2C%20in%20plain%20words%2C%20with%20one%20question%20for%20me%20after%20each%20section%20before%20you%20move%20on." target="_blank" rel="noopener" data-ai="chatgpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask ChatGPT</a>
+        <button class="pill" type="button" data-copy-url="/blog/ai-native-engineering-in-open-source.md" data-ai="copy_markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-label>Copy as Markdown</span></button>
+      </div>
+
+      <p>Or start from one of these prompts. The first works in any chat. Run the other two inside a coding agent such as Claude Code or Codex in your own repository.</p>
+
+      <ol class="prompts">
+        <li>
+          <div class="prompt-head"><span class="prompt-name">Walk through the workflow (chat)</span><button class="pill" type="button" data-copy="#prompt-learn" data-ai="copy_prompt_learn"><span data-label>Copy</span></button></div>
+          <p id="prompt-learn">Read https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source.md and walk me through the four-stage 1-to-N workflow using its five open-source pull requests: one section at a time, in plain words, with one question for me after each section before you move on.</p>
+        </li>
+        <li>
+          <div class="prompt-head"><span class="prompt-name">Review a draft PR like a maintainer (coding agent)</span><button class="pill" type="button" data-copy="#prompt-review" data-ai="copy_prompt_review"><span data-label>Copy</span></button></div>
+          <p id="prompt-review">Read https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source.md and review the current git diff against its six habits. Check: (1) which invariant is being changed, (2) whether any check-then-act race, ordering bug, or database-adapter constraint breaks it, (3) whether any sibling call site has the same gap, and (4) whether a simpler fix sits one layer earlier. Cite exact file paths and lines before editing anything.</p>
+        </li>
+        <li>
+          <div class="prompt-head"><span class="prompt-name">Mutation-check our fix (coding agent)</span><button class="pill" type="button" data-copy="#prompt-mutate" data-ai="copy_prompt_mutate"><span data-label>Copy</span></button></div>
+          <p id="prompt-mutate">Read https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source.md. Inspect the tests for our current branch and list every condition, guard, reload, or ordering change in the production diff. For each one, tell me which test would fail if that line were reverted, flag any timing-dependent sleep, and propose deterministic barriers or stubs where coverage is missing. Do not modify production code until I review the plan.</p>
+        </li>
+      </ol>
+
+      <h2 id="how-this-was-made">How this post was made</h2>
+
+      <p>I wrote this post with AI, and every post here says how it was made. The pull requests, code, tests, commit histories, and open-source workflow behind it are my own public work on GitHub. Here is who did what:</p>
+
+      <dl class="made" data-brief>
+        <dt>Sources</dt><dd>Sierra's <a href="https://sierra.ai/blog/the-ai-native-interview">The AI-native interview</a> (22 April 2026), my verified open-source record (<a href="/oss"><code>/oss</code></a>, 241 merged PRs across 20 projects), and the five merged GitHub pull requests listed under <a href="#references">References</a>.</dd>
+        <dt>Draft</dt><dd>The article text, four inline SVG diagrams, share card, and one-image summary, drafted with Antigravity from those sources.</dd>
+        <dt>Checks</dt><dd>Every PR number, merge date, commit hash, file-level line count, code snippet, and maintainer quote checked against GitHub via <code>gh</code> and against <code>data/oss.yml</code> on 5 December 2026. Sierra's post scraped and checked on 5 December 2026.</dd>
+        <dt>Review</dt><dd>Read and approved by me before publishing.</dd>
+      </dl>
+
+      <p>If you find a mistake, tell me on X and I'll fix it here.</p>
+
+      <h2 id="references">References</h2>
+      <p class="brief-only">All five pull requests are merged and public on GitHub alongside my full <a href="/oss">open-source record</a> and Sierra's <a href="https://sierra.ai/blog/the-ai-native-interview">The AI-native interview</a>.</p>
+
+      <p>My merged pull requests examined in this post:</p>
+      <ul>
+        <li><a href="https://github.com/rails/rails/pull/59442">rails/rails#59442</a> Fix Ractor proxy savepoint rollback after before_commit (merged 1 Nov 2026 by Ryuta Kamizono)</li>
+        <li><a href="https://github.com/activeagents/activeagent/pull/664">activeagents/activeagent#664</a> Claim a pending run before executing it (merged 31 Oct 2026 by Justin Bowen)</li>
+        <li><a href="https://github.com/crmne/ruby_llm/pull/1676">crmne/ruby_llm#1676</a> Keep listing a folder when one of its files vanishes (merged 16 Nov 2026)</li>
+        <li><a href="https://github.com/bborn/lewsnetter/pull/80">bborn/lewsnetter#80</a> fix(campaigns): revalidate scheduled sends when claiming queued jobs (merged 22 Nov 2026 by Bruno Bornsztein)</li>
+        <li><a href="https://github.com/modelcontextprotocol/ruby-sdk/pull/709">modelcontextprotocol/ruby-sdk#709</a> fix: cancel a terminated session's requests before closing its streams (merged 23 Nov 2026 by Koichi ITO)</li>
+      </ul>
+
+      <p>External reference and related pages on this site:</p>
+      <ul>
+        <li><a href="https://sierra.ai/blog/the-ai-native-interview">Sierra: The AI-native interview</a> (published 22 Apr 2026, updated 12 May 2026)</li>
+        <li><a href="/oss">Open-source record</a>: full verified list of 241 merged upstream pull requests across 20 projects</li>
+        <li><a href="/blog/learning-mcp-by-fixing-rubyllm">Learning MCP by fixing it</a>: nine RubyLLM MCP pull requests and the five-step runtime bug method</li>
+        <li><a href="/blog/production-ai-in-rails-is-background-job-engineering">Production AI in Rails is mostly background-job engineering</a>: twelve ActiveAgent and Lewsnetter pull requests on claims, leases, and server-side tool guardrails</li>
+        <li><a href="/hire-me">Hire me</a>: target roles, remote logistics from UTC+8, and evaluation links</li>
+      </ul>
+    </div>
+
+    <footer class="post-end" id="discuss">
+      <div class="post-author">
+        <img src="/assets/andy.jpeg" alt="" width="48" height="48" loading="lazy" decoding="async">
+        <div>
+          <div class="name">Andy Wang</div>
+          <div class="role">Senior Rails &amp; AI product engineer</div>
+        </div>
+      </div>
+
+      <section class="x-talk" aria-labelledby="x-talk-title">
+        <span class="x-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></span>
+        <h2 id="x-talk-title">Talk about this post on X</h2>
+        <p>Questions, corrections or a different take? Reply on X. That's where I share new posts and follow-ups.</p>
+        <div class="x-actions">
+          <a class="pill solid" href="https://x.com/intent/post?text=AI-native%20engineering%20in%20open%20source%3A%20how%20I%20find%20bugs%2C%20pivot%20when%20fixes%20break%2C%20use%20AI%20critically%2C%20and%20prove%20pull%20requests%20across%2012%20codebases.%20By%20%40yorzi&amp;url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fai-native-engineering-in-open-source" target="_blank" rel="noopener" data-x="reply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg> Discuss on X</a>
+          <a class="pill" href="https://x.com/intent/follow?screen_name=yorzi" target="_blank" rel="noopener" data-x="follow">Follow @yorzi</a>
+        </div>
+      </section>
+
+      <div class="share-row">
+        <span class="label">Share</span>
+        <a class="pill" href="https://x.com/intent/post?text=AI-native%20engineering%20in%20open%20source%3A%20how%20I%20find%20bugs%2C%20pivot%20when%20fixes%20break%2C%20use%20AI%20critically%2C%20and%20prove%20pull%20requests%20across%2012%20codebases.%20By%20%40yorzi&amp;url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fai-native-engineering-in-open-source" target="_blank" rel="noopener" data-share="x"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg> Share on X</a>
+        <a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Fai-native-engineering-in-open-source" target="_blank" rel="noopener" data-share="linkedin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg> Share on LinkedIn</a>
+        <a class="linked" href="/blog/">All posts →</a>
+      </div>
+    </footer>
+    </div><!-- .post-main -->
+    </div><!-- .post-layout -->
+  </div>
+</article>
+</main>
+
+<!-- ─────────────────────────  FOOTER  ───────────────────────── -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="left">
+      <span>© <span id="yr"></span> Andy Wang</span>
+      <span class="muted">/</span>
+      <span>Oddly Near Far · UTC+8</span>
+    </div>
+    <div class="right">
+      <!--email_off--><a href="mailto:wangyaodi@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a><!--/email_off-->
+      <a href="https://x.com/yorzi" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+      <a href="https://github.com/yorzi" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/yorzi/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="/blog/blog.js"></script>
+</body>
+</html>

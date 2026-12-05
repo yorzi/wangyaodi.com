@@ -10,11 +10,11 @@
   </url>
   <url>
     <loc>https://www.wangyaodi.com/ai-audits</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.wangyaodi.com/rails-maintenance</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.wangyaodi.com/accessibility</loc>
@@ -26,7 +26,11 @@
   </url>
   <url>
     <loc>https://www.wangyaodi.com/blog/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering</loc>
@@ -38,7 +42,7 @@
   </url>
   <url>
     <loc>https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.wangyaodi.com/share/2026-Resume-AndyWang-RoR-AI.pdf</loc>
@@ -46,7 +50,7 @@
   </url>
   <url>
     <loc>https://www.wangyaodi.com/blog/after-the-demo-works-five-ways-ai-built-apps-break</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa</loc>
@@ -54,6 +58,6 @@
   </url>
   <url>
     <loc>https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>

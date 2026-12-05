@@ -477,6 +477,7 @@ h1.display em{ font-family:var(--f-serif); font-style:italic; font-weight:400; f
 .path-strip .num{ font-family:var(--f-display); font-weight:700; font-size: clamp(20px, 2.1vw, 26px); letter-spacing:-0.02em; line-height:1.1; margin-bottom:6px; }
 .path-strip .cell:hover .num{ color:var(--accent); }
 .path-strip .lbl{ font-family:var(--f-mono); font-size:11.5px; color:var(--ink-mute); letter-spacing:.04em; text-transform:uppercase; }
+.path-strip .hint{ font-size:13.5px; color:var(--ink-soft); line-height:1.45; margin-top:8px; max-width:28ch; }
 @media(max-width:640px){
   .path-strip{ grid-template-columns: 1fr; }
   .path-strip .cell{ border-right:0; border-bottom:1px solid var(--rule); padding-left:0 !important; }
@@ -686,9 +687,9 @@ ol.steps li strong{ color:var(--ink); font-weight:500; }
     </div>
 
     <div class="path-strip reveal">
-      <a class="cell" href="#audit"><div class="step">01</div><div class="num">Audit</div><div class="lbl">Codebase &amp; AI reliability</div></a>
-      <a class="cell" href="#architecture"><div class="step">02</div><div class="num">Design</div><div class="lbl">AI &amp; MCP architecture</div></a>
-      <a class="cell" href="#hardening"><div class="step">03</div><div class="num">Harden</div><div class="lbl">Demo to production</div></a>
+      <a class="cell" href="#audit"><div class="step">01</div><div class="num">Audit</div><div class="lbl">Codebase &amp; AI reliability</div><div class="hint">Unclear risks or flaky runs → evidence-backed findings &amp; fix plan</div></a>
+      <a class="cell" href="#architecture"><div class="step">02</div><div class="num">Design</div><div class="lbl">AI &amp; MCP architecture</div><div class="hint">Before building or refactoring → written boundaries &amp; trade-offs</div></a>
+      <a class="cell" href="#hardening"><div class="step">03</div><div class="num">Harden</div><div class="lbl">Demo to production</div><div class="hint">Known blockers → reviewable PRs, regression tests &amp; handover</div></a>
     </div>
   </div>
 </section>
@@ -764,7 +765,7 @@ ol.steps li strong{ color:var(--ink); font-weight:500; }
         </ul>
       </div>
     </div>
-    <p class="prose reveal">For a walkthrough of the job and tool-call failures behind these examples, read <a class="linked" href="/blog/production-ai-in-rails-is-background-job-engineering">Production AI in Rails is mostly background-job engineering</a>.</p>
+    <p class="prose reveal" style="margin-top:24px">For a walkthrough of the job and tool-call failures behind these examples, read <a class="linked" href="/blog/production-ai-in-rails-is-background-job-engineering">Production AI in Rails is mostly background-job engineering</a> or <a class="linked" href="/blog/ai-native-engineering-in-open-source">AI-native engineering in open source</a>.</p>
     <p class="section-more mono muted reveal"><a class="linked" href="/oss">See the full verified open-source record →</a></p>
   </div>
 </section>
@@ -859,7 +860,7 @@ ol.steps li strong{ color:var(--ink); font-weight:500; }
     <div class="callout reveal">
       <p><strong>You own everything:</strong> your code, hosting and findings stay yours. Hands-on work happens in your repository through reviewable pull requests.</p>
       <p><strong>Honest limits:</strong> this is practical production engineering review, not a formal penetration test, compliance certificate or legal sign-off.</p>
-      <p><strong>No AI on your code or data</strong> unless we agree on it before I start.</p>
+      <p><strong>AI tools &amp; accountability:</strong> no AI tools touch your code or data unless we agree on it before I start. Where we do agree to use AI, I define the scope, review every change, verify the behavior, and take responsibility for what I deliver.</p>
       <p><strong>Direct work:</strong> no agency or account manager. Scope, access and timing are agreed in writing before any work starts.</p>
     </div>
 

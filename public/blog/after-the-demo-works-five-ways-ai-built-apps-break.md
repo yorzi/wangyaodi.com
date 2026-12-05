@@ -199,7 +199,7 @@ Related pages on this site:
 
 - [AI & codebase audits](https://www.wangyaodi.com/ai-audits): audits, AI & MCP architecture reviews, and production hardening
 - [Rails maintenance](https://www.wangyaodi.com/rails-maintenance): for established Rails SaaS applications
-- [Open-source record](https://www.wangyaodi.com/oss): all 147 merged upstream pull requests
+- [Open-source record](https://www.wangyaodi.com/oss): the full verified list of merged upstream pull requests
 
 ---
 

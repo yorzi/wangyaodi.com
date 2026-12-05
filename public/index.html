@@ -915,6 +915,47 @@ h1.hero-headline .accent{ color:var(--accent); }
   </div>
 </section>
 
+<!-- ─────────────────────────  SERVICES  ───────────────────────── -->
+<section id="services" class="has-bg">
+  <div class="wrap">
+    <p class="section-label">Services</p>
+    <h2 class="display reveal">Need a hand with your app? <em>Here's how I help.</em></h2>
+    <p class="svc-sub reveal">Two main ways to work together—one-time audits and hardening, or ongoing Rails care. Direct work, agreed in writing before I start.</p>
+
+    <div class="svc-grid">
+      <article class="svc-card reveal">
+        <span class="for">One-time · Audits, AI architecture &amp; hardening</span>
+        <h3>AI &amp; codebase audits</h3>
+        <p>Shipping an AI feature, MCP integration, or an app built with Cursor or Claude Code? I find what breaks before your users do.</p>
+        <ul>
+          <li>Codebase &amp; AI reliability audits, backed by my public <a class="linked" href="/oss">OSS work</a></li>
+          <li>AI &amp; MCP architecture reviews before you build or refactor</li>
+          <li>Demo-to-production hardening with tests (plus optional key-flow accessibility)</li>
+          <li>Deepest in Rails &amp; Ruby AI; open to general web and MCP apps</li>
+        </ul>
+        <div class="go"><a href="/ai-audits" class="btn ghost">See AI &amp; codebase audits <span class="arr">→</span></a></div>
+      </article>
+      <article class="svc-card reveal">
+        <span class="for">Ongoing · Stabilize &amp; maintain</span>
+        <h3>Rails maintenance</h3>
+        <p>For Rails and Rails + AI apps with real users—established or freshly hardened—that need a steady senior engineer every month.</p>
+        <ul>
+          <li>Focused assessment and fixed-scope stabilization sprint</li>
+          <li>Monthly care (5 or 10 hours): bugs, upgrades, background jobs &amp; integrations</li>
+          <li>Ongoing AI provider, RubyLLM, ActiveAgent and cost upkeep</li>
+          <li>Optional periodic accessibility checks on sign-up, checkout &amp; key forms</li>
+        </ul>
+        <div class="go"><a href="/rails-maintenance" class="btn ghost">See Rails maintenance <span class="arr">→</span></a></div>
+      </article>
+    </div>
+
+    <div class="svc-foot reveal">
+      <p class="mono muted">Need a standalone check on sign-up, checkout or key forms? <a class="linked" href="/accessibility">See accessibility reviews →</a></p>
+      <p class="mono muted">Not sure where to start? <!--email_off--><a class="linked" href="mailto:wangyaodi@gmail.com?subject=Which%20service%20fits%3F">Email me a few lines about your app →</a><!--/email_off--></p>
+    </div>
+  </div>
+</section>
+
 <!-- ─────────────────────────  BACKGROUND  ───────────────────────── -->
 <section id="background">
   <div class="wrap bg-grid">
@@ -1004,47 +1045,6 @@ h1.hero-headline .accent{ color:var(--accent); }
   </div>
 </section>
 
-<!-- ─────────────────────────  SERVICES  ───────────────────────── -->
-<section id="services" class="has-bg">
-  <div class="wrap">
-    <p class="section-label">Services</p>
-    <h2 class="display reveal">Need a hand with your app? <em>Here's how I help.</em></h2>
-    <p class="svc-sub reveal">Two main ways to work together—one-time audits and hardening, or ongoing Rails care. Direct work, agreed in writing before I start.</p>
-
-    <div class="svc-grid">
-      <article class="svc-card reveal">
-        <span class="for">One-time · Audits, AI architecture &amp; hardening</span>
-        <h3>AI &amp; codebase audits</h3>
-        <p>Shipping an AI feature, MCP integration, or an app built with Cursor or Claude Code? I find what breaks before your users do.</p>
-        <ul>
-          <li>Codebase &amp; AI reliability audits, backed by my public <a class="linked" href="/oss">OSS work</a></li>
-          <li>AI &amp; MCP architecture reviews before you build or refactor</li>
-          <li>Demo-to-production hardening with tests (plus optional key-flow accessibility)</li>
-          <li>Deepest in Rails &amp; Ruby AI; open to general web and MCP apps</li>
-        </ul>
-        <div class="go"><a href="/ai-audits" class="btn ghost">See AI &amp; codebase audits <span class="arr">→</span></a></div>
-      </article>
-      <article class="svc-card reveal">
-        <span class="for">Ongoing · Stabilize &amp; maintain</span>
-        <h3>Rails maintenance</h3>
-        <p>For Rails and Rails + AI apps with real users—established or freshly hardened—that need a steady senior engineer every month.</p>
-        <ul>
-          <li>Focused assessment and fixed-scope stabilization sprint</li>
-          <li>Monthly care (5 or 10 hours): bugs, upgrades, background jobs &amp; integrations</li>
-          <li>Ongoing AI provider, RubyLLM, ActiveAgent and cost upkeep</li>
-          <li>Optional periodic accessibility checks on sign-up, checkout &amp; key forms</li>
-        </ul>
-        <div class="go"><a href="/rails-maintenance" class="btn ghost">See Rails maintenance <span class="arr">→</span></a></div>
-      </article>
-    </div>
-
-    <div class="svc-foot reveal">
-      <p class="mono muted">Need a standalone check on sign-up, checkout or key forms? <a class="linked" href="/accessibility">See accessibility reviews →</a></p>
-      <p class="mono muted">Not sure where to start? <!--email_off--><a class="linked" href="mailto:wangyaodi@gmail.com?subject=Which%20service%20fits%3F">Email me a few lines about your app →</a><!--/email_off--></p>
-    </div>
-  </div>
-</section>
-
 <!-- ─────────────────────────  TESTIMONIALS  ───────────────────────── -->
 <section id="words">
   <div class="wrap">
@@ -1125,6 +1125,16 @@ h1.hero-headline .accent{ color:var(--accent); }
 
     <ol class="post-list reveal" reversed>
       <li>
+        <a class="post-item" href="/blog/ai-native-engineering-in-open-source">
+          <time datetime="2026-12-05">5 Dec 2026</time>
+          <div>
+            <span class="title">AI-native engineering in open source</span>
+            <p class="dek">Sierra's AI-native interview focuses on judgment, pivoting, and 1-to-N debugging in messy codebases. Here is the workflow behind 223 merged open-source pull requests, from finding a broken invariant to proving the fix.</p>
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
         <a class="post-item" href="/blog/when-ai-agents-wait-for-approval">
           <time datetime="2026-12-01">1 Dec 2026</time>
           <div>
@@ -1140,16 +1150,6 @@ h1.hero-headline .accent{ color:var(--accent); }
           <div>
             <span class="title">Auditing my own site for WCAG 2.2 AA — and what scanners miss</span>
             <p class="dek">On 25 November 2026 this site had ten HTML pages, including its 404 page, and three color themes. Two edits to muted text colors fixed five failing token pairs. The keyboard and theme controls needed separate checks.</p>
-          </div>
-          <span class="arr" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li>
-        <a class="post-item" href="/blog/after-the-demo-works-five-ways-ai-built-apps-break">
-          <time datetime="2026-11-27">27 Nov 2026</time>
-          <div>
-            <span class="title">After the demo works: five checks for an AI-built app</span>
-            <p class="dek">Five checks to run before trusting an AI-built app with payments and customer data, illustrated with fixes from public Ruby and Rails projects.</p>
           </div>
           <span class="arr" aria-hidden="true">→</span>
         </a>
