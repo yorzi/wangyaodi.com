@@ -39,7 +39,7 @@
       "url": "https://www.wangyaodi.com/ai-audits",
       "name": "AI & Codebase Audits: Architecture & Hardening",
       "description": "Andy Wang reviews AI applications before launch, tracing jobs, permissions and tool calls. Get findings tied to your code and a prioritized plan for fixes.",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-05",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://www.wangyaodi.com/assets/og/ai-audits.jpg",
@@ -765,8 +765,8 @@ ol.steps li strong{ color:var(--ink); font-weight:500; }
         </ul>
       </div>
     </div>
-    <p class="prose reveal" style="margin-top:24px">For a walkthrough of the job and tool-call failures behind these examples, read <a class="linked" href="/blog/production-ai-in-rails-is-background-job-engineering">Production AI in Rails is mostly background-job engineering</a> or <a class="linked" href="/blog/ai-native-engineering-in-open-source">AI-native engineering in open source</a>.</p>
-    <p class="section-more mono muted reveal"><a class="linked" href="/oss">See the full verified open-source record →</a></p>
+    <p class="prose reveal" style="margin-top:24px"><a class="linked" href="/blog/production-ai-in-rails-is-background-job-engineering">Production AI in Rails is mostly background-job engineering</a> traces duplicate jobs and tool approvals. <a class="linked" href="/blog/ai-native-engineering-in-open-source">AI-native engineering in open source</a> shows how I tested competing fixes when two workers tried to claim the same run.</p>
+    <p class="section-more mono muted reveal"><a class="linked" href="/oss">Explore the contributions by project →</a></p>
   </div>
 </section>
 
@@ -860,7 +860,7 @@ ol.steps li strong{ color:var(--ink); font-weight:500; }
     <div class="callout reveal">
       <p><strong>You own everything:</strong> your code, hosting and findings stay yours. Hands-on work happens in your repository through reviewable pull requests.</p>
       <p><strong>Honest limits:</strong> this is practical production engineering review, not a formal penetration test, compliance certificate or legal sign-off.</p>
-      <p><strong>AI tools &amp; accountability:</strong> no AI tools touch your code or data unless we agree on it before I start. Where we do agree to use AI, I define the scope, review every change, verify the behavior, and take responsibility for what I deliver.</p>
+      <p><strong>Use of AI tools:</strong> we agree in advance whether AI tools may see your code or data and on which tasks. I review and test the changes I propose. Your team decides which pull requests to merge and when to release them.</p>
       <p><strong>Direct work:</strong> no agency or account manager. Scope, access and timing are agreed in writing before any work starts.</p>
     </div>
 

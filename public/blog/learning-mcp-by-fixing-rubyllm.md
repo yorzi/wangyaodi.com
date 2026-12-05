@@ -394,7 +394,7 @@ If you want to learn MCP the same way, read RubyLLM's MCP code in this order, wi
 4. `lib/ruby_llm/mcp/oauth.rb`: `refreshing`, `authorize`, `deauthorize` and `access_token`. Then #1425, #1426, #1432 and #1578, in that order.
 5. `lib/ruby_llm/mcp/outages.rb`: which errors count as an outage, and the key. Then #1577.
 
-Then pick one invariant, such as "after a disconnect, no credentials", and try to break it with two threads. If you can, you have your first pull request. All my merged ones are listed on my [open-source page](https://www.wangyaodi.com/oss), and RubyLLM's [MCP guide](https://rubyllm.com/mcp/) covers the parts I didn't touch: resources, prompts, input requests, progress and subscriptions.
+Then pick one invariant, such as "after a disconnect, no credentials", and try to break it with two threads. If you can, you have your first pull request. My [open-source page](https://www.wangyaodi.com/oss) links to selected fixes and GitHub searches for my merged contributions by project. RubyLLM's [MCP guide](https://rubyllm.com/mcp/) covers the parts I didn't touch: resources, prompts, input requests, progress and subscriptions.
 
 Working on an MCP client or server in production and want a second pair of eyes on sessions, OAuth state, or tool boundaries? See [AI & MCP architecture reviews](https://www.wangyaodi.com/ai-audits#architecture).
 
@@ -434,6 +434,7 @@ I wrote this post with AI, and every post here says how it was made. The work be
 - **Checks:** Every code sample, number and pull request state checked against GitHub on 9 November 2026; the follow-ups and the 2.2.0 release on 11 November 2026.
 - **Original publication:** Reviewed and approved for publication by Andy Wang.
 - **Revision:** 1 December 2026. Clarified optional HTTP sessions and authorization. Corrected the test and documentation labels in Figure 9 and distinguished the documentation-only change from the runtime fixes.
+- **Revision:** 5 December 2026. Updated the open-source reference and added a link to the architecture review service.
 - **Updated:** 9 November 2026: #1577 and #1578 were merged after the post went out, so their status, the counts and the summary image now say so. 11 November 2026: added #1616 and #1617, two follow-ups merged on 10 November, and noted that all of them shipped in RubyLLM 2.2.0.
 
 If you find a mistake, tell me on X and I'll fix it here.

@@ -464,6 +464,7 @@ I wrote this post with AI, and every post here says how it was made:
 - **Checks:** On 27 November 2026 Codex checked the cited GitHub PR records, Lewsnetter’s lockfile at #53, the RubyLLM 2.2.3 guides, and RubyLLM AG-UI 1.0.0 source. T01–T34 are proposed experiments.
 - **Original publication:** Reviewed and approved for publication by Andy Wang.
 - **Revision:** 1 December 2026. Revised the proposed approval example to distinguish repeat clicks, declines and approvals. The state diagram now shows where an already-completed action stops. The 34 scenarios remain a proposed test matrix.
+- **Revision:** 5 December 2026. Added links to architecture reviews and Rails maintenance for teams working on approval flows.
 
 If you spot a version drift, a misread edge case, or a cleaner Rails pattern, tell me on X and I will update this post.
 

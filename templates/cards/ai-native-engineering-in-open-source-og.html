@@ -9,13 +9,13 @@
 <style>
   body{ width:1200px; height:630px; }
   .card{ width:1200px; height:630px; }
-  .grid{ display:grid; grid-template-columns:1fr 390px; gap:48px; flex:1; margin-top:38px; }
+  .grid{ display:grid; grid-template-columns:1fr 420px; gap:48px; flex:1; margin-top:38px; }
   h1{ font-size:74px; line-height:1.03; }
   .sub{ font-size:24px; margin-top:22px; max-width:30ch; }
   .panel{ align-self:start; border:1px solid var(--rule); border-radius:10px; background:var(--card); box-shadow:0 2px 4px rgba(23,20,10,.05), 0 24px 44px -20px rgba(23,20,10,.22); padding:20px 24px; }
   .row{ padding:12px 0; border-bottom:1px solid var(--rule); }
   .row:last-child{ border-bottom:0; padding-bottom:4px; }
-  .row b{ display:block; font-family:var(--f-mono); font-weight:400; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:7px; }
+  .row b{ display:block; font-family:var(--f-mono); font-weight:400; font-size:16px; letter-spacing:.045em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:7px; }
   .row .chips{ display:flex; flex-wrap:wrap; gap:6px; }
   .foot{ display:flex; justify-content:space-between; align-items:flex-end; }
   .ratio{ font-family:var(--f-mono); font-size:16px; color:var(--ink-soft); }
@@ -28,13 +28,13 @@
   <div class="grid">
     <div>
       <h1>AI-native engineering in <em>open source</em></h1>
-      <p class="sub">Finding broken invariants, pivoting when fixes break, and proving pull requests across 12 codebases.</p>
+      <p class="sub">Finding broken invariants, pivoting when a fix fails, and judging AI review, from five merged pull requests.</p>
     </div>
     <div class="panel">
-      <div class="row"><b>1 · Find &amp; scope</b><div class="chips"><span class="chip">Rails #59442</span><span class="chip">Lewsnetter #80</span></div></div>
-      <div class="row"><b>2 · Pivot under constraints</b><div class="chips"><span class="chip">ActiveAgent #664</span><span class="chip">MCP SDK #709</span></div></div>
-      <div class="row"><b>3 · Review AI critically</b><div class="chips"><span class="chip">RubyLLM #1676</span></div></div>
-      <div class="row"><b>4 · Prove &amp; ship</b><div class="chips"><span class="chip">103 code</span><span class="chip">466 tests &amp; log</span></div></div>
+      <div class="row"><b>1 · Find the invariant</b><div class="chips"><span class="chip">Rails #59442</span><span class="chip">Lewsnetter #80</span></div></div>
+      <div class="row"><b>2 · Pivot when it fails</b><div class="chips"><span class="chip">ActiveAgent #664</span><span class="chip">MCP SDK #709</span></div></div>
+      <div class="row"><b>3 · Judge AI suggestions</b><div class="chips"><span class="chip">RubyLLM #1676</span></div></div>
+      <div class="row"><b>4 · Prove the fix</b><div class="chips"><span class="chip">103 code</span><span class="chip">466 tests &amp; changelog</span></div></div>
     </div>
   </div>
   <div class="foot">
