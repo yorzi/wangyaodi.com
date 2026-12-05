@@ -251,7 +251,7 @@ I wrote this post with AI, and every post here says how it was made. The pull re
 - **Sources:** Sierra's [The AI-native interview](https://sierra.ai/blog/the-ai-native-interview) (22 April 2026), my open-source record ([`/oss`](https://www.wangyaodi.com/oss), 241 merged PRs across 20 projects), and the five merged GitHub pull requests listed under [References](#references), with their review threads.
 - **Draft:** Antigravity drafted the text, the four inline SVG diagrams, the share card and the one-image summary from those sources.
 - **Checks:** On 5 December 2026, Codex reviewed the draft against GitHub and caught three errors: the early hidden-name check in RubyLLM #1676 was Greptile's suggestion, the forked-process test in ActiveAgent #664 holds its claim with a short sleep, and jobs queued before the Lewsnetter #80 deploy keep the old check. Claude Code then rechecked every PR description, commit time, review comment, merge record, per-file line count, quote and code excerpt against GitHub and Sierra's post the same day, and the totals against `data/oss.yml`. Test results are as reported in the PRs.
-- **Review:** I reviewed the first draft, asked Codex to review and revise it, and gave Claude Code the final editorial decision on 5 December 2026.
+- **Review:** I reviewed the first draft, asked Codex to review and revise it, and gave Claude Code the final editorial decision. I read the final version and approved it for publication on 5 December 2026.
 
 If you find a mistake, tell me on X and I'll fix it here.
 
