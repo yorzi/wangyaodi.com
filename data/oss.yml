@@ -3,10 +3,10 @@
 # Written by bin/oss-sync. One block per upstream project, one entry per pull
 # request merged by that project's maintainers. Do not hand-edit numbers,
 # dates or titles. You may edit:
-#   summary:        how one pull request reads (`code` renders as code)
+#   summary:        optional PR wording for the full-text site guide
 #   featured: true  prefer this PR when choosing examples
 #   name:/about:    how a project is named and described
-#   contribution:   a short account of your work on a selected project
+#   contribution:   a short account of what you fixed or contributed
 #   selected_projects: ordered list of repos to highlight, lead project first
 #   meta text       description and llms_intro ({total}, {projects},
 #                   {first}, {second} are filled in)
@@ -32,8 +32,8 @@ meta:
 projects:
   - repo: "crmne/ruby_llm"
     name: "RubyLLM"
-    about: "One Ruby API for OpenAI, Anthropic, Gemini and other providers, with Rails persistence built in."
-    contribution: "I made chat cancellation reach child tasks, fixed file handling during concurrent writes, and preserved tool calls when Rails saves a conversation."
+    about: "A Ruby library for calling AI providers through one API and storing conversations in Rails."
+    contribution: "I fixed file listings during concurrent writes, made cancellation reach child tasks, and kept long Gemini replies in one chat turn."
     prs:
       - number: 1945
         merged: "2026-12-04"
@@ -300,8 +300,8 @@ projects:
         title: "Preload Action Text content for persisted chats"
   - repo: "bborn/lewsnetter"
     name: "Lewsnetter"
-    about: "A Rails email-marketing app: newsletters over SES, subscriptions, bounces and stats."
-    contribution: "I corrected newsletter recipient counts and made queued jobs recheck whether a scheduled email should still go out."
+    about: "A Rails app for sending newsletters and email sequences through Amazon SES."
+    contribution: "I fixed contact counts, stopped old clicks from changing a new enrollment, and prevented canceled campaigns from sending."
     prs:
       - number: 175
         merged: "2026-12-04"
@@ -485,8 +485,8 @@ projects:
         title: "fix(agent): preserve MCP tool argument schemas"
   - repo: "activeagents/activeagent"
     name: "ActiveAgent"
-    about: "A Rails framework for building AI agents."
-    contribution: "I fixed duplicate execution of agent jobs and recorded client-side tool calls so evaluations could replay them."
+    about: "A Rails framework for building, running and evaluating AI agents."
+    contribution: "I recorded client-side tool calls for replay and stopped duplicate jobs from running an agent or scoring a result twice."
     prs:
       - number: 732
         merged: "2026-12-03"
@@ -610,8 +610,8 @@ projects:
         title: "Fix RubyLLM tool-call replay and structured output; require ruby_llm 1.x"
   - repo: "modelcontextprotocol/ruby-sdk"
     name: "MCP Ruby SDK"
-    about: "The official Ruby SDK for the Model Context Protocol servers and clients."
-    contribution: "I worked on request cancellation and session shutdown in the official Ruby SDK for the Model Context Protocol."
+    about: "The official Ruby library for building Model Context Protocol clients and servers."
+    contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
     prs:
       - number: 758
         merged: "2026-12-04"
@@ -637,9 +637,11 @@ projects:
       - number: 731
         merged: "2026-12-01"
         title: "fix: enforce declared client capabilities and modes"
+        featured: true
       - number: 730
         merged: "2026-12-01"
         title: "fix: honor cancellation in the input-required loop"
+        featured: true
       - number: 729
         merged: "2026-12-01"
         title: "fix: handle malformed JSON-RPC errors in the client"
@@ -676,7 +678,8 @@ projects:
         featured: true
   - repo: "Coolhand-Labs/squishling"
     name: "squishling"
-    about: "Run a method as its Ruby implementation or an LLM call, returning the same schema-validated typed result."
+    about: "A Ruby library that lets a method use either Ruby code or an LLM to produce the same type of result."
+    contribution: "I fixed label validation and request tracking in the Coolhand integration and capped timeouts for OpenAI-compatible providers."
     prs:
       - number: 180
         merged: "2026-12-02"
@@ -704,7 +707,8 @@ projects:
         title: "Handle non-object schemas in DisagreementError and Judge#verdict"
   - repo: "shakacode/react_on_rails"
     name: "React on Rails"
-    about: "React components in Rails, with server rendering."
+    about: "A library for using React components and server rendering in Rails."
+    contribution: "I removed the jQuery UJS dependency, clarified the install generator’s options and compiled the early changelog."
     prs:
       - number: 171
         merged: "2016-01-02"
@@ -744,12 +748,13 @@ projects:
         summary: "Drop an unnecessary gem when server rendering is off"
   - repo: "rails/rails"
     name: "Rails"
-    about: "The Ruby on Rails framework."
-    contribution: "I fixed Active Record edge cases in savepoint rollbacks and ordered association queries."
+    about: "A full-stack Ruby framework for building web applications."
+    contribution: "I corrected scaffold partial paths and fixed two Active Record bugs in ordered association queries and savepoint rollbacks."
     prs:
       - number: 60099
         merged: "2026-12-04"
         title: "Generate scaffold partials where model rendering looks"
+        featured: true
       - number: 60098
         merged: "2026-12-04"
         title: "Align scaffold route helpers with the selected model"
@@ -759,6 +764,7 @@ projects:
       - number: 60096
         merged: "2026-12-02"
         title: "Fix first(n) on ordered disable_joins association scopes"
+        featured: true
       - number: 59853
         merged: "2026-11-18"
         title: "Fix numericality parity checks raising for non-finite values"
@@ -769,7 +775,8 @@ projects:
         featured: true
   - repo: "SourceLabsLLC/administrate_batch_actions"
     name: "Administrate Batch Actions"
-    about: "Batch actions for Administrate admin dashboards."
+    about: "An extension for performing bulk actions in Administrate dashboards."
+    contribution: "I made action buttons respond to row selection and let callers pass HTML options through the view helper."
     prs:
       - number: 8
         merged: "2021-08-27"
@@ -789,7 +796,8 @@ projects:
         summary: "Update the router to the POST method and avoid conflicts"
   - repo: "saeloun/miru-web"
     name: "miru-web"
-    about: "Miru | Time Tracking and Invoicing and Employee Benefits. Built using Ruby On Rails and ReactJS"
+    about: "A Rails app for time tracking, invoicing and employee benefits."
+    contribution: "I corrected expense totals across currencies, kept reminders within employment dates, and excluded deleted invoices from aging reports."
     prs:
       - number: 2575
         merged: "2026-12-02"
@@ -806,6 +814,7 @@ projects:
   - repo: "we-promise/sure"
     name: "Sure"
     about: "A self-hosted, open-source personal finance app."
+    contribution: "I fixed reversed amounts in Mint imports and made AI health checks reject empty replies and invalid tool calls."
     prs:
       - number: 5690
         merged: "2026-11-23"
@@ -818,7 +827,8 @@ projects:
         title: "Reject blank chat health probe answers"
   - repo: "chatwoot/chatwoot"
     name: "Chatwoot"
-    about: "Open-source customer support: live chat, email and other channels."
+    about: "A customer support platform for managing live chat, email and other channels."
+    contribution: "I made OAuth callbacks single-use and fixed a tool setting that could interrupt Captain’s replies."
     prs:
       - number: 16718
         merged: "2026-11-19"
@@ -828,7 +838,8 @@ projects:
         title: "fix(mcp): consume OAuth callback state atomically"
   - repo: "kigster/llm-evals"
     name: "llm-evals"
-    about: "A CLI for comparing LLMs and prompt configurations over datasets, with custom adapters and scorers for your own application."
+    about: "A Ruby command-line tool for comparing models and prompts against a dataset."
+    contribution: "I isolated adapters across concurrent experiments and kept evaluation runs going when a tracker failed."
     prs:
       - number: 25
         merged: "2026-12-02"
@@ -838,7 +849,8 @@ projects:
         title: "Give each experiment its own adapter"
   - repo: "o19s/quepid"
     name: "quepid"
-    about: "Improve your OpenSearch, Elasticsearch, Solr, Vectara, Algolia and Custom Search search quality."
+    about: "A tool for measuring how relevant a search engine’s results are."
+    contribution: "I fixed how the search assistant trims saved data and how the app reports AI ratings outside the scoring scale."
     prs:
       - number: 1929
         merged: "2026-12-03"
@@ -849,6 +861,7 @@ projects:
   - repo: "Studiosity/carmen-rails"
     name: "carmen-rails"
     about: "Country and region select helpers for Rails."
+    contribution: "I corrected the gem’s version check for Rails 7."
     prs:
       - number: 8
         merged: "2021-12-11"
@@ -857,6 +870,7 @@ projects:
   - repo: "Wordable-LLC/bigcommerce-api-ruby"
     name: "BigCommerce API"
     about: "Ruby client for the BigCommerce API."
+    contribution: "I resolved a dependency conflict by updating the client’s HTTP middleware dependency."
     prs:
       - number: 1
         merged: "2021-04-07"
@@ -865,6 +879,7 @@ projects:
   - repo: "daqing/rabel"
     name: "Rabel"
     about: "An open-source web forum built on Rails."
+    contribution: "I fixed uploads in the admin interface by filtering the submitted file parameters."
     prs:
       - number: 75
         merged: "2014-08-26"
@@ -872,7 +887,8 @@ projects:
         summary: "Fix admin file uploads by filtering params"
   - repo: "kreeti/kt-paperclip"
     name: "kt-paperclip"
-    about: "Active Record file attachments, maintained for current Rails."
+    about: "A Rails library for attaching files to Active Record models."
+    contribution: "I fixed attachment size validation on Rails 7."
     prs:
       - number: 73
         merged: "2021-12-14"
@@ -880,7 +896,8 @@ projects:
         summary: "Rails 7 fix for AttachmentSizeValidator"
   - repo: "patterns-ai-core/langchainrb"
     name: "Langchain.rb"
-    about: "Build LLM-powered applications in Ruby."
+    about: "A Ruby library for building applications that use language models."
+    contribution: "I added the `ask` method to the library’s Active Record hooks."
     prs:
       - number: 347
         merged: "2023-10-15"
@@ -889,6 +906,7 @@ projects:
   - repo: "patterns-ai-core/langchainrb_rails"
     name: "Langchain.rb Rails"
     about: "Rails integration for Langchain.rb."
+    contribution: "I added a GitHub Actions workflow for basic continuous integration."
     prs:
       - number: 4
         merged: "2023-10-30"
@@ -897,6 +915,7 @@ projects:
   - repo: "rociiu/talorys"
     name: "Talorys"
     about: "A personal AI agent deployed into your own Cloudflare account."
+    contribution: "I fixed test setup so a fresh checkout can run the suite before the project templates are built."
     prs:
       - number: 62
         merged: "2026-10-17"

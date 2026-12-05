@@ -44,8 +44,8 @@ LLMS_FULL = os.path.join(ROOT, "public", "llms-full.txt")
 SITEMAP = os.path.join(ROOT, "public", "sitemap.xml")
 SITE = "https://www.wangyaodi.com"
 
-# Keep the expanded project index readable even for a large repository.
-INDEX_PREVIEW = 5
+# A short row of references leaves room for the link to the full record.
+PR_LINK_LIMIT = 3
 
 HEADER = """\
 # Open-source record for public/oss.html, the LLM files and the /oss lastmod.
@@ -53,10 +53,10 @@ HEADER = """\
 # Written by bin/oss-sync. One block per upstream project, one entry per pull
 # request merged by that project's maintainers. Do not hand-edit numbers,
 # dates or titles. You may edit:
-#   summary:        how one pull request reads (`code` renders as code)
+#   summary:        optional PR wording for the full-text site guide
 #   featured: true  prefer this PR when choosing examples
 #   name:/about:    how a project is named and described
-#   contribution:   a short account of your work on a selected project
+#   contribution:   a short account of what you fixed or contributed
 #   selected_projects: ordered list of repos to highlight, lead project first
 #   meta text       description and llms_intro ({total}, {projects},
 #                   {first}, {second} are filled in)
@@ -408,7 +408,7 @@ def clean_title(pr):
 
 
 def display(pr):
-    """Plain text for the page: the summary, else the cleaned upstream title."""
+    """Editorial wording for a PR, falling back to the cleaned upstream title."""
     return pr.get("summary") or clean_title(pr)
 
 
@@ -477,35 +477,37 @@ def search_url(author):
     return f"https://github.com/search?q={q}&amp;type=pullrequests"
 
 
-def pr_item(p, pr):
-    return (f'<li><a href="https://github.com/{p["repo"]}/pull/{pr["number"]}" {EXT}>'
-            f'<span class="ref">#{pr["number"]}</span> <span>{mono(display(pr))}</span></a></li>')
-
-
-def pr_list(p, prs, pad):
-    return ([f'{pad}<ul class="pr-list">']
-            + [f"{pad}  {pr_item(p, pr)}" for pr in prs]
-            + [f"{pad}</ul>"])
-
-
-def all_prs_link(p):
-    n = len(p["prs"])
+def project_work(p, pad):
+    prs = p["prs"]
+    name = html.escape(project_name(p))
+    examples = featured(p) + [pr for pr in prs if not pr.get("featured")]
+    links = []
+    for pr in examples[:PR_LINK_LIMIT]:
+        number = pr["number"]
+        links.append(f'<a href="https://github.com/{p["repo"]}/pull/{number}" {EXT} '
+                     f'aria-label="{name} pull request #{number}">#{number}</a>')
+    n = len(prs)
     label = f'{n} merged PR{"s" if n != 1 else ""}'
-    return (f'<a class="linked" href="{repo_prs_url(p)}" {EXT} '
-            f'aria-label="{label} for {html.escape(project_name(p))} on GitHub">{label} ↗</a>')
+    out = [f'{pad}<div class="project-work">']
+    if p.get("contribution"):
+        out.append(f'{pad}  <p class="contribution">{mono(p["contribution"])}</p>')
+    out += [f'{pad}  <p class="pr-links"><span class="pr-numbers">{", ".join(links)}</span> '
+            f'<a class="pr-total" href="{repo_prs_url(p)}" {EXT} '
+            f'aria-label="{label} for {name} on GitHub">{label} ↗</a></p>',
+            f'{pad}</div>']
+    return out
 
 
-def render_selected(p, lead):
+def render_selected(p):
     name = html.escape(project_name(p))
     out = [f'      <article class="selected-project" id="{anchor(p)}">',
-           f'        <h3><a href="https://github.com/{p["repo"]}" {EXT}>{name}</a></h3>']
-    note = p.get("contribution") or p.get("about")
-    if note:
-        out.append(f'        <p class="contribution">{mono(note)}</p>')
-    examples = featured(p) or p["prs"]
-    out += pr_list(p, examples[:2 if lead else 1], "        ")
-    out += [f'        <p class="project-meta">{all_prs_link(p)} <span>· {years(p["prs"])}</span></p>',
-            '      </article>']
+           '        <header>',
+           f'          <h3><a href="https://github.com/{p["repo"]}" {EXT}>{name}</a></h3>']
+    if p.get("about"):
+        out.append(f'          <p class="project-about">{mono(p["about"])}</p>')
+    out.append('        </header>')
+    out += project_work(p, "        ")
+    out.append('      </article>')
     return out
 
 
@@ -517,13 +519,11 @@ def render_index_project(p):
            f'<span class="index-year">{years(prs)}</span> <span class="index-count">{n} '
            f'PR{"s" if n != 1 else ""}</span></summary>',
            '        <div class="index-work">']
-    if p.get("about"):
-        out.append(f'          <p>{mono(p["about"])}</p>')
-    preview = prs if n <= INDEX_PREVIEW else featured(p) or prs
-    out += pr_list(p, preview[:INDEX_PREVIEW], "          ")
-    out += [f'          <p class="project-meta"><a class="linked" href="https://github.com/{p["repo"]}" {EXT}>'
-            f'{html.escape(p["repo"])}</a> <span>·</span> {all_prs_link(p)}</p>',
-            '        </div>', '      </details>']
+    about = mono(p.get("about") or p["repo"])
+    out.append(f'          <p class="project-about">{about} <a href="https://github.com/{p["repo"]}" {EXT} '
+               f'aria-label="{html.escape(project_name(p))} repository on GitHub">GitHub ↗</a></p>')
+    out += project_work(p, "          ")
+    out += ['        </div>', '      </details>']
     return out
 
 
@@ -573,8 +573,8 @@ def render(data):
     if selected:
         proj += ['    <h2 class="display">Selected <em>upstream projects</em></h2>',
                  '    <div class="selected-grid">']
-        for i, p in enumerate(selected):
-            proj += render_selected(p, lead=(i == 0))
+        for p in selected:
+            proj += render_selected(p)
         proj.append('    </div>')
     if others:
         heading = 'Other projects' if selected else 'Upstream projects'

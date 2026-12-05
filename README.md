@@ -151,15 +151,15 @@ author's own repositories and anything listed under `meta.excluded_repos` or
 into someone else's repository is reported so it can be excluded by hand.
 The sync checks that every search page is complete and the distinct PR count matches GitHub's total before it removes records.
 
-The page opens with selected upstream projects. The lead project shows up to two example PRs and each additional pick shows one. Other projects appear in a compact index, newest merge first (then more PRs, then name). Opening a row reveals up to five PRs, and each project links to its complete merged-PR list on GitHub. New projects enter the index automatically.
+Selected projects open the page. Each entry introduces the project, summarizes the author's work and links to up to three PRs by number, followed by its full merged-PR list on GitHub. Other projects use the same format inside a compact, expandable index. The index sorts by newest merge, then PR count, then name. New projects enter it automatically.
 
 Edit `data/oss.yml` and run `bin/oss-sync --render` to update the page.
 
 - `meta.selected_projects` lists repository names in display order. Put the lead project first. A project can be selected after a single merge.
-- `contribution` describes the author's work on a selected project. The page falls back to the project's `about` text.
-- `featured: true` on a PR gives it priority when choosing examples for the page and `llms-full.txt`. Without featured PRs, the most recent merges supply the examples.
-- `summary` rewords a PR title. Text in backticks renders as code.
-- `name` and `about` describe a project. The default description comes from GitHub.
+- `about` introduces a project. `contribution` is an optional sentence about the author's fixes, supported by the linked PRs.
+- `featured: true` puts a PR first when choosing numbered links. Recent merges fill the remaining places. The full-text site guide also uses featured PRs as examples.
+- `summary` rewords a PR title for the full-text site guide. Use backticks in `about` or `contribution` for code shown on the page.
+- `name` sets the project name. The default project description comes from GitHub.
 - `meta.description` (the share description) and `meta.llms_intro` (the full-text summary) accept `{total}`, `{projects}`, `{first}` and `{second}`. The last two refer to the projects with the most merges.
 
 Then run `bin/check-site` and push. `bin/check-site` also runs

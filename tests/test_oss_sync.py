@@ -54,7 +54,10 @@ class ProjectDisplayTest(unittest.TestCase):
     def test_refresh_preserves_editorial_order_notes_and_bounded_previews(self):
         selected = ["org/Core", "org/Alpha"]
         self.data["meta"]["selected_projects"] = selected
+        self.data["projects"][2]["about"] = "A job runner"
         self.data["projects"][2]["contribution"] = "Queues & retries"
+        self.data["projects"][0]["about"] = "An adapter library"
+        self.data["projects"][0]["contribution"] = "I fixed adapter cleanup."
         self.data["projects"][1]["prs"][-1]["featured"] = True
         found = {p["repo"]: [dict(number=pr["number"]) for pr in p["prs"]] for p in self.data["projects"]}
         found["org/Zulu"].append({"number": 9, "_merged": "2026-12-04", "_title": "New merge"})
@@ -66,15 +69,22 @@ class ProjectDisplayTest(unittest.TestCase):
         self.assertEqual(saved["meta"]["selected_projects"], selected)
         page = sync["render"](saved)["projects"]
         self.assertEqual(re.findall(r'<article class="selected-project" id="([^"]+)"', page), ["p-core", "p-alpha"])
-        self.assertIn("Queues &amp; retries", page)
-        self.assertIn('org/Alpha/pull/1"', page)
-        self.assertNotIn('org/Alpha/pull/3"', page)
+        self.assertLess(page.index("A job runner"), page.index("Queues &amp; retries"))
+        self.assertLess(page.index("Queues &amp; retries"), page.index('org/Core/pull/1"'))
+        self.assertLess(page.index("An adapter library"), page.index("I fixed adapter cleanup."))
+        self.assertLess(page.index("I fixed adapter cleanup."), page.index('org/Zulu/pull/9"'))
+        self.assertEqual(re.findall(r'org/Alpha/pull/(\d+)"', page), ["1", "3", "2"])
         self.assertEqual(page.count('id="p-zulu"'), 1)
         self.assertIn('<details class="index-project" id="p-zulu">', page)
-        self.assertEqual(page.count("org/Zulu/pull/"), 5)
-        self.assertIn("9 merged PRs for Zulu on GitHub", page)
+        self.assertEqual(re.findall(r'org/Zulu/pull/(\d+)"', page), ["9", "8", "7"])
+        self.assertIn('aria-label="Zulu pull request #9">#9</a>, ', page)
+        self.assertIn('aria-label="9 merged PRs for Zulu on GitHub">9 merged PRs ↗</a></p>', page)
+        self.assertIn('aria-label="1 merged PR for Core on GitHub">1 merged PR ↗</a></p>', page)
+        self.assertNotIn("Change 1", page)
+        self.assertNotIn("New merge", page)
 
-    def test_old_or_removed_selections_fall_back_to_the_alphabetical_index(self):
+    def test_old_or_removed_selections_sort_the_index_by_latest_merge_then_count(self):
+        self.data["projects"][2]["prs"][0]["merged"] = "2026-12-02"
         for meta in ({}, {"selected_projects": ["org/Removed"]}):
             with self.subTest(meta=meta):
                 self.data["meta"].update(meta)
@@ -82,7 +92,7 @@ class ProjectDisplayTest(unittest.TestCase):
                 self.assertNotIn("<article", result["projects"])
                 self.assertNotIn("Selected projects", result["stats"])
                 self.assertEqual(re.findall(r'<details class="index-project" id="([^"]+)"', result["projects"]),
-                                 ["p-alpha", "p-core", "p-zulu"])
+                                 ["p-core", "p-zulu", "p-alpha"])
 
     def test_all_selected_projects_have_no_empty_index_or_jump_link(self):
         self.data["meta"]["selected_projects"] = [p["repo"] for p in self.data["projects"]]

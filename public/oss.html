@@ -340,40 +340,39 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
   .oss-jumps{ grid-column:1/-1; }
 }
 
-/* The first editorial pick leads the spread. */
-.selected-grid{ display:grid; gap:22px; margin-top:24px; }
+/* Project context, contribution, then the supporting pull requests. */
+.selected-grid{ display:grid; gap:22px clamp(26px,4vw,52px); margin-top:24px; }
 .selected-project{
-  min-width:0; display:flex; flex-direction:column; align-items:flex-start;
-  padding:18px 0 0; border-top:1px solid var(--rule); overflow-wrap:anywhere;
+  min-width:0; padding-top:14px; border-top:1px solid var(--rule); overflow-wrap:anywhere;
 }
 .selected-project h3{ margin:0; font:700 clamp(20px,2vw,26px)/1.15 var(--f-display); letter-spacing:-.04em; }
 .selected-project h3 a:hover{ color:var(--accent); }
-.selected-project .contribution{ margin:9px 0; font-size:15px; line-height:1.5; color:var(--ink-soft); }
+.project-about{ margin:5px 0 0; font-size:14px; line-height:1.45; color:var(--ink-soft); }
+.project-work{ min-width:0; margin-top:10px; }
+.contribution{ margin:0; font-size:15px; line-height:1.5; color:var(--ink); }
 .selected-project:first-child{
-  padding:clamp(20px,2.4vw,34px); border:1px solid var(--rule); border-top:3px solid var(--accent);
+  padding:clamp(14px,2vw,24px); border:1px solid var(--rule); border-inline-start:3px solid var(--accent);
   background:color-mix(in oklab, var(--accent) 4%, var(--card));
 }
-.selected-project:first-child h3{ font-size:clamp(30px,3.3vw,46px); }
-.selected-project:first-child .contribution{ margin:14px 0; font-size:clamp(16px,1.45vw,19px); }
-.selected-project:first-child .pr-list li + li{ border-top:1px solid var(--rule); }
-.project-meta{ font:400 12px/1.65 var(--f-mono); color:var(--ink-mute); overflow-wrap:anywhere; }
-.selected-project .project-meta{ margin:auto 0 0; padding-top:12px; }
-@media(min-width:640px){
-  .selected-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px; }
-  .selected-project:first-child:nth-last-child(odd){ grid-column:1/-1; }
-}
-@media(min-width:1000px){
-  .selected-grid:has(> :nth-child(5)){ grid-template-columns:minmax(0,1.18fr) repeat(2,minmax(0,1fr)); }
-  .selected-grid:has(> :nth-child(5)) > :first-child{ grid-column:auto; grid-row:span 2; }
+.selected-project:first-child h3{ font-size:clamp(25px,2.7vw,35px); }
+@media(min-width:740px){
+  .selected-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .selected-project:first-child:nth-last-child(odd){
+    grid-column:1/-1; display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    column-gap:clamp(28px,4vw,56px); align-items:center;
+  }
+  .selected-project:first-child:nth-last-child(odd) .project-work{ margin-top:0; }
 }
 
-.pr-list{ list-style:none; margin:0; padding:0; }
-.pr-list a{
-  display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px; align-items:baseline;
-  padding:6px 0; color:var(--ink-soft); font-size:14px; line-height:1.45; overflow-wrap:anywhere;
+.pr-links{ display:flex; flex-wrap:wrap; align-items:baseline; gap:0 9px; margin:8px 0 0; }
+.pr-numbers{ white-space:nowrap; color:var(--ink-mute); font:500 12px/2 var(--f-mono); }
+.pr-numbers a, .pr-total{ color:var(--accent); text-decoration:underline; text-decoration-color:color-mix(in oklab,var(--accent) 35%,transparent); text-underline-offset:3px; }
+.pr-numbers a{ display:inline-block; }
+.pr-total{
+  padding-inline-start:9px; border-inline-start:1px solid var(--rule);
+  white-space:nowrap; font:500 13px/1.8 var(--f-sans);
 }
-.pr-list .ref{ color:var(--accent); font:500 12px/1.5 var(--f-mono); }
-.pr-list a:hover, .pr-list a:focus-visible{ color:var(--accent); text-decoration:underline; text-underline-offset:.16em; }
+.pr-links a:hover, .pr-links a:focus-visible{ text-decoration-color:currentColor; }
 
 /* A project stays one row tall until the reader opens its PRs. */
 .index-heading{ display:flex; flex-wrap:wrap; gap:4px 18px; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
@@ -396,8 +395,9 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
 .index-count{ color:var(--ink-soft); text-align:right; white-space:nowrap; }
 .index-project summary:hover, .index-project[open] > summary{ color:var(--accent); }
 .index-work{ max-width:80ch; margin:0 4px 18px 28px; }
-.index-work > p:first-child{ margin:0 0 6px; font-size:14px; color:var(--ink-soft); }
-.index-work .project-meta{ margin:8px 0 0; }
+.index-work .project-about{ margin:0; }
+.index-work .project-about a{ color:var(--accent); font:500 12px/1.6 var(--f-mono); white-space:nowrap; }
+.index-work .project-about a:hover{ text-decoration:underline; }
 #projects, #maintained, #other-projects, .selected-project, .index-project{ scroll-margin-top:84px; }
 @media(max-width:720px){
   #projects, #maintained, #other-projects, .selected-project, .index-project{ scroll-margin-top:108px; }
@@ -405,6 +405,13 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
 @media(max-width:420px){
   .index-project summary{ grid-template-columns:8px minmax(0,1fr) auto auto; column-gap:8px; }
   .index-name{ font-size:15px; }
+}
+@media(max-width:360px){
+  #projects > .wrap{ padding-inline:14px; }
+  .selected-project:first-child{ padding-inline:9px; }
+  .index-work{ margin-inline:16px 0; }
+  .pr-links{ column-gap:4px; }
+  .pr-total{ padding-inline-start:4px; }
 }
 
 /* maintained projects */
@@ -542,45 +549,54 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
     <h2 class="display">Selected <em>upstream projects</em></h2>
     <div class="selected-grid">
       <article class="selected-project" id="p-ruby-llm">
-        <h3><a href="https://github.com/crmne/ruby_llm" target="_blank" rel="noopener">RubyLLM</a></h3>
-        <p class="contribution">I made chat cancellation reach child tasks, fixed file handling during concurrent writes, and preserved tool calls when Rails saves a conversation.</p>
-        <ul class="pr-list">
-          <li><a href="https://github.com/crmne/ruby_llm/pull/1676" target="_blank" rel="noopener"><span class="ref">#1676</span> <span>Keep a chat's file listing complete when one file vanishes during a write</span></a></li>
-          <li><a href="https://github.com/crmne/ruby_llm/pull/1326" target="_blank" rel="noopener"><span class="ref">#1326</span> <span>Propagate chat cancellation to child fibers and Async tasks</span></a></li>
-        </ul>
-        <p class="project-meta"><a class="linked" href="https://github.com/crmne/ruby_llm/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="82 merged PRs for RubyLLM on GitHub">82 merged PRs ↗</a> <span>· 2026</span></p>
+        <header>
+          <h3><a href="https://github.com/crmne/ruby_llm" target="_blank" rel="noopener">RubyLLM</a></h3>
+          <p class="project-about">A Ruby library for calling AI providers through one API and storing conversations in Rails.</p>
+        </header>
+        <div class="project-work">
+          <p class="contribution">I fixed file listings during concurrent writes, made cancellation reach child tasks, and kept long Gemini replies in one chat turn.</p>
+          <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/crmne/ruby_llm/pull/1676" target="_blank" rel="noopener" aria-label="RubyLLM pull request #1676">#1676</a>, <a href="https://github.com/crmne/ruby_llm/pull/1326" target="_blank" rel="noopener" aria-label="RubyLLM pull request #1326">#1326</a>, <a href="https://github.com/crmne/ruby_llm/pull/1248" target="_blank" rel="noopener" aria-label="RubyLLM pull request #1248">#1248</a></span> <a class="pr-total" href="https://github.com/crmne/ruby_llm/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="82 merged PRs for RubyLLM on GitHub">82 merged PRs ↗</a></p>
+        </div>
       </article>
       <article class="selected-project" id="p-rails">
-        <h3><a href="https://github.com/rails/rails" target="_blank" rel="noopener">Rails</a></h3>
-        <p class="contribution">I fixed Active Record edge cases in savepoint rollbacks and ordered association queries.</p>
-        <ul class="pr-list">
-          <li><a href="https://github.com/rails/rails/pull/59442" target="_blank" rel="noopener"><span class="ref">#59442</span> <span>Fix savepoint rollback through the Ractor connection proxy after <span class="mono">before_commit</span></span></a></li>
-        </ul>
-        <p class="project-meta"><a class="linked" href="https://github.com/rails/rails/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="6 merged PRs for Rails on GitHub">6 merged PRs ↗</a> <span>· 2026</span></p>
+        <header>
+          <h3><a href="https://github.com/rails/rails" target="_blank" rel="noopener">Rails</a></h3>
+          <p class="project-about">A full-stack Ruby framework for building web applications.</p>
+        </header>
+        <div class="project-work">
+          <p class="contribution">I corrected scaffold partial paths and fixed two Active Record bugs in ordered association queries and savepoint rollbacks.</p>
+          <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/rails/rails/pull/60099" target="_blank" rel="noopener" aria-label="Rails pull request #60099">#60099</a>, <a href="https://github.com/rails/rails/pull/60096" target="_blank" rel="noopener" aria-label="Rails pull request #60096">#60096</a>, <a href="https://github.com/rails/rails/pull/59442" target="_blank" rel="noopener" aria-label="Rails pull request #59442">#59442</a></span> <a class="pr-total" href="https://github.com/rails/rails/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="6 merged PRs for Rails on GitHub">6 merged PRs ↗</a></p>
+        </div>
       </article>
       <article class="selected-project" id="p-lewsnetter">
-        <h3><a href="https://github.com/bborn/lewsnetter" target="_blank" rel="noopener">Lewsnetter</a></h3>
-        <p class="contribution">I corrected newsletter recipient counts and made queued jobs recheck whether a scheduled email should still go out.</p>
-        <ul class="pr-list">
-          <li><a href="https://github.com/bborn/lewsnetter/pull/84" target="_blank" rel="noopener"><span class="ref">#84</span> <span>Exclude already-delivered recipients from contact counters</span></a></li>
-        </ul>
-        <p class="project-meta"><a class="linked" href="https://github.com/bborn/lewsnetter/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="58 merged PRs for Lewsnetter on GitHub">58 merged PRs ↗</a> <span>· 2026</span></p>
+        <header>
+          <h3><a href="https://github.com/bborn/lewsnetter" target="_blank" rel="noopener">Lewsnetter</a></h3>
+          <p class="project-about">A Rails app for sending newsletters and email sequences through Amazon SES.</p>
+        </header>
+        <div class="project-work">
+          <p class="contribution">I fixed contact counts, stopped old clicks from changing a new enrollment, and prevented canceled campaigns from sending.</p>
+          <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/bborn/lewsnetter/pull/84" target="_blank" rel="noopener" aria-label="Lewsnetter pull request #84">#84</a>, <a href="https://github.com/bborn/lewsnetter/pull/82" target="_blank" rel="noopener" aria-label="Lewsnetter pull request #82">#82</a>, <a href="https://github.com/bborn/lewsnetter/pull/80" target="_blank" rel="noopener" aria-label="Lewsnetter pull request #80">#80</a></span> <a class="pr-total" href="https://github.com/bborn/lewsnetter/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="58 merged PRs for Lewsnetter on GitHub">58 merged PRs ↗</a></p>
+        </div>
       </article>
       <article class="selected-project" id="p-activeagent">
-        <h3><a href="https://github.com/activeagents/activeagent" target="_blank" rel="noopener">ActiveAgent</a></h3>
-        <p class="contribution">I fixed duplicate execution of agent jobs and recorded client-side tool calls so evaluations could replay them.</p>
-        <ul class="pr-list">
-          <li><a href="https://github.com/activeagents/activeagent/pull/665" target="_blank" rel="noopener"><span class="ref">#665</span> <span>Record client-side MCP tool calls in eval replays</span></a></li>
-        </ul>
-        <p class="project-meta"><a class="linked" href="https://github.com/activeagents/activeagent/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="35 merged PRs for ActiveAgent on GitHub">35 merged PRs ↗</a> <span>· 2026</span></p>
+        <header>
+          <h3><a href="https://github.com/activeagents/activeagent" target="_blank" rel="noopener">ActiveAgent</a></h3>
+          <p class="project-about">A Rails framework for building, running and evaluating AI agents.</p>
+        </header>
+        <div class="project-work">
+          <p class="contribution">I recorded client-side tool calls for replay and stopped duplicate jobs from running an agent or scoring a result twice.</p>
+          <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/activeagents/activeagent/pull/665" target="_blank" rel="noopener" aria-label="ActiveAgent pull request #665">#665</a>, <a href="https://github.com/activeagents/activeagent/pull/664" target="_blank" rel="noopener" aria-label="ActiveAgent pull request #664">#664</a>, <a href="https://github.com/activeagents/activeagent/pull/614" target="_blank" rel="noopener" aria-label="ActiveAgent pull request #614">#614</a></span> <a class="pr-total" href="https://github.com/activeagents/activeagent/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="35 merged PRs for ActiveAgent on GitHub">35 merged PRs ↗</a></p>
+        </div>
       </article>
       <article class="selected-project" id="p-ruby-sdk">
-        <h3><a href="https://github.com/modelcontextprotocol/ruby-sdk" target="_blank" rel="noopener">MCP Ruby SDK</a></h3>
-        <p class="contribution">I worked on request cancellation and session shutdown in the official Ruby SDK for the Model Context Protocol.</p>
-        <ul class="pr-list">
-          <li><a href="https://github.com/modelcontextprotocol/ruby-sdk/pull/692" target="_blank" rel="noopener"><span class="ref">#692</span> <span>Cancel in-flight requests when their session ends</span></a></li>
-        </ul>
-        <p class="project-meta"><a class="linked" href="https://github.com/modelcontextprotocol/ruby-sdk/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="20 merged PRs for MCP Ruby SDK on GitHub">20 merged PRs ↗</a> <span>· 2026</span></p>
+        <header>
+          <h3><a href="https://github.com/modelcontextprotocol/ruby-sdk" target="_blank" rel="noopener">MCP Ruby SDK</a></h3>
+          <p class="project-about">The official Ruby library for building Model Context Protocol clients and servers.</p>
+        </header>
+        <div class="project-work">
+          <p class="contribution">I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown.</p>
+          <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/modelcontextprotocol/ruby-sdk/pull/731" target="_blank" rel="noopener" aria-label="MCP Ruby SDK pull request #731">#731</a>, <a href="https://github.com/modelcontextprotocol/ruby-sdk/pull/730" target="_blank" rel="noopener" aria-label="MCP Ruby SDK pull request #730">#730</a>, <a href="https://github.com/modelcontextprotocol/ruby-sdk/pull/692" target="_blank" rel="noopener" aria-label="MCP Ruby SDK pull request #692">#692</a></span> <a class="pr-total" href="https://github.com/modelcontextprotocol/ruby-sdk/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="20 merged PRs for MCP Ruby SDK on GitHub">20 merged PRs ↗</a></p>
+        </div>
       </article>
     </div>
     <div class="index-heading" id="other-projects">
@@ -591,169 +607,151 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
       <details class="index-project" id="p-quepid">
         <summary><span class="index-name">quepid</span> <span class="index-year">2026</span> <span class="index-count">2 PRs</span></summary>
         <div class="index-work">
-          <p>Improve your OpenSearch, Elasticsearch, Solr, Vectara, Algolia and Custom Search search quality.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/o19s/quepid/pull/1929" target="_blank" rel="noopener"><span class="ref">#1929</span> <span>Cut Jev's state down to its size limit</span></a></li>
-            <li><a href="https://github.com/o19s/quepid/pull/1918" target="_blank" rel="noopener"><span class="ref">#1918</span> <span>Recognize JudgementFinalizer out-of-scale annotations in Judgement#unrateable_reason</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/o19s/quepid" target="_blank" rel="noopener">o19s/quepid</a> <span>·</span> <a class="linked" href="https://github.com/o19s/quepid/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="2 merged PRs for quepid on GitHub">2 merged PRs ↗</a></p>
+          <p class="project-about">A tool for measuring how relevant a search engine’s results are. <a href="https://github.com/o19s/quepid" target="_blank" rel="noopener" aria-label="quepid repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I fixed how the search assistant trims saved data and how the app reports AI ratings outside the scoring scale.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/o19s/quepid/pull/1929" target="_blank" rel="noopener" aria-label="quepid pull request #1929">#1929</a>, <a href="https://github.com/o19s/quepid/pull/1918" target="_blank" rel="noopener" aria-label="quepid pull request #1918">#1918</a></span> <a class="pr-total" href="https://github.com/o19s/quepid/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="2 merged PRs for quepid on GitHub">2 merged PRs ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-squishling">
         <summary><span class="index-name">squishling</span> <span class="index-year">2026</span> <span class="index-count">8 PRs</span></summary>
         <div class="index-work">
-          <p>Run a method as its Ruby implementation or an LLM call, returning the same schema-validated typed result.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/Coolhand-Labs/squishling/pull/180" target="_blank" rel="noopener"><span class="ref">#180</span> <span>Leave a label Coolhand would reject undeclared</span></a></li>
-            <li><a href="https://github.com/Coolhand-Labs/squishling/pull/179" target="_blank" rel="noopener"><span class="ref">#179</span> <span>Keep the Coolhand request ID when a declaration is skipped</span></a></li>
-            <li><a href="https://github.com/Coolhand-Labs/squishling/pull/177" target="_blank" rel="noopener"><span class="ref">#177</span> <span>Cap OpenAI-compatible timeouts at 24 hours</span></a></li>
-            <li><a href="https://github.com/Coolhand-Labs/squishling/pull/176" target="_blank" rel="noopener"><span class="ref">#176</span> <span>Recognize the OpenAI PDF endpoint regardless of host case</span></a></li>
-            <li><a href="https://github.com/Coolhand-Labs/squishling/pull/153" target="_blank" rel="noopener"><span class="ref">#153</span> <span>Report every completed sample and its attempted models</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/Coolhand-Labs/squishling" target="_blank" rel="noopener">Coolhand-Labs/squishling</a> <span>·</span> <a class="linked" href="https://github.com/Coolhand-Labs/squishling/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="8 merged PRs for squishling on GitHub">8 merged PRs ↗</a></p>
+          <p class="project-about">A Ruby library that lets a method use either Ruby code or an LLM to produce the same type of result. <a href="https://github.com/Coolhand-Labs/squishling" target="_blank" rel="noopener" aria-label="squishling repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I fixed label validation and request tracking in the Coolhand integration and capped timeouts for OpenAI-compatible providers.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/Coolhand-Labs/squishling/pull/180" target="_blank" rel="noopener" aria-label="squishling pull request #180">#180</a>, <a href="https://github.com/Coolhand-Labs/squishling/pull/179" target="_blank" rel="noopener" aria-label="squishling pull request #179">#179</a>, <a href="https://github.com/Coolhand-Labs/squishling/pull/177" target="_blank" rel="noopener" aria-label="squishling pull request #177">#177</a></span> <a class="pr-total" href="https://github.com/Coolhand-Labs/squishling/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="8 merged PRs for squishling on GitHub">8 merged PRs ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-miru-web">
         <summary><span class="index-name">miru-web</span> <span class="index-year">2026</span> <span class="index-count">4 PRs</span></summary>
         <div class="index-work">
-          <p>Miru | Time Tracking and Invoicing and Employee Benefits. Built using Ruby On Rails and ReactJS</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/saeloun/miru-web/pull/2575" target="_blank" rel="noopener"><span class="ref">#2575</span> <span>Total analytics expenses in the company base currency</span></a></li>
-            <li><a href="https://github.com/saeloun/miru-web/pull/2573" target="_blank" rel="noopener"><span class="ref">#2573</span> <span>Respect employment dates in weekly timesheet reminders</span></a></li>
-            <li><a href="https://github.com/saeloun/miru-web/pull/2571" target="_blank" rel="noopener"><span class="ref">#2571</span> <span>Exclude deleted invoices from accounts aging</span></a></li>
-            <li><a href="https://github.com/saeloun/miru-web/pull/2568" target="_blank" rel="noopener"><span class="ref">#2568</span> <span>V3.11.1: fix company timezone consistency in API requests</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/saeloun/miru-web" target="_blank" rel="noopener">saeloun/miru-web</a> <span>·</span> <a class="linked" href="https://github.com/saeloun/miru-web/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="4 merged PRs for miru-web on GitHub">4 merged PRs ↗</a></p>
+          <p class="project-about">A Rails app for time tracking, invoicing and employee benefits. <a href="https://github.com/saeloun/miru-web" target="_blank" rel="noopener" aria-label="miru-web repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I corrected expense totals across currencies, kept reminders within employment dates, and excluded deleted invoices from aging reports.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/saeloun/miru-web/pull/2575" target="_blank" rel="noopener" aria-label="miru-web pull request #2575">#2575</a>, <a href="https://github.com/saeloun/miru-web/pull/2573" target="_blank" rel="noopener" aria-label="miru-web pull request #2573">#2573</a>, <a href="https://github.com/saeloun/miru-web/pull/2571" target="_blank" rel="noopener" aria-label="miru-web pull request #2571">#2571</a></span> <a class="pr-total" href="https://github.com/saeloun/miru-web/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="4 merged PRs for miru-web on GitHub">4 merged PRs ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-llm-evals">
         <summary><span class="index-name">llm-evals</span> <span class="index-year">2026</span> <span class="index-count">2 PRs</span></summary>
         <div class="index-work">
-          <p>A CLI for comparing LLMs and prompt configurations over datasets, with custom adapters and scorers for your own application.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/kigster/llm-evals/pull/25" target="_blank" rel="noopener"><span class="ref">#25</span> <span>Keep a run going when a tracker raises</span></a></li>
-            <li><a href="https://github.com/kigster/llm-evals/pull/24" target="_blank" rel="noopener"><span class="ref">#24</span> <span>Give each experiment its own adapter</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/kigster/llm-evals" target="_blank" rel="noopener">kigster/llm-evals</a> <span>·</span> <a class="linked" href="https://github.com/kigster/llm-evals/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="2 merged PRs for llm-evals on GitHub">2 merged PRs ↗</a></p>
+          <p class="project-about">A Ruby command-line tool for comparing models and prompts against a dataset. <a href="https://github.com/kigster/llm-evals" target="_blank" rel="noopener" aria-label="llm-evals repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I isolated adapters across concurrent experiments and kept evaluation runs going when a tracker failed.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/kigster/llm-evals/pull/25" target="_blank" rel="noopener" aria-label="llm-evals pull request #25">#25</a>, <a href="https://github.com/kigster/llm-evals/pull/24" target="_blank" rel="noopener" aria-label="llm-evals pull request #24">#24</a></span> <a class="pr-total" href="https://github.com/kigster/llm-evals/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="2 merged PRs for llm-evals on GitHub">2 merged PRs ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-sure">
         <summary><span class="index-name">Sure</span> <span class="index-year">2026</span> <span class="index-count">3 PRs</span></summary>
         <div class="index-work">
-          <p>A self-hosted, open-source personal finance app.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/we-promise/sure/pull/5690" target="_blank" rel="noopener"><span class="ref">#5690</span> <span>Read Mint amounts as magnitudes in Mint imports</span></a></li>
-            <li><a href="https://github.com/we-promise/sure/pull/5181" target="_blank" rel="noopener"><span class="ref">#5181</span> <span>Validate health probe tool-call arguments</span></a></li>
-            <li><a href="https://github.com/we-promise/sure/pull/5180" target="_blank" rel="noopener"><span class="ref">#5180</span> <span>Reject blank chat health probe answers</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/we-promise/sure" target="_blank" rel="noopener">we-promise/sure</a> <span>·</span> <a class="linked" href="https://github.com/we-promise/sure/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="3 merged PRs for Sure on GitHub">3 merged PRs ↗</a></p>
+          <p class="project-about">A self-hosted, open-source personal finance app. <a href="https://github.com/we-promise/sure" target="_blank" rel="noopener" aria-label="Sure repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I fixed reversed amounts in Mint imports and made AI health checks reject empty replies and invalid tool calls.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/we-promise/sure/pull/5690" target="_blank" rel="noopener" aria-label="Sure pull request #5690">#5690</a>, <a href="https://github.com/we-promise/sure/pull/5181" target="_blank" rel="noopener" aria-label="Sure pull request #5181">#5181</a>, <a href="https://github.com/we-promise/sure/pull/5180" target="_blank" rel="noopener" aria-label="Sure pull request #5180">#5180</a></span> <a class="pr-total" href="https://github.com/we-promise/sure/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="3 merged PRs for Sure on GitHub">3 merged PRs ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-chatwoot">
         <summary><span class="index-name">Chatwoot</span> <span class="index-year">2026</span> <span class="index-count">2 PRs</span></summary>
         <div class="index-work">
-          <p>Open-source customer support: live chat, email and other channels.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/chatwoot/chatwoot/pull/16718" target="_blank" rel="noopener"><span class="ref">#16718</span> <span>Reject non-finite Captain fixed numbers</span></a></li>
-            <li><a href="https://github.com/chatwoot/chatwoot/pull/16699" target="_blank" rel="noopener"><span class="ref">#16699</span> <span>Consume OAuth callback state atomically</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/chatwoot/chatwoot" target="_blank" rel="noopener">chatwoot/chatwoot</a> <span>·</span> <a class="linked" href="https://github.com/chatwoot/chatwoot/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="2 merged PRs for Chatwoot on GitHub">2 merged PRs ↗</a></p>
+          <p class="project-about">A customer support platform for managing live chat, email and other channels. <a href="https://github.com/chatwoot/chatwoot" target="_blank" rel="noopener" aria-label="Chatwoot repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I made OAuth callbacks single-use and fixed a tool setting that could interrupt Captain’s replies.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/chatwoot/chatwoot/pull/16718" target="_blank" rel="noopener" aria-label="Chatwoot pull request #16718">#16718</a>, <a href="https://github.com/chatwoot/chatwoot/pull/16699" target="_blank" rel="noopener" aria-label="Chatwoot pull request #16699">#16699</a></span> <a class="pr-total" href="https://github.com/chatwoot/chatwoot/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="2 merged PRs for Chatwoot on GitHub">2 merged PRs ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-talorys">
         <summary><span class="index-name">Talorys</span> <span class="index-year">2026</span> <span class="index-count">1 PR</span></summary>
         <div class="index-work">
-          <p>A personal AI agent deployed into your own Cloudflare account.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/rociiu/talorys/pull/62" target="_blank" rel="noopener"><span class="ref">#62</span> <span>Skip the real Wrangler test when templates aren't built</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/rociiu/talorys" target="_blank" rel="noopener">rociiu/talorys</a> <span>·</span> <a class="linked" href="https://github.com/rociiu/talorys/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for Talorys on GitHub">1 merged PR ↗</a></p>
+          <p class="project-about">A personal AI agent deployed into your own Cloudflare account. <a href="https://github.com/rociiu/talorys" target="_blank" rel="noopener" aria-label="Talorys repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I fixed test setup so a fresh checkout can run the suite before the project templates are built.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/rociiu/talorys/pull/62" target="_blank" rel="noopener" aria-label="Talorys pull request #62">#62</a></span> <a class="pr-total" href="https://github.com/rociiu/talorys/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for Talorys on GitHub">1 merged PR ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-langchainrb-rails">
         <summary><span class="index-name">Langchain.rb Rails</span> <span class="index-year">2023</span> <span class="index-count">1 PR</span></summary>
         <div class="index-work">
-          <p>Rails integration for Langchain.rb.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/patterns-ai-core/langchainrb_rails/pull/4" target="_blank" rel="noopener"><span class="ref">#4</span> <span>Enable a basic CI GitHub Action</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/patterns-ai-core/langchainrb_rails" target="_blank" rel="noopener">patterns-ai-core/langchainrb_rails</a> <span>·</span> <a class="linked" href="https://github.com/patterns-ai-core/langchainrb_rails/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for Langchain.rb Rails on GitHub">1 merged PR ↗</a></p>
+          <p class="project-about">Rails integration for Langchain.rb. <a href="https://github.com/patterns-ai-core/langchainrb_rails" target="_blank" rel="noopener" aria-label="Langchain.rb Rails repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I added a GitHub Actions workflow for basic continuous integration.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/patterns-ai-core/langchainrb_rails/pull/4" target="_blank" rel="noopener" aria-label="Langchain.rb Rails pull request #4">#4</a></span> <a class="pr-total" href="https://github.com/patterns-ai-core/langchainrb_rails/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for Langchain.rb Rails on GitHub">1 merged PR ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-langchainrb">
         <summary><span class="index-name">Langchain.rb</span> <span class="index-year">2023</span> <span class="index-count">1 PR</span></summary>
         <div class="index-work">
-          <p>Build LLM-powered applications in Ruby.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/patterns-ai-core/langchainrb/pull/347" target="_blank" rel="noopener"><span class="ref">#347</span> <span>Add <span class="mono">ask()</span> to the ActiveRecord hooks</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/patterns-ai-core/langchainrb" target="_blank" rel="noopener">patterns-ai-core/langchainrb</a> <span>·</span> <a class="linked" href="https://github.com/patterns-ai-core/langchainrb/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for Langchain.rb on GitHub">1 merged PR ↗</a></p>
+          <p class="project-about">A Ruby library for building applications that use language models. <a href="https://github.com/patterns-ai-core/langchainrb" target="_blank" rel="noopener" aria-label="Langchain.rb repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I added the <span class="mono">ask</span> method to the library’s Active Record hooks.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/patterns-ai-core/langchainrb/pull/347" target="_blank" rel="noopener" aria-label="Langchain.rb pull request #347">#347</a></span> <a class="pr-total" href="https://github.com/patterns-ai-core/langchainrb/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for Langchain.rb on GitHub">1 merged PR ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-kt-paperclip">
         <summary><span class="index-name">kt-paperclip</span> <span class="index-year">2021</span> <span class="index-count">1 PR</span></summary>
         <div class="index-work">
-          <p>Active Record file attachments, maintained for current Rails.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/kreeti/kt-paperclip/pull/73" target="_blank" rel="noopener"><span class="ref">#73</span> <span>Rails 7 fix for AttachmentSizeValidator</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/kreeti/kt-paperclip" target="_blank" rel="noopener">kreeti/kt-paperclip</a> <span>·</span> <a class="linked" href="https://github.com/kreeti/kt-paperclip/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for kt-paperclip on GitHub">1 merged PR ↗</a></p>
+          <p class="project-about">A Rails library for attaching files to Active Record models. <a href="https://github.com/kreeti/kt-paperclip" target="_blank" rel="noopener" aria-label="kt-paperclip repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I fixed attachment size validation on Rails 7.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/kreeti/kt-paperclip/pull/73" target="_blank" rel="noopener" aria-label="kt-paperclip pull request #73">#73</a></span> <a class="pr-total" href="https://github.com/kreeti/kt-paperclip/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for kt-paperclip on GitHub">1 merged PR ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-carmen-rails">
         <summary><span class="index-name">carmen-rails</span> <span class="index-year">2021</span> <span class="index-count">1 PR</span></summary>
         <div class="index-work">
-          <p>Country and region select helpers for Rails.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/Studiosity/carmen-rails/pull/8" target="_blank" rel="noopener"><span class="ref">#8</span> <span>Tweak the Rails 7 version check</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/Studiosity/carmen-rails" target="_blank" rel="noopener">Studiosity/carmen-rails</a> <span>·</span> <a class="linked" href="https://github.com/Studiosity/carmen-rails/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for carmen-rails on GitHub">1 merged PR ↗</a></p>
+          <p class="project-about">Country and region select helpers for Rails. <a href="https://github.com/Studiosity/carmen-rails" target="_blank" rel="noopener" aria-label="carmen-rails repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I corrected the gem’s version check for Rails 7.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/Studiosity/carmen-rails/pull/8" target="_blank" rel="noopener" aria-label="carmen-rails pull request #8">#8</a></span> <a class="pr-total" href="https://github.com/Studiosity/carmen-rails/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for carmen-rails on GitHub">1 merged PR ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-administrate-batch-actions">
         <summary><span class="index-name">Administrate Batch Actions</span> <span class="index-year">2021</span> <span class="index-count">4 PRs</span></summary>
         <div class="index-work">
-          <p>Batch actions for Administrate admin dashboards.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/SourceLabsLLC/administrate_batch_actions/pull/8" target="_blank" rel="noopener"><span class="ref">#8</span> <span>Toggle action buttons from the selection</span></a></li>
-            <li><a href="https://github.com/SourceLabsLLC/administrate_batch_actions/pull/7" target="_blank" rel="noopener"><span class="ref">#7</span> <span>Pass html_options through the helper and update the specs</span></a></li>
-            <li><a href="https://github.com/SourceLabsLLC/administrate_batch_actions/pull/5" target="_blank" rel="noopener"><span class="ref">#5</span> <span>Refine the helper and update the specs</span></a></li>
-            <li><a href="https://github.com/SourceLabsLLC/administrate_batch_actions/pull/4" target="_blank" rel="noopener"><span class="ref">#4</span> <span>Update the router to the POST method and avoid conflicts</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/SourceLabsLLC/administrate_batch_actions" target="_blank" rel="noopener">SourceLabsLLC/administrate_batch_actions</a> <span>·</span> <a class="linked" href="https://github.com/SourceLabsLLC/administrate_batch_actions/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="4 merged PRs for Administrate Batch Actions on GitHub">4 merged PRs ↗</a></p>
+          <p class="project-about">An extension for performing bulk actions in Administrate dashboards. <a href="https://github.com/SourceLabsLLC/administrate_batch_actions" target="_blank" rel="noopener" aria-label="Administrate Batch Actions repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I made action buttons respond to row selection and let callers pass HTML options through the view helper.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/SourceLabsLLC/administrate_batch_actions/pull/8" target="_blank" rel="noopener" aria-label="Administrate Batch Actions pull request #8">#8</a>, <a href="https://github.com/SourceLabsLLC/administrate_batch_actions/pull/7" target="_blank" rel="noopener" aria-label="Administrate Batch Actions pull request #7">#7</a>, <a href="https://github.com/SourceLabsLLC/administrate_batch_actions/pull/5" target="_blank" rel="noopener" aria-label="Administrate Batch Actions pull request #5">#5</a></span> <a class="pr-total" href="https://github.com/SourceLabsLLC/administrate_batch_actions/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="4 merged PRs for Administrate Batch Actions on GitHub">4 merged PRs ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-bigcommerce-api-ruby">
         <summary><span class="index-name">BigCommerce API</span> <span class="index-year">2021</span> <span class="index-count">1 PR</span></summary>
         <div class="index-work">
-          <p>Ruby client for the BigCommerce API.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/Wordable-LLC/bigcommerce-api-ruby/pull/1" target="_blank" rel="noopener"><span class="ref">#1</span> <span>Update the faraday_middleware dependency</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/Wordable-LLC/bigcommerce-api-ruby" target="_blank" rel="noopener">Wordable-LLC/bigcommerce-api-ruby</a> <span>·</span> <a class="linked" href="https://github.com/Wordable-LLC/bigcommerce-api-ruby/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for BigCommerce API on GitHub">1 merged PR ↗</a></p>
+          <p class="project-about">Ruby client for the BigCommerce API. <a href="https://github.com/Wordable-LLC/bigcommerce-api-ruby" target="_blank" rel="noopener" aria-label="BigCommerce API repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I resolved a dependency conflict by updating the client’s HTTP middleware dependency.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/Wordable-LLC/bigcommerce-api-ruby/pull/1" target="_blank" rel="noopener" aria-label="BigCommerce API pull request #1">#1</a></span> <a class="pr-total" href="https://github.com/Wordable-LLC/bigcommerce-api-ruby/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for BigCommerce API on GitHub">1 merged PR ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-react-on-rails">
         <summary><span class="index-name">React on Rails</span> <span class="index-year">2015–2016</span> <span class="index-count">8 PRs</span></summary>
         <div class="index-work">
-          <p>React components in Rails, with server rendering.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/shakacode/react_on_rails/pull/171" target="_blank" rel="noopener"><span class="ref">#171</span> <span>Remove the <span class="mono">jquery_ujs</span> dependency</span></a></li>
-            <li><a href="https://github.com/shakacode/react_on_rails/pull/161" target="_blank" rel="noopener"><span class="ref">#161</span> <span>Clearer <span class="mono">--help</span> output for the install generator</span></a></li>
-            <li><a href="https://github.com/shakacode/react_on_rails/pull/152" target="_blank" rel="noopener"><span class="ref">#152</span> <span>Start the project CHANGELOG from past release notes</span></a></li>
-            <li><a href="https://github.com/shakacode/react_on_rails/pull/144" target="_blank" rel="noopener"><span class="ref">#144</span> <span>Stop the generator from overwriting <span class="mono">application.js</span></span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/shakacode/react_on_rails" target="_blank" rel="noopener">shakacode/react_on_rails</a> <span>·</span> <a class="linked" href="https://github.com/shakacode/react_on_rails/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="8 merged PRs for React on Rails on GitHub">8 merged PRs ↗</a></p>
+          <p class="project-about">A library for using React components and server rendering in Rails. <a href="https://github.com/shakacode/react_on_rails" target="_blank" rel="noopener" aria-label="React on Rails repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I removed the jQuery UJS dependency, clarified the install generator’s options and compiled the early changelog.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/shakacode/react_on_rails/pull/171" target="_blank" rel="noopener" aria-label="React on Rails pull request #171">#171</a>, <a href="https://github.com/shakacode/react_on_rails/pull/161" target="_blank" rel="noopener" aria-label="React on Rails pull request #161">#161</a>, <a href="https://github.com/shakacode/react_on_rails/pull/152" target="_blank" rel="noopener" aria-label="React on Rails pull request #152">#152</a></span> <a class="pr-total" href="https://github.com/shakacode/react_on_rails/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="8 merged PRs for React on Rails on GitHub">8 merged PRs ↗</a></p>
+          </div>
         </div>
       </details>
       <details class="index-project" id="p-rabel">
         <summary><span class="index-name">Rabel</span> <span class="index-year">2014</span> <span class="index-count">1 PR</span></summary>
         <div class="index-work">
-          <p>An open-source web forum built on Rails.</p>
-          <ul class="pr-list">
-            <li><a href="https://github.com/daqing/rabel/pull/75" target="_blank" rel="noopener"><span class="ref">#75</span> <span>Fix admin file uploads by filtering params</span></a></li>
-          </ul>
-          <p class="project-meta"><a class="linked" href="https://github.com/daqing/rabel" target="_blank" rel="noopener">daqing/rabel</a> <span>·</span> <a class="linked" href="https://github.com/daqing/rabel/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for Rabel on GitHub">1 merged PR ↗</a></p>
+          <p class="project-about">An open-source web forum built on Rails. <a href="https://github.com/daqing/rabel" target="_blank" rel="noopener" aria-label="Rabel repository on GitHub">GitHub ↗</a></p>
+          <div class="project-work">
+            <p class="contribution">I fixed uploads in the admin interface by filtering the submitted file parameters.</p>
+            <p class="pr-links"><span class="pr-numbers"><a href="https://github.com/daqing/rabel/pull/75" target="_blank" rel="noopener" aria-label="Rabel pull request #75">#75</a></span> <a class="pr-total" href="https://github.com/daqing/rabel/pulls?q=is%3Apr+author%3Ayorzi+is%3Amerged" target="_blank" rel="noopener" aria-label="1 merged PR for Rabel on GitHub">1 merged PR ↗</a></p>
+          </div>
         </div>
       </details>
     </div>
