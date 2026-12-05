@@ -168,6 +168,7 @@ I wrote this post with AI, and every post here says how it was made:
 - **Checks:** Codex compared the examples with the original GitHub PRs and checked Stripe’s delivery guidance on 27 November 2026.
 - **Original publication:** Reviewed and approved for publication by Andy Wang.
 - **Revision:** 1 December 2026. Separated the five checks in Figure 1 and clarified the credential-expiry and missing-trace examples against RubyLLM #1578 and ActiveAgent #665.
+- **Revision:** 5 December 2026. Updated the open-source reference to point readers to contribution counts and pull requests by project.
 
 If you find a mistake, tell me on X and I'll fix it here.
 
@@ -199,7 +200,7 @@ Related pages on this site:
 
 - [AI & codebase audits](https://www.wangyaodi.com/ai-audits): audits, AI & MCP architecture reviews, and production hardening
 - [Rails maintenance](https://www.wangyaodi.com/rails-maintenance): for established Rails SaaS applications
-- [Open-source record](https://www.wangyaodi.com/oss): the full verified list of merged upstream pull requests
+- [Open-source record](https://www.wangyaodi.com/oss): counts by project, selected pull requests and GitHub searches for every merged contribution
 
 ---
 

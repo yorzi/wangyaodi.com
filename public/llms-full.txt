@@ -63,7 +63,7 @@ Andy is open to senior and staff remote roles (full-time or long-term direct rem
 
 Source: https://www.wangyaodi.com/ai-audits
 
-Codebase audits, AI and MCP architecture reviews, and demo-to-production hardening for teams shipping AI features, agent workflows or apps built with AI coding tools (Cursor, Claude Code, Lovable or Bolt). Backed by Andy's public upstream open-source fixes across RubyLLM, ActiveAgent, Lewsnetter, MCP Ruby SDK, Chatwoot and Rails. The [background-job engineering article](https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering) walks through 12 of those contributions, and [AI-native engineering in open source](https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source) walks through the 1-to-N debugging and verification workflow across five repositories.
+Codebase audits, AI and MCP architecture reviews, and demo-to-production hardening for teams shipping AI features, agent workflows or apps built with AI coding tools (Cursor, Claude Code, Lovable or Bolt). Backed by Andy's public upstream open-source fixes across RubyLLM, ActiveAgent, Lewsnetter, MCP Ruby SDK, Chatwoot and Rails. The [background-job engineering article](https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering) walks through 12 of those contributions, and [AI-native engineering in open source](https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source) uses five merged fixes to show how Andy finds broken invariants, changes course when a first design fails, judges AI review suggestions and proves the result.
 
 ### Ways to work together
 
@@ -76,7 +76,7 @@ Codebase audits, AI and MCP architecture reviews, and demo-to-production hardeni
 - Deepest in Ruby on Rails and the Ruby AI ecosystem (RubyLLM, ActiveAgent, MCP Ruby SDK, PostgreSQL, Hotwire, React/TypeScript), from audit to hands-on fixes.
 - Open to general web, AI and MCP apps for audits, architecture reviews and user-flow checks; Andy says up front if hands-on implementation is better done by a specialist in another framework.
 - Practical production engineering review, not a formal penetration test, compliance certificate or legal sign-off.
-- Clients keep full ownership of code, hosting and findings. No AI tools touch client code or data unless agreed up front; where AI tools are agreed, Andy still defines the scope, reviews every change, verifies the behavior, and owns what ships. Scope, access and timing are agreed in writing before work starts.
+- Clients own their code, hosting and findings. Both parties agree on scope, access and timing in writing before work starts. Any use of AI tools on client code or data requires prior agreement. Andy reviews and tests the changes he proposes. The client team decides which hardening PRs to merge and when to release them.
 
 ## Rails Maintenance & AI Integration Support
 
@@ -110,7 +110,7 @@ Ruby on Rails maintenance and AI integration support for existing Rails SaaS app
 
 - Each plan covers one Rails app, including its background workers and integrations.
 - All project work comes out of the hours: investigation, coding, testing, technical discussion, calls, write-ups, release help, and the monthly review and note. Scheduling and admin do not.
-- Priorities are agreed before work starts. Going over the hours needs the client's approval.
+- Priorities and responsibility for approving and deploying each change are agreed before work starts. Going over the hours needs the client's approval.
 - First reply within one business day on agreed working days. A reply is triage or a next step, not a guaranteed fix.
 - Plans run month to month, with no long contract.
 - Scheduled support only: no 24/7 monitoring, overnight incident response or uptime guarantee.
@@ -167,7 +167,7 @@ Source: https://www.wangyaodi.com/blog/
 
 Every post is written with AI from Andy's own work, names its sources and how it was made, and has a plain Markdown copy at the same address with `.md` added.
 
-- AI-native engineering in open source (5 December 2026): How I find broken invariants, pivot when a first strategy breaks, review AI suggestions critically, and prove fixes across 12 unfamiliar repositories, illustrated with five merged pull requests. Page: https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source · Markdown: https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source.md
+- AI-native engineering in open source (5 December 2026): How I find broken invariants, pivot when a first fix fails, judge AI review suggestions and prove fixes, shown in five merged open-source pull requests. Page: https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source · Markdown: https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source.md
 - When an AI agent waits six hours for approval (1 December 2026): How Rails agents release a worker during an approval wait and recheck permissions and changed records. Examples from RubyLLM, ActiveAgent and Lewsnetter. Page: https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval · Markdown: https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval.md
 - Auditing my own site for WCAG 2.2 AA — and what scanners miss (29 November 2026): A WCAG 2.2 AA audit of 10 pages and 3 themes. Two color edits fixed 5 failing contrast pairs. See what the source checks cover and what needs manual testing. Page: https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa · Markdown: https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa.md
 - After the demo works: five checks for an AI-built app (27 November 2026): Five production checks for an AI-built app, drawn from public fixes for duplicate jobs, permissions, external calls, input handling, and error reporting. Page: https://www.wangyaodi.com/blog/after-the-demo-works-five-ways-ai-built-apps-break · Markdown: https://www.wangyaodi.com/blog/after-the-demo-works-five-ways-ai-built-apps-break.md
