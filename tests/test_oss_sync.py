@@ -47,7 +47,7 @@ class SyncTest(unittest.TestCase):
 class ProjectDisplayTest(unittest.TestCase):
     def setUp(self):
         self.data = {"meta": {"author": "contributor", "last_verified": "2026-12-04"}, "projects": []}
-        for name, count in [("Zulu", 8), ("Alpha", 3), ("Core", 1)]:
+        for name, count in [("Zulu", 8), ("Alpha", 7), ("Core", 1)]:
             prs = [{"number": n, "merged": "2026-12-01", "title": f"Change {n}"} for n in range(count, 0, -1)]
             self.data["projects"].append({"repo": f"org/{name}", "name": name, "prs": prs})
 
@@ -75,7 +75,7 @@ class ProjectDisplayTest(unittest.TestCase):
         self.assertEqual(zulu["contribution"], "I fixed adapter cleanup.")
         self.assertNotIn("I fixed adapter cleanup.", page)
         self.assertNotIn('org/Zulu/pull/', page)
-        self.assertEqual(re.findall(r'org/Alpha/pull/(\d+)"', page), ["1", "3", "2"])
+        self.assertEqual(re.findall(r'org/Alpha/pull/(\d+)"', page), ["1", "7", "6", "5", "4", "3"])
         self.assertEqual(page.count('id="p-zulu"'), 1)
         self.assertIn('<li class="index-project" id="p-zulu">', page)
         self.assertLess(page.index("An adapter library"), page.index('<p class="index-links">'))
