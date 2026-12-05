@@ -477,6 +477,14 @@ def search_url(author):
     return f"https://github.com/search?q={q}&amp;type=pullrequests"
 
 
+def merged_prs_link(p):
+    count = len(p["prs"])
+    label = f'{count} merged PR{"s" if count != 1 else ""}'
+    name = html.escape(project_name(p))
+    return (f'<a class="pr-total" href="{repo_prs_url(p)}" {EXT} '
+            f'aria-label="{label} for {name} on GitHub">{label} ↗</a>')
+
+
 def project_work(p, pad):
     prs = p["prs"]
     name = html.escape(project_name(p))
@@ -486,14 +494,11 @@ def project_work(p, pad):
         number = pr["number"]
         links.append(f'<a href="https://github.com/{p["repo"]}/pull/{number}" {EXT} '
                      f'aria-label="{name} pull request #{number}">#{number}</a>')
-    n = len(prs)
-    label = f'{n} merged PR{"s" if n != 1 else ""}'
     out = [f'{pad}<div class="project-work">']
     if p.get("contribution"):
         out.append(f'{pad}  <p class="contribution">{mono(p["contribution"])}</p>')
     out += [f'{pad}  <p class="pr-links"><span class="pr-numbers">{", ".join(links)}</span> '
-            f'<a class="pr-total" href="{repo_prs_url(p)}" {EXT} '
-            f'aria-label="{label} for {name} on GitHub">{label} ↗</a></p>',
+            f'{merged_prs_link(p)}</p>',
             f'{pad}</div>']
     return out
 
@@ -512,18 +517,15 @@ def render_selected(p):
 
 
 def render_index_project(p):
-    prs = p["prs"]
-    n = len(prs)
-    out = [f'      <details class="index-project" id="{anchor(p)}">',
-           f'        <summary><span class="index-name">{html.escape(project_name(p))}</span> '
-           f'<span class="index-year">{years(prs)}</span> <span class="index-count">{n} '
-           f'PR{"s" if n != 1 else ""}</span></summary>',
-           '        <div class="index-work">']
-    about = mono(p.get("about") or p["repo"])
-    out.append(f'          <p class="project-about">{about} <a href="https://github.com/{p["repo"]}" {EXT} '
-               f'aria-label="{html.escape(project_name(p))} repository on GitHub">GitHub ↗</a></p>')
-    out += project_work(p, "          ")
-    out += ['        </div>', '      </details>']
+    repo = html.escape(p["repo"])
+    out = [f'      <li class="index-project" id="{anchor(p)}">',
+           f'        <div class="index-title"><h3>{html.escape(project_name(p))}</h3> '
+           f'<span class="index-year">{years(p["prs"])}</span></div>']
+    if p.get("about"):
+        out.append(f'        <p class="project-about">{mono(p["about"])}</p>')
+    out += [f'        <p class="index-links"><a class="index-repo" href="https://github.com/{repo}" '
+            f'{EXT} title="{repo}">{repo}</a> <span aria-hidden="true">·</span> {merged_prs_link(p)}</p>',
+            '      </li>']
     return out
 
 
@@ -583,10 +585,10 @@ def render(data):
                  f'      <h2>{heading}</h2>',
                  f'      <p>{len(others)} project{"s" if len(others) != 1 else ""} · '
                  f'{n_other} merged PR{"s" if n_other != 1 else ""}</p>', '    </div>',
-                 '    <div class="project-index">']
+                 '    <ul class="project-index" role="list">']
         for p in others:
             proj += render_index_project(p)
-        proj.append('    </div>')
+        proj.append('    </ul>')
     proj.append(f'    <p class="section-more mono"><a class="linked" href="{search_url(meta["author"])}" {EXT}>'
                 'Search my merged PRs on GitHub ↗</a></p>')
     out_projects = "\n".join(proj)

@@ -71,14 +71,21 @@ class ProjectDisplayTest(unittest.TestCase):
         self.assertEqual(re.findall(r'<article class="selected-project" id="([^"]+)"', page), ["p-core", "p-alpha"])
         self.assertLess(page.index("A job runner"), page.index("Queues &amp; retries"))
         self.assertLess(page.index("Queues &amp; retries"), page.index('org/Core/pull/1"'))
-        self.assertLess(page.index("An adapter library"), page.index("I fixed adapter cleanup."))
-        self.assertLess(page.index("I fixed adapter cleanup."), page.index('org/Zulu/pull/9"'))
+        zulu = next(p for p in saved["projects"] if p["repo"] == "org/Zulu")
+        self.assertEqual(zulu["contribution"], "I fixed adapter cleanup.")
+        self.assertNotIn("I fixed adapter cleanup.", page)
+        self.assertNotIn('org/Zulu/pull/', page)
         self.assertEqual(re.findall(r'org/Alpha/pull/(\d+)"', page), ["1", "3", "2"])
         self.assertEqual(page.count('id="p-zulu"'), 1)
-        self.assertIn('<details class="index-project" id="p-zulu">', page)
-        self.assertEqual(re.findall(r'org/Zulu/pull/(\d+)"', page), ["9", "8", "7"])
-        self.assertIn('aria-label="Zulu pull request #9">#9</a>, ', page)
-        self.assertIn('aria-label="9 merged PRs for Zulu on GitHub">9 merged PRs ↗</a></p>', page)
+        self.assertIn('<li class="index-project" id="p-zulu">', page)
+        self.assertLess(page.index("An adapter library"), page.index('<p class="index-links">'))
+        directory_links = re.search(r'<p class="index-links">(.*?)</p>', page).group(1)
+        self.assertEqual(re.findall(r'href="([^"]+)"', directory_links), [
+            "https://github.com/org/Zulu",
+            "https://github.com/org/Zulu/pulls?q=is%3Apr+author%3Acontributor+is%3Amerged",
+        ])
+        self.assertIn(">org/Zulu</a>", directory_links)
+        self.assertIn(">9 merged PRs ↗</a>", directory_links)
         self.assertIn('aria-label="1 merged PR for Core on GitHub">1 merged PR ↗</a></p>', page)
         self.assertNotIn("Change 1", page)
         self.assertNotIn("New merge", page)
@@ -91,7 +98,7 @@ class ProjectDisplayTest(unittest.TestCase):
                 result = sync["render"](self.data)
                 self.assertNotIn("<article", result["projects"])
                 self.assertNotIn("Selected projects", result["stats"])
-                self.assertEqual(re.findall(r'<details class="index-project" id="([^"]+)"', result["projects"]),
+                self.assertEqual(re.findall(r'<li class="index-project" id="([^"]+)"', result["projects"]),
                                  ["p-core", "p-zulu", "p-alpha"])
 
     def test_all_selected_projects_have_no_empty_index_or_jump_link(self):
