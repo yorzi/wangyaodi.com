@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-05"
+  last_verified: "2026-12-06"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -315,6 +315,12 @@ projects:
     about: "A Rails app for sending newsletters and email sequences through Amazon SES."
     contribution: "I fixed contact counts, stopped old clicks from changing a new enrollment, and prevented canceled campaigns from sending."
     prs:
+      - number: 183
+        merged: "2026-12-05"
+        title: "fix(ses): keep the first delivery timestamp"
+      - number: 181
+        merged: "2026-12-05"
+        title: "fix(ses): persist topic routes before subscribing"
       - number: 175
         merged: "2026-12-04"
         title: "fix(sequences): retain exclusions across directory imports"
@@ -705,6 +711,9 @@ projects:
       - number: 60134
         merged: "2026-12-05"
         title: "Clean up tempfiles when opening a blob fails"
+      - number: 60133
+        merged: "2026-12-05"
+        title: "Avoid counting scoped associations for default async jobs"
       - number: 60099
         merged: "2026-12-04"
         title: "Generate scaffold partials where model rendering looks"
@@ -835,6 +844,20 @@ projects:
       - number: 2568
         merged: "2026-11-29"
         title: "v3.11.1: fix company timezone consistency in API requests"
+  - repo: "o19s/quepid"
+    name: "quepid"
+    about: "A tool for measuring how relevant a search engine’s results are."
+    contribution: "I fixed how the search assistant trims saved data and how the app reports AI ratings outside the scoring scale."
+    prs:
+      - number: 1927
+        merged: "2026-12-05"
+        title: "fix: Count judge activity sparkline days on SQLite"
+      - number: 1929
+        merged: "2026-12-03"
+        title: "fix: Cut Jev's state down to its size limit"
+      - number: 1918
+        merged: "2026-11-28"
+        title: "fix: recognize JudgementFinalizer out-of-scale annotations in Judgement#unrateable_reason"
   - repo: "we-promise/sure"
     name: "Sure"
     about: "A self-hosted, open-source personal finance app."
@@ -871,17 +894,6 @@ projects:
       - number: 24
         merged: "2026-12-02"
         title: "Give each experiment its own adapter"
-  - repo: "o19s/quepid"
-    name: "quepid"
-    about: "A tool for measuring how relevant a search engine’s results are."
-    contribution: "I fixed how the search assistant trims saved data and how the app reports AI ratings outside the scoring scale."
-    prs:
-      - number: 1929
-        merged: "2026-12-03"
-        title: "fix: Cut Jev's state down to its size limit"
-      - number: 1918
-        merged: "2026-11-28"
-        title: "fix: recognize JudgementFinalizer out-of-scale annotations in Judgement#unrateable_reason"
   - repo: "Studiosity/carmen-rails"
     name: "carmen-rails"
     about: "Country and region select helpers for Rails."
