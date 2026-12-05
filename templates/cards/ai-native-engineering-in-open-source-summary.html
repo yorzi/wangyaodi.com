@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- One-image summary (1200×1500, 4:5) for /blog/ai-native-engineering-in-open-source, shown in the post and made for sharing.
+     bin/render-card templates/cards/ai-native-engineering-in-open-source-summary.html public/assets/blog/ai-native-engineering-in-open-source/summary.jpg 1200x1500 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Montserrat:wght@700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="card.css">
+<style>
+  body{ width:1200px; height:1500px; }
+  .card{ width:1200px; height:1500px; padding:62px 64px 54px; }
+  h1{ font-size:59px; margin-top:26px; line-height:1.05; }
+  h1 em{ white-space:nowrap; }
+  .sub{ font-size:24px; margin-top:18px; max-width:44ch; }
+  .parts{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:36px; }
+  .part{ border:1px solid var(--rule); border-radius:10px; background:var(--card); box-shadow:0 2px 4px rgba(23,20,10,.04), 0 18px 36px -20px rgba(23,20,10,.2); padding:22px 24px 20px; display:flex; flex-direction:column; }
+  .part-head{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px; }
+  .part-head b{ font-family:var(--f-display); font-weight:700; font-size:25px; letter-spacing:-0.02em; }
+  .part-head .chips{ display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end; }
+  .part-head .chip{ font-size:12.5px; padding:3px 8px; }
+  .line{ display:grid; grid-template-columns:64px 1fr; gap:10px; font-size:18.5px; line-height:1.38; color:var(--ink-soft); }
+  .line + .line{ margin-top:9px; }
+  .line i{ font-style:normal; font-family:var(--f-mono); font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-mute); padding-top:4px; }
+  .lesson{ margin-top:auto; padding-top:14px; border-top:1px solid var(--rule); font-family:var(--f-serif); font-style:italic; font-size:26px; line-height:1.15; color:var(--ink); }
+  .lesson-wrap{ margin-top:16px; }
+  .stats{ margin-top:28px; display:grid; grid-template-columns:repeat(4, 1fr); border:1px solid var(--rule); border-radius:10px; overflow:hidden; background:var(--rule); gap:1px; }
+  .stats div{ background:var(--card); padding:15px 18px; }
+  .stats strong{ display:block; font-family:var(--f-display); font-size:38px; letter-spacing:-0.03em; line-height:1.05; }
+  .stats span{ font-family:var(--f-mono); font-size:13.5px; color:var(--ink-mute); }
+  .bar{ display:flex; gap:3px; height:14px; margin-top:14px; }
+  .bar .a{ background:var(--accent); border-radius:3px; flex:103; }
+  .bar .b{ background:var(--ink-mute); border-radius:3px; flex:466; }
+  .bar-key{ display:flex; justify-content:space-between; margin-top:7px; font-family:var(--f-mono); font-size:13.5px; color:var(--ink-mute); }
+  .method{ margin-top:30px; }
+  .method .k{ font-family:var(--f-mono); font-size:13.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:10px; }
+  .steps{ display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; counter-reset:step; }
+  .steps span{ position:relative; border:1px solid var(--rule); border-radius:8px; background:var(--card); padding:12px 13px 13px; font-size:16.5px; line-height:1.28; color:var(--ink); }
+  .steps span::before{ counter-increment:step; content:counter(step); display:block; font-family:var(--f-mono); font-size:13px; color:var(--accent); margin-bottom:4px; }
+  .foot{ margin-top:auto; display:flex; justify-content:space-between; align-items:center; }
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="label">Blog · 5 Dec 2026</p>
+  <h1>AI-native engineering in <em>open source</em></h1>
+  <p class="sub">How I find bugs, pivot when a first strategy breaks, use AI tools critically, and prove fixes across 12 unfamiliar codebases.</p>
+
+  <div class="parts">
+    <div class="part">
+      <div class="part-head"><b>1. Find &amp; scope</b><span class="chips"><span class="chip">Rails #59442</span><span class="chip">LN #80</span></span></div>
+      <p class="line"><i>Signal</i><span>Follow one promised invariant across a proxy transaction or queued job.</span></p>
+      <p class="line"><i>Move</i><span>Split side finds into their own PR and preserve pre-deploy compatibility.</span></p>
+      <div class="lesson-wrap lesson">Trace one contract across a boundary.</div>
+    </div>
+    <div class="part">
+      <div class="part-head"><b>2. Pivot fast</b><span class="chips"><span class="chip">AA #664</span><span class="chip">MCP #709</span></span></div>
+      <p class="line"><i>Signal</i><span>Rails 7.2 SQLite deferred transactions turned with_lock into BusyException.</span></p>
+      <p class="line"><i>Move</i><span>Switch to one conditional UPDATE, and state teardown ordering trade-offs openly.</span></p>
+      <div class="lesson-wrap lesson">Keep the failing test; swap the mechanism.</div>
+    </div>
+    <div class="part">
+      <div class="part-head"><b>3. Review AI</b><span class="chips"><span class="chip">RubyLLM #1676</span></span></div>
+      <p class="line"><i>Signal</i><span>CodeRabbit caught a hidden-folder race and suggested Find.prune inside rescue.</span></p>
+      <p class="line"><i>Move</i><span>Prune hidden names before File.lstat so temp files never hit lstat at all.</span></p>
+      <div class="lesson-wrap lesson">Use AI as critic; own the root cause.</div>
+    </div>
+    <div class="part">
+      <div class="part-head"><b>4. Prove &amp; ship</b><span class="chips"><span class="chip">5 repos</span><span class="chip">5 merged</span></span></div>
+      <p class="line"><i>Signal</i><span>Deterministic barriers replace sleeps; every guard fails a test if reverted.</span></p>
+      <p class="line"><i>Move</i><span>Report exact local suites, cross-DB probes, and what was not run locally.</span></p>
+      <div class="lesson-wrap lesson">Verification is the deliverable.</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div><strong>223</strong><span>PRs merged, 12 repos</span></div>
+    <div><strong>5</strong><span>PRs analyzed here</span></div>
+    <div><strong>103</strong><span>production code lines</span></div>
+    <div><strong>466</strong><span>test &amp; changelog lines</span></div>
+  </div>
+  <div class="bar"><span class="a"></span><span class="b"></span></div>
+  <div class="bar-key"><span>Five selected PRs across five repositories</span><span>103 production · 466 tests and changelog</span></div>
+
+  <div class="method">
+    <p class="k">Before opening any pull request</p>
+    <div class="steps">
+      <span>Reproduce with barriers, not sleeps</span>
+      <span>Revert each guard; a test must fail</span>
+      <span>Test what must stay unchanged</span>
+      <span>Name every suite and untested gap</span>
+      <span>Keep one PR to one change</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p class="byline"><span class="dot"></span><span>Andy Wang</span><span class="url">wangyaodi.com/blog/ai-native-engineering-in-open-source</span></p>
+  </div>
+</div>
+</body>
+</html>

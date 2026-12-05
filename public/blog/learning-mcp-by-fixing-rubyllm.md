@@ -396,6 +396,8 @@ If you want to learn MCP the same way, read RubyLLM's MCP code in this order, wi
 
 Then pick one invariant, such as "after a disconnect, no credentials", and try to break it with two threads. If you can, you have your first pull request. All my merged ones are listed on my [open-source page](https://www.wangyaodi.com/oss), and RubyLLM's [MCP guide](https://rubyllm.com/mcp/) covers the parts I didn't touch: resources, prompts, input requests, progress and subscriptions.
 
+Working on an MCP client or server in production and want a second pair of eyes on sessions, OAuth state, or tool boundaries? See [AI & MCP architecture reviews](https://www.wangyaodi.com/ai-audits#architecture).
+
 ## Read this with an AI
 
 This post is long and structured on purpose, so you can hand it to an AI and work through it together. A plain Markdown copy, without the page around it, lives at [`/blog/learning-mcp-by-fixing-rubyllm.md`](https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm.md). Chat assistants and coding agents such as Claude Code or Codex can read it straight from that address.
