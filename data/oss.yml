@@ -315,6 +315,18 @@ projects:
     about: "A Rails app for sending newsletters and email sequences through Amazon SES."
     contribution: "I fixed contact counts, stopped old clicks from changing a new enrollment, and prevented canceled campaigns from sending."
     prs:
+      - number: 197
+        merged: "2026-12-07"
+        title: "fix(lewsnetter-rails): handle delete connection errors"
+      - number: 196
+        merged: "2026-12-07"
+        title: "fix(sequences): tolerate a subscriber deleted during tagging"
+      - number: 195
+        merged: "2026-12-07"
+        title: "fix(sequences): recheck enrollments during the sweep"
+      - number: 194
+        merged: "2026-12-07"
+        title: "fix(campaigns): scope failure handling to claimed sends"
       - number: 189
         merged: "2026-12-06"
         title: "fix(sequences): clear exclusions when a sequence is deleted"
@@ -723,6 +735,9 @@ projects:
     about: "A full-stack Ruby framework for building web applications."
     contribution: "I corrected scaffold partial paths and fixed two Active Record bugs in ordered association queries and savepoint rollbacks."
     prs:
+      - number: 60192
+        merged: "2026-12-07"
+        title: "Honor MySQL `algorithm:` and `lock:` when removing multiple columns"
       - number: 60093
         merged: "2026-12-06"
         title: "Preserve an empty alt on Action Text attachments"
