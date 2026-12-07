@@ -1,6 +1,6 @@
 # Andy Wang
 
-> Senior Ruby on Rails and AI product engineer, based in UTC+8. Building web applications since 2005, on Rails since 2008, remote with US and European teams since 2011. Open to senior Rails and AI product engineering roles, AI & Codebase Audits (architecture, reliability and demo-to-production hardening), and Rails Maintenance & AI Integration Support, with Accessibility Reviews & Fixes available inside either service or standalone.
+> Senior Ruby on Rails and AI product engineer. Remote Worldwide · UTC+8. Building web applications since 2005, on Rails since 2008, remote with US and European teams since 2011. Open to senior Rails and AI product engineering roles, AI & Codebase Audits (architecture, reliability and demo-to-production hardening), and Rails Maintenance & AI Integration Support, with Accessibility Reviews & Fixes available inside either service or standalone.
 
 This guide summarizes the profile and services at https://www.wangyaodi.com/. Each section links to its source. The blog section links to each article and its complete Markdown text. Use https://www.wangyaodi.com/llms.txt to find a source by question. Last updated 7 December 2026.
 
@@ -54,7 +54,7 @@ Andy is open to senior and staff remote roles (full-time or long-term direct rem
 
 ### Remote logistics and working style
 
-- Based in Xi'an, China (UTC+8), working remotely with US and European teams since 2011. Async-first with agreed overlap windows for calls and pairing.
+- Remote Worldwide · UTC+8. Andy has worked remotely with US and European teams since 2011. Async-first with agreed overlap windows for calls and pairing.
 - Languages: English (professional working communication) and Mandarin Chinese (native).
 - Strengths beyond code: fast ramp-up on unfamiliar codebases (backed by public upstream OSS pull requests), production AI treated as systems and background-job engineering, product and customer communication, and self-directed delivery.
 - Direct email for role enquiries: wangyaodi@gmail.com (helpful to include role/problem space, product and stack, team size and time zones, full-time vs. contract, and a JD link).

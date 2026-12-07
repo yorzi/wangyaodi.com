@@ -1,6 +1,6 @@
 # Andy Wang
 
-> Andy Wang is a senior Ruby on Rails and AI product engineer working remotely from Xi'an, China (UTC+8). He has built Rails applications since 2008. He is open to senior engineering roles and works directly with teams on AI codebase audits, Rails maintenance and accessibility reviews.
+> Andy Wang is a senior Ruby on Rails and AI product engineer. Remote Worldwide · UTC+8. He has built Rails applications since 2008. He is open to senior engineering roles and works directly with teams on AI codebase audits, Rails maintenance and accessibility reviews.
 
 Key facts:
 
