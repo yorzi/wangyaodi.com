@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-06"
+  last_verified: "2026-12-07"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -315,6 +315,12 @@ projects:
     about: "A Rails app for sending newsletters and email sequences through Amazon SES."
     contribution: "I fixed contact counts, stopped old clicks from changing a new enrollment, and prevented canceled campaigns from sending."
     prs:
+      - number: 189
+        merged: "2026-12-06"
+        title: "fix(sequences): clear exclusions when a sequence is deleted"
+      - number: 188
+        merged: "2026-12-06"
+        title: "fix(sequences): show cohorts on a single-sequence index"
       - number: 183
         merged: "2026-12-05"
         title: "fix(ses): keep the first delivery timestamp"
@@ -631,6 +637,21 @@ projects:
     about: "The official Ruby library for building Model Context Protocol clients and servers."
     contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
     prs:
+      - number: 768
+        merged: "2026-12-06"
+        title: "fix: isolate subscription listener reporting failures"
+      - number: 766
+        merged: "2026-12-06"
+        title: "fix: validate stdio arguments before starting the process"
+      - number: 764
+        merged: "2026-12-06"
+        title: "fix: preserve explicit null structured tool results"
+      - number: 759
+        merged: "2026-12-06"
+        title: "fix: isolate default completion results"
+      - number: 757
+        merged: "2026-12-06"
+        title: "fix: read sampling and roots capabilities through the shared lookup"
       - number: 756
         merged: "2026-12-05"
         title: "fix: guard optional discovery identity metadata"
@@ -702,6 +723,9 @@ projects:
     about: "A full-stack Ruby framework for building web applications."
     contribution: "I corrected scaffold partial paths and fixed two Active Record bugs in ordered association queries and savepoint rollbacks."
     prs:
+      - number: 60093
+        merged: "2026-12-06"
+        title: "Preserve an empty alt on Action Text attachments"
       - number: 60152
         merged: "2026-12-05"
         title: "Return an enumerator for blockless inherited options iteration"
