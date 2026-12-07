@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-07"
+  last_verified: "2026-12-08"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -524,6 +524,18 @@ projects:
     about: "A Rails framework for building, running and evaluating AI agents."
     contribution: "I recorded client-side tool calls for replay and stopped duplicate jobs from running an agent or scoring a result twice."
     prs:
+      - number: 756
+        merged: "2026-12-07"
+        title: "Start from the new provider's options when a subclass switches `embed_with`"
+      - number: 755
+        merged: "2026-12-07"
+        title: "Keep rule criteria scores between 0 and 1"
+      - number: 754
+        merged: "2026-12-07"
+        title: "Send `anthropic_beta` flags to Anthropic and Bedrock"
+      - number: 753
+        merged: "2026-12-07"
+        title: "Apply `delegation_budget`'s rates, timeout and policy to delegated calls"
       - number: 732
         merged: "2026-12-03"
         title: "Refuse a schema tools range filter that cannot apply"
@@ -735,9 +747,24 @@ projects:
     about: "A full-stack Ruby framework for building web applications."
     contribution: "I corrected scaffold partial paths and fixed two Active Record bugs in ordered association queries and savepoint rollbacks."
     prs:
+      - number: 60193
+        merged: "2026-12-07"
+        title: "Remove the requested PostgreSQL unique constraint when given `using_index`"
       - number: 60192
         merged: "2026-12-07"
         title: "Honor MySQL `algorithm:` and `lock:` when removing multiple columns"
+      - number: 60175
+        merged: "2026-12-07"
+        title: "Isolate engine generator callbacks and hidden namespaces"
+      - number: 60173
+        merged: "2026-12-07"
+        title: "Build test rerun paths from literal directory prefixes"
+      - number: 60164
+        merged: "2026-12-07"
+        title: "Match route inspector paths literally in fuzzy searches"
+      - number: 60123
+        merged: "2026-12-07"
+        title: "Clarify how SQLite handles named row-lock strengths"
       - number: 60093
         merged: "2026-12-06"
         title: "Preserve an empty alt on Action Text attachments"
@@ -780,6 +807,15 @@ projects:
     about: "A Ruby library that lets a method use either Ruby code or an LLM to produce the same type of result."
     contribution: "I fixed label validation and request tracking in the Coolhand integration and capped timeouts for OpenAI-compatible providers."
     prs:
+      - number: 192
+        merged: "2026-12-07"
+        title: "Accept Ruby challengers when verifying pure LLM methods"
+      - number: 190
+        merged: "2026-12-07"
+        title: "Preserve trailing required positional arguments"
+      - number: 187
+        merged: "2026-12-07"
+        title: "Reject case variants of reserved provider params"
       - number: 180
         merged: "2026-12-02"
         title: "Leave a label Coolhand would reject undeclared"

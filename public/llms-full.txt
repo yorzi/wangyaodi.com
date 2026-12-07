@@ -2,7 +2,7 @@
 
 > Senior Ruby on Rails and AI product engineer. Remote Worldwide · UTC+8. Building web applications since 2005, on Rails since 2008, remote with US and European teams since 2011. Open to senior Rails and AI product engineering roles, AI & Codebase Audits (architecture, reliability and demo-to-production hardening), and Rails Maintenance & AI Integration Support, with Accessibility Reviews & Fixes available inside either service or standalone.
 
-This guide summarizes the profile and services at https://www.wangyaodi.com/. Each section links to its source. The blog section links to each article and its complete Markdown text. Use https://www.wangyaodi.com/llms.txt to find a source by question. Last updated 7 December 2026.
+This guide summarizes the profile and services at https://www.wangyaodi.com/. Each section links to its source. The blog section links to each article and its complete Markdown text. Use https://www.wangyaodi.com/llms.txt to find a source by question. Last updated 8 December 2026.
 
 ## Profile
 
@@ -143,14 +143,14 @@ Andy finds what stops people finishing the important tasks in a web app, such as
 
 Source: https://www.wangyaodi.com/oss
 
-As of 7 December 2026, Andy has 266 pull requests merged upstream by project maintainers, across 20 projects, with the first upstream merge in 2014. Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration.
+As of 8 December 2026, Andy has 278 pull requests merged upstream by project maintainers, across 20 projects, with the first upstream merge in 2014. Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration.
 
 - RubyLLM (crmne/ruby_llm): 86 merged PRs in 2026, for example: Keep a chat's file listing complete when one file vanishes during a write; Propagate chat cancellation to child fibers and Async tasks; Continue Gemini long-decode responses within a single assistant turn.
-- Rails (rails/rails): 12 merged PRs in 2026, for example: Generate scaffold partials where model rendering looks; Fix first(n) on ordered disable_joins association scopes; Fix savepoint rollback through the Ractor connection proxy after before_commit.
+- Rails (rails/rails): 17 merged PRs in 2026, for example: Generate scaffold partials where model rendering looks; Fix first(n) on ordered disable_joins association scopes; Fix savepoint rollback through the Ractor connection proxy after before_commit.
 - Lewsnetter (bborn/lewsnetter): 66 merged PRs in 2026, for example: Exclude already-delivered recipients from contact counters; Scope click actions to the current enrollment; Revalidate scheduled sends when claiming queued jobs.
-- ActiveAgent (activeagents/activeagent): 35 merged PRs in 2026, for example: Record client-side MCP tool calls in eval replays; Claim a pending run atomically, so a duplicate job can't execute it twice; Prevent overlapping evaluation jobs from scoring twice.
+- ActiveAgent (activeagents/activeagent): 39 merged PRs in 2026, for example: Record client-side MCP tool calls in eval replays; Claim a pending run atomically, so a duplicate job can't execute it twice; Prevent overlapping evaluation jobs from scoring twice.
 - MCP Ruby SDK (modelcontextprotocol/ruby-sdk): 26 merged PRs in 2026, for example: Enforce declared client capabilities and modes; Honor cancellation in the input-required loop; Cancel in-flight requests when their session ends.
-- Other projects: 41 merged PRs across 15 projects (quepid, squishling, miru-web, llm-evals, Sure, Chatwoot, Talorys, Langchain.rb Rails, Langchain.rb, kt-paperclip, carmen-rails, Administrate Batch Actions, BigCommerce API, React on Rails, Rabel), 2014–2026, including: Remove the jquery_ujs dependency (React on Rails); Clearer --help output for the install generator (React on Rails); Start the project CHANGELOG from past release notes (React on Rails); Stop the generator from overwriting application.js (React on Rails).
+- Other projects: 44 merged PRs across 15 projects (squishling, quepid, miru-web, llm-evals, Sure, Chatwoot, Talorys, Langchain.rb Rails, Langchain.rb, kt-paperclip, carmen-rails, Administrate Batch Actions, BigCommerce API, React on Rails, Rabel), 2014–2026, including: Remove the jquery_ujs dependency (React on Rails); Clearer --help output for the install generator (React on Rails); Start the project CHANGELOG from past release notes (React on Rails); Stop the generator from overwriting application.js (React on Rails).
 
 ### Maintained projects
 
