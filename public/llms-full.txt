@@ -161,13 +161,6 @@ As of 8 December 2026, Andy has 278 pull requests merged upstream by project mai
 - rails_tool_views: trusted Rails partials and ViewComponents as interactive tools. https://github.com/yorzi/rails_tool_views
 - acts_as_favable: polymorphic favorites for Active Record, first published in 2010. https://github.com/yorzi/acts_as_favable
 
-## PR notes
-
-- [Pull request notes](https://www.wangyaodi.com/pr-notes/): Selected upstream fixes in Rails, ActiveAgent and RubyLLM, with diagrams, regression tests and lessons for other engineers.
-- [The savepoint Rails left open](https://www.wangyaodi.com/pr-notes/rails-59442): Rails #59442 traces an inner write that survived rollback through a Ractor proxy and the database connection that still owned the savepoint.
-- [Which worker owns this run?](https://www.wangyaodi.com/pr-notes/activeagent-664-674): ActiveAgent #664 and #674 use an atomic claim and a renewable lease to prevent duplicate generations and discard a lost worker’s late reply.
-- [One Gemini answer can take two requests](https://www.wangyaodi.com/pr-notes/rubyllm-1248): RubyLLM #1248 follows Gemini continuation tokens to assemble one assistant message, preserve a restart point and account for each provider request.
-
 ## Blog
 
 Source: https://www.wangyaodi.com/blog/
