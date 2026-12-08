@@ -10,12 +10,11 @@ Source: https://www.wangyaodi.com/
 
 Andy Wang is a senior Ruby on Rails and AI product engineer working remotely from UTC+8. He has built web applications since 2005, Rails products since 2008, and worked remotely with US and European teams since 2011. Today he builds production AI workflows and contributes reliability fixes upstream to Rails, RubyLLM, ActiveAgent and MCP Ruby SDK.
 
-### Commercial work & solo products
+### Selected work
 
 - AI video ad generation (Senior Rails & AI Product Engineer, Adwave, 2025–2026): Rails workflows handing work across AI tasks, background jobs, outside services and deterministic media generation, plus agentic editing, operations tooling, observability, tests and browser-based QA.
 - Swim-school bookings and payments (independent, since 2020): production Rails and Stripe platform covering payments, instructor availability, booking rules, administration and reporting.
 - Connected health device portal (Ruby on Rails Engineer, Spire Health, 2019–2020): client portal for reviewing health data from connected hardware and configuring devices across Rails backend, charts and front-end controls.
-- Shipped solo (live products): Hexagram Cast (https://hexagramcast.com/), Oddly Hard (https://oddlyhard.com/), DIANJI (https://dianji.fyi/).
 
 ### Background & core stack
 
