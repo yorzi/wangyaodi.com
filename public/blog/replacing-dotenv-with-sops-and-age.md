@@ -292,4 +292,4 @@ If you find a mistake, tell me on X and I'll fix it here.
 
 ---
 
-Discuss this post on X: reply to [@yorzi](https://x.com/yorzi) with a link to https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age
+Discuss this post on X: reply to [the thread](https://x.com/yorzi/status/2130210444405354844)
