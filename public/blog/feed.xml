@@ -5,13 +5,21 @@
   <link href="https://www.wangyaodi.com/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://www.wangyaodi.com/blog/" rel="alternate" type="text/html"/>
   <id>https://www.wangyaodi.com/blog/</id>
-  <updated>2026-12-05T14:30:00+08:00</updated>
+  <updated>2026-12-08T15:30:00+08:00</updated>
   <author>
     <name>Andy Wang</name>
     <uri>https://www.wangyaodi.com/</uri>
   </author>
 
   <!-- Entries are ordered by publication date. The feed updated time tracks the latest revision. -->
+  <entry>
+    <title>Encrypted project secrets with SOPS and age</title>
+    <link href="https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age" rel="alternate" type="text/html"/>
+    <id>https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age</id>
+    <published>2026-12-08T00:00:00+08:00</published>
+    <updated>2026-12-08T15:30:00+08:00</updated>
+    <summary>Replace plaintext .env files with committed SOPS and age vaults, one bin/secrets script, and per-name GitHub Actions secrets without a master key in CI.</summary>
+  </entry>
   <entry>
     <title>AI-native engineering in open source</title>
     <link href="https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source" rel="alternate" type="text/html"/>
