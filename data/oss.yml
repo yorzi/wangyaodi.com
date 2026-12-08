@@ -661,6 +661,9 @@ projects:
     about: "The official Ruby library for building Model Context Protocol clients and servers."
     contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
     prs:
+      - number: 775
+        merged: "2026-12-08"
+        title: "docs: use symbol keys in prompt template examples"
       - number: 768
         merged: "2026-12-06"
         title: "fix: isolate subscription listener reporting failures"
@@ -747,6 +750,9 @@ projects:
     about: "A full-stack Ruby framework for building web applications."
     contribution: "I fixed Active Record query, constraint and savepoint rollback bugs, Active Storage tempfile ownership, and Action Pack and Railties edge cases."
     prs:
+      - number: 60216
+        merged: "2026-12-08"
+        title: "Preserve nested Active Job deserialization errors"
       - number: 60193
         merged: "2026-12-07"
         title: "Remove the requested PostgreSQL unique constraint when given `using_index`"
