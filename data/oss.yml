@@ -745,7 +745,7 @@ projects:
   - repo: "rails/rails"
     name: "Rails"
     about: "A full-stack Ruby framework for building web applications."
-    contribution: "I corrected scaffold partial paths and fixed two Active Record bugs in ordered association queries and savepoint rollbacks."
+    contribution: "I fixed Active Record query, constraint and savepoint rollback bugs, Active Storage tempfile ownership, and Action Pack and Railties edge cases."
     prs:
       - number: 60193
         merged: "2026-12-07"
