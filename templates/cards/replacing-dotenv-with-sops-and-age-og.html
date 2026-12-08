@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Share card (1200×630) for /blog/replacing-dotenv-with-sops-and-age.
+     bin/render-card templates/cards/replacing-dotenv-with-sops-and-age-og.html public/assets/og/blog-replacing-dotenv-with-sops-and-age.jpg 1200x630 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Montserrat:wght@700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="card.css">
+<style>
+  body{ width:1200px; height:630px; }
+  .card{ width:1200px; height:630px; }
+  .grid{ display:grid; grid-template-columns:1fr 390px; gap:52px; flex:1; margin-top:38px; }
+  h1{ font-size:74px; line-height:1.02; }
+  .sub{ font-size:24px; margin-top:24px; max-width:34ch; }
+  .panel{ align-self:start; border:1px solid var(--rule); border-radius:10px; background:var(--card); box-shadow:0 2px 4px rgba(23,20,10,.05), 0 24px 44px -20px rgba(23,20,10,.22); padding:20px 24px; }
+  .row{ padding:12px 0; border-bottom:1px solid var(--rule); }
+  .row:last-child{ border-bottom:0; padding-bottom:4px; }
+  .row b{ display:block; font-family:var(--f-mono); font-weight:400; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:7px; }
+  .row .chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .foot{ display:flex; justify-content:space-between; align-items:flex-end; }
+  .ratio{ font-family:var(--f-mono); font-size:16px; color:var(--ink-soft); }
+  .ratio strong{ color:var(--accent); font-weight:500; }
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="label">Blog · Security · DevOps</p>
+  <div class="grid">
+    <div>
+      <h1>Encrypted secrets with <em>SOPS and age</em></h1>
+      <p class="sub">Committed vaults, derived contracts, and per-name GitHub secrets without a master key in CI.</p>
+    </div>
+    <div class="panel">
+      <div class="row"><b>Three config homes</b><div class="chips"><span class="chip">secret</span><span class="chip">variable</span><span class="chip">setting</span></div></div>
+      <div class="row"><b>Committed vaults</b><div class="chips"><span class="chip">development.enc.yaml</span><span class="chip">production.enc.yaml</span></div></div>
+      <div class="row"><b>CI delivery</b><div class="chips"><span class="chip">bin/secrets push</span><span class="chip">stdin only</span></div></div>
+      <div class="row"><b>Keyless CI guard</b><div class="chips"><span class="chip">ENC[ prefix</span><span class="chip">0 keys in CI</span></div></div>
+    </div>
+  </div>
+  <div class="foot">
+    <p class="byline"><span class="dot"></span><span>Andy Wang</span><span class="url">wangyaodi.com</span></p>
+    <p class="ratio"><strong>2</strong> vaults · <strong>9</strong> subcommands · <strong>0</strong> age keys in CI</p>
+  </div>
+</div>
+</body>
+</html>

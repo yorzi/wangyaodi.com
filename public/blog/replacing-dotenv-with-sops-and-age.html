@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encrypted project secrets with SOPS and age — Andy Wang</title>
+<meta name="description" content="Replace plaintext .env files with committed SOPS and age vaults, one bin/secrets script, and per-name GitHub Actions secrets without a master key in CI.">
+<meta name="author" content="Andy Wang">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="help" type="text/plain" title="Site guide and source links" href="/llms.txt">
+<link rel="canonical" href="https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="alternate" type="application/atom+xml" title="Andy Wang — Blog" href="/blog/feed.xml">
+<link rel="alternate" type="text/markdown" title="This post in Markdown, for AI tools" href="/blog/replacing-dotenv-with-sops-and-age.md">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Andy Wang">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age">
+<meta property="og:title" content="Encrypted project secrets with SOPS and age">
+<meta property="og:description" content="Replace plaintext .env files with committed SOPS and age vaults, one bin/secrets script, and per-name GitHub Actions secrets without a master key in CI.">
+<meta property="og:image" content="https://www.wangyaodi.com/assets/og/blog-replacing-dotenv-with-sops-and-age.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Encrypted project secrets with SOPS and age: two committed vaults, one 641-line bin/secrets script, zero decryption keys in CI, and a keyless CI spill test.">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:modified_time" content="2026-12-08">
+<meta property="article:author" content="https://www.wangyaodi.com/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Encrypted project secrets with SOPS and age">
+<meta name="twitter:description" content="Replace plaintext .env files with committed SOPS and age vaults, one bin/secrets script, and per-name GitHub Actions secrets without a master key in CI.">
+<meta name="twitter:image" content="https://www.wangyaodi.com/assets/og/blog-replacing-dotenv-with-sops-and-age.jpg">
+<meta name="twitter:site" content="@yorzi">
+<meta name="twitter:creator" content="@yorzi">
+<meta name="twitter:image:alt" content="Encrypted project secrets with SOPS and age: two committed vaults, one 641-line bin/secrets script, zero decryption keys in CI, and a keyless CI spill test.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age#post",
+      "url": "https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age",
+      "mainEntityOfPage": "https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age",
+      "headline": "Encrypted project secrets with SOPS and age",
+      "description": "Replace plaintext .env files with committed SOPS and age vaults, one bin/secrets script, and per-name GitHub Actions secrets without a master key in CI.",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "image": [
+        "https://www.wangyaodi.com/assets/og/blog-replacing-dotenv-with-sops-and-age.jpg",
+        "https://www.wangyaodi.com/assets/blog/replacing-dotenv-with-sops-and-age/summary.jpg"
+      ],
+      "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "text/markdown",
+        "contentUrl": "https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age.md"
+      },
+      "keywords": ["SOPS", "age encryption", "secrets management", "GitHub Actions", "Ruby on Rails", "Kamal"],
+      "author": { "@id": "https://www.wangyaodi.com/#person" },
+      "publisher": { "@id": "https://www.wangyaodi.com/#person" },
+      "isPartOf": { "@id": "https://www.wangyaodi.com/blog/#blog" },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+(() => {
+  if (location.origin !== 'https://www.wangyaodi.com') return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-10DB1YDXR8', { content_group: 'blog' });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-10DB1YDXR8';
+  document.head.append(tag);
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Montserrat:wght@500;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<!-- theme & reading mode: set before the page draws, so neither flashes -->
+<script>(()=>{document.documentElement.classList.add('js');try{var t=localStorage.getItem('wyd_theme_v1');if(t!=='paper'&&t!=='ink'&&t!=='terminal')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper';document.documentElement.setAttribute('data-theme',t);var m=new URLSearchParams(location.search).get('read')||localStorage.getItem('wyd_read_mode');if(m==='brief')document.documentElement.setAttribute('data-read','brief');}catch(e){}})();</script>
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+
+<a id="top"></a>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ─────────────────────────  NAV  ───────────────────────── -->
+<nav class="nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <div class="brand-wrap">
+      <a href="/" class="brand"><span class="dot" aria-hidden="true"></span><strong>Andy Wang</strong><span>— senior rails &amp; ai product engineer</span></a>
+      <a href="/hire-me" class="nav-hire">hire me</a>
+    </div>
+    <div style="display:flex; align-items:center; gap:18px;">
+      <div class="nav-links">
+        <a href="/#work">work</a>
+        <a href="/oss">oss</a>
+        <a href="/blog/" class="active">blog</a>
+        <a href="/services">services</a>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-term" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4 17 10 11 4 5"></polyline>
+          <line x1="12" y1="19" x2="20" y2="19"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─────────────────────────  POST  ───────────────────────── -->
+<main id="main">
+<article class="post">
+  <div class="wrap">
+    <header class="post-head">
+      <p class="post-meta">
+        <a href="/blog/">← Blog</a><span class="sep">/</span>
+        <time datetime="2026-12-08">8 Dec 2026</time><span class="sep">·</span>
+        <span data-reading-time>14 min read</span><span class="sep">·</span>
+        <a class="post-made" href="#how-this-was-made" title="Written with AI from my own SOPS and age secrets workflow, checked against the source script and documentation">Written with AI</a><span class="sep">·</span>
+        <span class="post-tags" aria-label="Topics"><span>#Security</span><span>#DevOps</span><span>#Ruby</span><span>#Rails</span></span>
+      </p>
+      <h1>Encrypted project secrets with <em>SOPS and age</em></h1>
+      <div class="read-mode" role="group" aria-label="Reading mode">
+        <button type="button" data-read-mode="full" aria-pressed="true"><b>Full post</b><span data-read-time="full"></span></button>
+        <button type="button" data-read-mode="brief" aria-pressed="false"><b>Brief</b><span data-read-time="brief"></span></button>
+      </div>
+      <p class="dek">Replace plaintext .env files with committed SOPS and age vaults, one bin/secrets script, and per-name GitHub Actions secrets without a master key in CI.</p>
+    </header>
+
+    <div class="post-layout">
+    <!-- reading rail: contents (filled by blog.js from the h2/h3 ids), share, read with AI -->
+    <aside class="post-rail" aria-label="On this page">
+      <div class="post-rail-inner">
+        <details class="toc">
+          <summary>On this page</summary>
+          <p class="rail-label">On this page</p>
+          <ol data-toc></ol>
+        </details>
+        <div class="rail-block">
+          <p class="rail-label">Share</p>
+          <div class="rail-share">
+            <a class="icon-btn" href="https://x.com/intent/post?text=Encrypted%20project%20secrets%20with%20SOPS%20and%20age%3A%20replace%20.env%20with%20committed%20vaults%2C%20derived%20contracts%2C%20and%20per-name%20GitHub%20secrets%20without%20a%20master%20key%20in%20CI.%20By%20%40yorzi&amp;url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Freplacing-dotenv-with-sops-and-age" target="_blank" rel="noopener" data-share="x" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+            <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Freplacing-dotenv-with-sops-and-age" target="_blank" rel="noopener" data-share="linkedin" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          </div>
+        </div>
+        <div class="rail-block">
+          <p class="rail-label">Read with AI</p>
+          <div class="rail-actions">
+            <a class="pill" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Freplacing-dotenv-with-sops-and-age.md%20and%20teach%20me%20how%20to%20manage%20project%20secrets%20with%20SOPS%20and%20age%20through%20the%20design%20choices%20and%20traps%20it%20describes%3A%20one%20section%20at%20a%20time%2C%20in%20plain%20words%2C%20with%20one%20question%20for%20me%20after%20each%20section%20before%20you%20move%20on." target="_blank" rel="noopener" data-ai="claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask Claude</a>
+            <a class="pill" href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Freplacing-dotenv-with-sops-and-age.md%20and%20teach%20me%20how%20to%20manage%20project%20secrets%20with%20SOPS%20and%20age%20through%20the%20design%20choices%20and%20traps%20it%20describes%3A%20one%20section%20at%20a%20time%2C%20in%20plain%20words%2C%20with%20one%20question%20for%20me%20after%20each%20section%20before%20you%20move%20on." target="_blank" rel="noopener" data-ai="chatgpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask ChatGPT</a>
+            <button class="pill" type="button" data-copy-url="/blog/replacing-dotenv-with-sops-and-age.md" data-ai="copy_markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-label>Copy Markdown</span></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="post-main">
+    <div class="prose">
+      <!-- arrow markers and the hatch pattern shared by every figure below -->
+      <svg class="figure-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="d-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-mute"/></marker>
+          <marker id="d-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-accent"/></marker>
+          <pattern id="d-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="hatch-line"/></pattern>
+        </defs>
+      </svg>
+
+      <p>Every small web app starts with a plaintext <code>.env</code> file on a laptop and a handful of keys pasted into the GitHub Actions web UI. Six months later, nobody knows which keys are still used, which ones are empty, or when an API key last changed. Worse, every new machine or coding agent session ends up one stray command away from reading or committing plaintext credentials.</p>
+
+      <p>To replace that pattern in my Rails projects, I standardized on one encrypted YAML file per environment committed directly to Git, encrypted with <a href="https://github.com/getsops/sops">SOPS</a> and <a href="https://github.com/FiloSottile/age">age</a>, and driven by a single 641-line Ruby standard-library script at <code>bin/secrets</code>. The vault in Git is the source of truth. GitHub Actions receives a derived copy pushed one secret name at a time, so CI never holds a decryption key.</p>
+
+      <p class="brief-only">Store credentials in per-environment SOPS + age YAML files committed to Git, drive them through one stdlib Ruby <code>bin/secrets</code> script, derive required names from deploy and workflow files, mirror production into per-name GitHub Actions secrets without giving CI the age key, and guard the vault with a keyless CI spill test.</p>
+
+      <div class="facts" role="list">
+        <div role="listitem"><b>2</b><span>committed vaults: development and production</span></div>
+        <div role="listitem"><b>9</b><span>subcommands in one 641-line stdlib Ruby script</span></div>
+        <div role="listitem"><b>0</b><span>age decryption keys stored in CI</span></div>
+        <div role="listitem"><b>3</b><span>config homes: secret, deploy variable, app setting</span></div>
+      </div>
+
+      <p>This guide walks through the design in the order you build it: separating credentials from non-secrets, why SOPS + age beats whole-file encryption, deriving required names from existing config, why CI gets derived copies instead of the private key, wiring entry points so nobody runs wrapper commands by hand, six operational traps, and the keyless CI test that proves no plaintext ever slipped into Git. If you only have a minute, this image summarizes the whole design:</p>
+
+      <figure class="wide">
+        <a href="/assets/blog/replacing-dotenv-with-sops-and-age/summary.jpg"><img src="/assets/blog/replacing-dotenv-with-sops-and-age/summary.jpg" alt="Summary of the post. Encrypted project secrets with SOPS and age. 1, Three homes: separate secrets in config/secrets/*.enc.yaml from deploy variables in config/deploy.vars.yml and app settings in config/integrations.yml. Lesson: ask whether reading a value would be damaging. 2, SOPS + age: values are encrypted while YAML keys stay readable in git diffs, inventory commands never decrypt, and empty strings mark unfilled names. Lesson: keep metadata readable without a key. 3, No master key in CI: push production secrets to GitHub Actions one name at a time over stdin so a leaked CI key cannot unlock git history. Lesson: ciphertext in git is forever. 4, Entry points and tests: bin/dev re-execs once via SECRETS_ENV with blanks unset, and CI asserts every non-empty vault value starts with ENC[ with no key. Lesson: test a spill guard by watching it fail. Stats: 2 vaults, 9 subcommands, 0 keys in CI, 3 config homes. Five adoption steps: split config homes, initialize age and back up the key, derive required names, wire entry points and push over stdin, guard ciphertext in CI." width="1200" height="1500" loading="lazy" decoding="async"></a>
+        <figcaption>The post in one image. <a href="/assets/blog/replacing-dotenv-with-sops-and-age/summary.jpg">Open it full size</a> to save or share it.</figcaption>
+      </figure>
+
+      <h2 id="three-homes">Separate secrets from variables and settings first</h2>
+
+      <p class="brief-only">Before encrypting anything, ask whether reading a value would be damaging. Only credentials belong in the encrypted vault; deploy targets and app settings belong in plaintext files so diffs and reviews stay readable.</p>
+
+      <p>The fastest way to make a secrets setup painful is to put non-secrets inside it. Teams routinely shove server IPs, container image paths, Stripe price IDs, and OAuth client IDs into the same encrypted bucket as API keys because it feels safer. It is not safer. It hides routine configuration changes from code review and makes it impossible to check what target a deploy is pointing at.</p>
+
+      <p>Every configuration value in this setup has exactly one home, decided by one question: <strong>would reading this value be damaging?</strong></p>
+
+      <table>
+        <thead><tr><th>Kind</th><th>Examples</th><th>Home in repo</th><th>How it reaches CI</th><th>Readable in a diff</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Secret</strong></td><td>API keys, SMTP password, signing keys</td><td><code>config/secrets/&lt;env&gt;.enc.yaml</code></td><td>GitHub Actions secret via <code>bin/secrets push</code></td><td>Name yes, value no</td></tr>
+          <tr><td><strong>Variable</strong></td><td>Server IP, image path, SSH known hosts</td><td><code>config/deploy.vars.yml</code></td><td>GitHub Actions variable via <code>bin/repo-vars push</code></td><td>Name and value</td></tr>
+          <tr><td><strong>Setting</strong></td><td>Stripe price IDs, OAuth client IDs, analytics IDs</td><td><code>config/integrations.yml</code></td><td>Baked into the image</td><td>Name and value</td></tr>
+        </tbody>
+      </table>
+
+      <p>Keeping deploy variables out of the vault also exposes a quiet CI failure mode. In my Kamal deployment workflows, the deploy job is gated on <code>vars.KAMAL_SERVER_IP != ''</code> so CI skips deployment cleanly before a server exists. If someone types that variable into the GitHub UI once and leaves it empty (or forgets to set it), the deploy job silently skips and reports a green run with no deployment in it. Tracking variables in plaintext YAML and comparing them against GitHub catches that drift immediately, because unlike secrets, GitHub lets you read variable values back.</p>
+
+      <div class="lesson"><b>What it taught me</b>Filing a non-secret as a secret buys zero security and costs you diffs, code review, and drift detection. Rotating a credential should never touch a Stripe price ID, and changing a server IP should never touch a vault.</div>
+
+      <h2 id="why-sops-and-age">Why SOPS and age beat whole-file encryption</h2>
+
+      <p class="brief-only">SOPS encrypts YAML values while leaving keys in plaintext, so <code>git log -p</code> shows which secret changed, inventory commands never decrypt, and empty strings visibly mark unfilled requirements.</p>
+
+      <p>Whole-file encryption tools such as <code>git-crypt</code>, raw <code>age</code>, or <code>tar | gpg</code> solve storage at rest, but they turn your configuration file into an opaque blob. When a commit changes that file, Git can only tell you the blob changed. You cannot inspect which key was added, removed, or rotated without holding the private key.</p>
+
+      <p>SOPS takes a different approach: it encrypts every scalar value with AES-256-GCM and leaves the YAML keys in plaintext:</p>
+
+      <pre data-lang="yaml"><code>OPENROUTER_API_KEY: ENC[AES256_GCM,data:TgTJoKw+...,type:str]
+SMTP_PASSWORD: ""</code></pre>
+
+      <p>Three operational properties follow directly from that single format choice:</p>
+
+      <ul>
+        <li><strong>Readable Git history:</strong> <code>git log -p config/secrets/production.enc.yaml</code> tells you <em>which</em> secret changed and when, never what it changed to.</li>
+        <li><strong>Keyless inventory:</strong> commands that only inspect names (<code>bin/secrets list</code>, <code>bin/secrets status</code>, and CI checks) read the ciphertext YAML directly. They work on a machine with no key and cannot print a secret even by accident, because they never decrypt one.</li>
+        <li><strong>Visible unfilled state:</strong> SOPS has nothing to encrypt in an empty string, so it leaves <code>NAME: ""</code> bare. A newly required secret can be scaffolded into the vault as an empty placeholder, committed, and spotted without a key, while remaining distinct from an accidental plaintext leak.</li>
+      </ul>
+
+      <p>For the key backend, I use <code>age</code> rather than GPG. With <code>age</code>, a recipient is one public-key string (<code>age1...</code>) listed in a committed <code>.sops.yaml</code> file. There is no keyring to corrupt, no web of trust, and no background GPG agent hanging inside an SSH session. The private identity stays outside the repository at <code>~/.config/sops/age/keys.txt</code>.</p>
+
+      <p>Two separate vaults (<code>config/secrets/development.enc.yaml</code> and <code>config/secrets/production.enc.yaml</code>) are mandatory, not optional. A key such as <code>STRIPE_PRIVATE_KEY</code> is a test key in development and a live key in production. Keeping one shared vault turns every local test run into a chance to hit live infrastructure, or worse, ship a test key to production.</p>
+
+      <figure class="diagram">
+        <div class="canvas">
+          <svg viewBox="0 0 820 286" role="img" aria-labelledby="fig-boundary-title fig-boundary-desc">
+            <title id="fig-boundary-title">The two-path security boundary in bin/secrets</title>
+            <desc id="fig-boundary-desc">Committed ciphertext files config/secrets/development.enc.yaml and production.enc.yaml feed two separate paths inside bin/secrets. Path A is the keyless read-only path used by list, status, and CI tests: it parses YAML keys only without reading any age private key, checks for empty or unencrypted values, and cannot print a secret. Path B is the in-memory decrypt path used by edit, exec, and push: it loads the local private identity at ~/.config/sops/age/keys.txt, decrypts through sops in memory, and sends values only to $EDITOR, exec() env hash, or gh secret set over stdin, with no plaintext written to disk, shell history, or argv.</desc>
+
+            <rect class="box" x="12" y="88" width="206" height="114" rx="6"/>
+            <text class="t-label" x="26" y="112">Committed in Git</text>
+            <text class="t-head" x="26" y="136">SOPS Vaults</text>
+            <text class="t-mono t-soft" x="26" y="158">development.enc.yaml</text>
+            <text class="t-mono t-soft" x="26" y="176">production.enc.yaml</text>
+            <text class="t-mute" x="26" y="194">keys plain · values ENC[…]</text>
+
+            <path class="line" d="M218,124 H254 V66 H286" marker-end="url(#d-arrow)"/>
+            <path class="line-accent" d="M218,166 H254 V216 H286" marker-end="url(#d-arrow-accent)"/>
+
+            <rect class="box" x="292" y="14" width="236" height="106" rx="6"/>
+            <text class="t-label" x="306" y="36">Path A · Keyless read-only</text>
+            <text class="t-head" x="306" y="58">list · status · CI guard</text>
+            <text class="t-soft" x="306" y="80">Reads YAML keys &amp; ENC[ prefix</text>
+            <text class="t-soft" x="306" y="98">Never loads an age private key</text>
+
+            <path class="line" d="M528,66 H564" marker-end="url(#d-arrow)"/>
+
+            <rect class="box-soft" x="570" y="14" width="238" height="106" rx="6"/>
+            <text class="t-label" x="584" y="36">Guaranteed safe in CI</text>
+            <text class="t-strong" x="584" y="58">Zero value exposure</text>
+            <text class="t-soft" x="584" y="80">Catches missing names, blanks,</text>
+            <text class="t-soft" x="584" y="98">and accidental plaintext spills</text>
+
+            <rect class="box-accent" x="292" y="152" width="236" height="122" rx="6"/>
+            <text class="t-label t-accent" x="306" y="174">Path B · Local decrypt only</text>
+            <text class="t-head" x="306" y="196">edit · exec · push</text>
+            <text class="t-mono t-soft" x="306" y="218">~/.config/sops/age/keys.txt</text>
+            <text class="t-soft" x="306" y="238">Decrypts in memory via sops</text>
+            <text class="t-soft" x="306" y="256">No disk write · no shell · no argv</text>
+
+            <path class="line-accent" d="M528,216 H564" marker-end="url(#d-arrow-accent)"/>
+
+            <rect class="box" x="570" y="152" width="238" height="122" rx="6"/>
+            <text class="t-label" x="584" y="174">Controlled destinations</text>
+            <text class="t-mono t-soft" x="584" y="198">edit → $EDITOR (sops edit)</text>
+            <text class="t-mono t-soft" x="584" y="220">exec → env hash to exec()</text>
+            <text class="t-mono t-soft" x="584" y="242">push → gh secret set stdin</text>
+            <text class="t-mute" x="584" y="262">production vault only for push</text>
+          </svg>
+        </div>
+        <figcaption>Figure 1. Keeping metadata readable splits <code>bin/secrets</code> cleanly into keyless inspection and local in-memory decryption.</figcaption>
+      </figure>
+
+      <h2 id="derived-contracts">Derive required secret names from existing config</h2>
+
+      <p class="brief-only">Never maintain a hardcoded list of required secret names inside your tooling. Derive it directly from <code>config/deploy.yml</code>, GitHub Actions workflows, and <code>.env.example</code> so adding a secret is a one-place edit.</p>
+
+      <p>A secret inventory script breaks the first time someone adds a new integration and forgets to update a hardcoded array inside the script. Instead of keeping a manual list, <code>bin/secrets</code> reads the three places where the repository already declares what it consumes:</p>
+
+      <ul>
+        <li><code>config/deploy.yml</code> (Kamal's <code>env.secret</code> and <code>registry.password</code>)</li>
+        <li><code>.github/workflows/*.yml</code> (every <code>secrets.NAME</code> reference except <code>GITHUB_TOKEN</code>)</li>
+        <li><code>.env.example</code> (every <code>KEY=</code> line, commented or not)</li>
+      </ul>
+
+      <p>Development needs the application's own secrets (<code>deploy_contract | example_names</code>). Production adds the CI-only infrastructure secrets (<code>workflow_names</code>) such as container registry credentials, deploy SSH keys, or backup storage keys.</p>
+
+      <pre data-lang="ruby"><code># bin/secrets (Ruby stdlib only)
+def deploy_contract
+  path = File.join(ROOT, "config/deploy.yml")
+  return [] unless File.exist?(path)
+
+  config = YAML.safe_load(File.read(path).gsub(/&lt;%=?.*?%&gt;/m, "tmp"), aliases: true) || {}
+  (Array(config.dig("env", "secret")) + Array(config.dig("registry", "password"))).uniq.sort
+end
+
+def workflow_names
+  Dir[File.join(ROOT, ".github/workflows/*.y{a,}ml")]
+    .flat_map { |path| File.read(path).scan(/secrets\.([A-Z0-9_]+)/).flatten }
+    .uniq.reject { |name| name == "GITHUB_TOKEN" }
+    .sort
+end
+
+def required_names(environment)
+  app = (deploy_contract | example_names).sort
+  environment == "production" ? (app | workflow_names).sort : app
+end</code></pre>
+
+      <p>Once those methods exist, two workflows become automatic. Running <code>bin/secrets scaffold production</code> appends every missing required name to the vault as an empty string (<code>NAME: ""</code>), ready for <code>bin/secrets edit production</code>. If the vault does not exist yet, scaffolding requires no private key at all because SOPS encrypts using only the public keys in <code>.sops.yaml</code>. Running <code>bin/secrets</code> with no arguments runs <code>status</code>, compares the vault against the derived contract and <code>gh secret list</code>, and exits non-zero if any required production name is missing, empty, or unencrypted.</p>
+
+      <div class="lesson"><b>What it taught me</b>Derive contracts from the files that already fail if a secret is missing. The moment you maintain a second list by hand, it starts drifting.</div>
+
+      <h2 id="no-master-key-in-ci">Why CI gets derived copies, never the age key</h2>
+
+      <p class="brief-only">Do not put an age private key in GitHub Actions. Push production values into individual GitHub Actions secrets so workflows stay scoped and a leaked CI credential cannot decrypt past Git commits.</p>
+
+      <p>When teams adopt SOPS, the first shortcut they reach for is storing one <code>SOPS_AGE_KEY</code> in GitHub Actions so CI can decrypt <code>production.enc.yaml</code> on the fly. I intentionally avoid that shortcut for two reasons.</p>
+
+      <p>First, an age key in CI collapses every workflow's secret scope into one master key. A workflow that only needs a single deploy token can now decrypt every credential in the production vault.</p>
+
+      <p>Second, and much harder to recover from: <strong>ciphertext committed to Git is permanent</strong>. If an age private key leaks from a compromised runner, a misconfigured workflow, or a third-party action, an attacker does not just read today's values. They can clone the repository and decrypt every historical version of <code>production.enc.yaml</code> ever committed, including keys rotated years ago unless every one of them was revoked upstream. There is no recall button on Git history.</p>
+
+      <figure class="diagram">
+        <div class="canvas">
+          <svg viewBox="0 0 820 264" role="img" aria-labelledby="fig-ci-title fig-ci-desc">
+            <title id="fig-ci-title">Comparing a master age key in CI against per-name derived GitHub Actions secrets</title>
+            <desc id="fig-ci-desc">Two rows compare CI secret delivery. Top row, Risky shortcut: storing one SOPS_AGE_KEY in CI lets any workflow decrypt the entire production vault, and if that key leaks it exposes every historical secret ever committed to Git. Bottom row, Derived copy pattern: the age private key stays local on the operator's machine, bin/secrets push reads only the production vault, skips empty values, and pipes each value over stdin to gh secret set, so each CI workflow sees only the individual GitHub Actions secrets it names and Git history stays unreadable to CI.</desc>
+
+            <text class="t-label" x="12" y="24">Shortcut to avoid</text>
+            <rect class="box" x="12" y="34" width="184" height="78" rx="6"/>
+            <text class="t-strong" x="26" y="60">One SOPS_AGE_KEY</text>
+            <text class="t-soft" x="26" y="80">stored in GitHub Actions</text>
+            <text class="t-mono t-mute" x="26" y="98">decrypts whole vault</text>
+
+            <path class="line" d="M196,73 H240" marker-end="url(#d-arrow)"/>
+
+            <rect class="box" x="246" y="34" width="224" height="78" rx="6"/>
+            <text class="t-strong" x="260" y="60">CI runner decrypts file</text>
+            <text class="t-soft" x="260" y="80">Every job sees all secrets</text>
+            <text class="t-soft" x="260" y="98">in production.enc.yaml</text>
+
+            <path class="line" d="M470,73 H514" marker-end="url(#d-arrow)"/>
+
+            <rect class="box-ghost" x="520" y="34" width="288" height="78" rx="6"/>
+            <text class="t-strong" x="534" y="60">Blast radius on key leak</text>
+            <text class="t-soft" x="534" y="80">Unlocks every past Git commit</text>
+            <text class="t-soft" x="534" y="98">with no way to recall ciphertext</text>
+
+            <line class="rule" x1="12" y1="134" x2="808" y2="134"/>
+
+            <text class="t-label t-accent" x="12" y="158">Derived copy pattern</text>
+            <rect class="box" x="12" y="168" width="184" height="84" rx="6"/>
+            <text class="t-strong" x="26" y="194">Local age identity</text>
+            <text class="t-soft" x="26" y="214">Never leaves laptop</text>
+            <text class="t-mono t-mute" x="26" y="232">production vault only</text>
+
+            <path class="line-accent" d="M196,210 H240" marker-end="url(#d-arrow-accent)"/>
+
+            <rect class="box-accent" x="246" y="168" width="224" height="84" rx="6"/>
+            <text class="t-strong" x="260" y="194">bin/secrets push</text>
+            <text class="t-soft" x="260" y="214">Skips blanks · asks confirm</text>
+            <text class="t-mono t-accent" x="260" y="232">gh secret set NAME &lt; stdin</text>
+
+            <path class="line-accent" d="M470,210 H514" marker-end="url(#d-arrow-accent)"/>
+
+            <rect class="box-accent" x="520" y="168" width="288" height="84" rx="6"/>
+            <text class="t-strong" x="534" y="194">Per-name GitHub secrets</text>
+            <text class="t-soft" x="534" y="214">Workflows read named keys only</text>
+            <text class="t-soft" x="534" y="232">Git history stays locked offline</text>
+          </svg>
+        </div>
+        <figcaption>Figure 2. Treating GitHub Actions secrets as a derived copy keeps the age private key off CI runners and preserves per-workflow scoping.</figcaption>
+      </figure>
+
+      <p>Instead, <code>bin/secrets push</code> mirrors the production vault into individual GitHub Actions secrets. Four small guards inside <code>cmd_push</code> prevent common mistakes:</p>
+
+      <ol>
+        <li><strong>Production only:</strong> passing <code>development</code> aborts immediately so local test credentials never overwrite live CI secrets.</li>
+        <li><strong>Skip empty values:</strong> pushing <code>""</code> creates a GitHub secret that exists and is blank, which Kamal resolves without complaint and ships into the container as an empty credential. Leaving an unfilled name absent makes the deploy fail loudly.</li>
+        <li><strong>Pass values over <code>stdin</code>, never <code>argv</code>:</strong> command-line arguments are readable by other processes via <code>ps</code>. Each secret goes straight into <code>Open3.capture2e("gh", "secret", "set", name, stdin_data: value.to_s)</code>.</li>
+        <li><strong>Confirm before overwriting:</strong> the command prints only the secret names and target repository (never values) and asks for confirmation unless <code>--yes</code> is passed, with <code>--only NAME</code> available for single-key rotations.</li>
+      </ol>
+
+      <p>The same no-disk rule applies when writing vaults back. In <code>write_vault</code>, plaintext YAML is piped straight into <code>sops encrypt --filename-override &lt;path&gt; /dev/stdin</code>, and the resulting ciphertext is written to a <code>0600</code> temporary file in <code>config/secrets/</code> before an atomic <code>File.rename</code>. Plaintext never touches disk, and an interrupted write cannot truncate a readable vault.</p>
+
+      <div class="lesson"><b>What it taught me</b>A vault in Git is the source of truth; CI only needs a derived copy. Giving CI a decryption key trades away both workflow scoping and historical secrecy for one skipped command.</div>
+
+      <h2 id="seamless-entry-points">Wire entry points so nobody types <code>bin/secrets exec</code></h2>
+
+      <p class="brief-only">Have <code>bin/dev</code> and local scripts re-exec themselves once through <code>bin/secrets exec</code>, guarded by <code>SECRETS_ENV</code>, while stripping blank entries and bypassing the shell.</p>
+
+      <p>Any secrets tool that forces developers to remember a wrapper prefix on every command gets bypassed with a stray <code>.env</code> file inside a week. The fix is to make the project's own entry points re-exec themselves through <code>bin/secrets exec</code> once, guarded by an environment marker <code>SECRETS_ENV</code>:</p>
+
+      <pre data-lang="sh"><code># bin/dev (at the top)
+if [ -z "$SECRETS_ENV" ] &amp;&amp; [ -f "$(dirname "$0")/../config/secrets/development.enc.yaml" ]; then
+  exec "$(dirname "$0")/secrets" exec development -- "$0" "$@"
+fi</code></pre>
+
+      <p>For a Ruby script that runs locally against production credentials (such as a local deploy or backup helper), capture <code>ARGV</code> before <code>OptionParser</code> mutates it:</p>
+
+      <pre data-lang="ruby"><code># Ruby entry point (before OptionParser)
+ORIGINAL_ARGV = ARGV.dup.freeze
+if ENV["SECRETS_ENV"] != "production"
+  exec(File.join(ROOT, "bin/secrets"), "exec", "production", "--",
+       File.expand_path(__FILE__), *ORIGINAL_ARGV)
+end</code></pre>
+
+      <p>For scripts that also run in CI or test suites where callers already supply environment variables explicitly, keep the re-exec narrow: trigger it only when the caller provided nothing, a vault file exists, and a local age key is present. That leaves CI and tests untouched.</p>
+
+      <p>Inside <code>cmd_exec</code>, two details matter more than they look:</p>
+
+      <pre data-lang="ruby"><code># bin/secrets (cmd_exec)
+blank = values.select { |_, value| value.to_s.empty? }.keys
+values = values.reject { |name, _| blank.include?(name) }
+warn "secrets: #{environment} — unset because they are empty in the vault: #{blank.sort.join(', ')}" if blank.any?
+
+# No shell in between: nothing is quoted, logged to history, or exposed in ps.
+exec(values.merge("SECRETS_ENV" => environment), *argv)</code></pre>
+
+      <p>First, blank vault keys are stripped rather than exported as <code>""</code>. Most application configuration layers treat an absent variable as "this optional integration is off" and an empty string as "use this credential", which turns a missing API key into a failed remote call instead of a clean fallback. Second, Ruby's multi-argument <code>exec(env_hash, *argv)</code> hands the decrypted hash directly to the child process with no shell in between, so nothing lands in shell history or process arguments.</p>
+
+      <figure class="diagram">
+        <div class="canvas">
+          <svg viewBox="0 0 820 236" role="img" aria-labelledby="fig-entry-title fig-entry-desc">
+            <title id="fig-entry-title">Contract derivation and single-pass entry-point re-exec</title>
+            <desc id="fig-entry-desc">Left side shows three repository files (config/deploy.yml, .github/workflows/*.yml, and .env.example) feeding required_names inside bin/secrets scaffold and status, keeping the vault contract in sync without a hardcoded list. Right side shows the local run loop: running bin/dev checks SECRETS_ENV; when unset, it calls bin/secrets exec development, which decrypts in memory, drops empty keys, sets SECRETS_ENV=development, and replaces the process via exec() with an explicit env hash so bin/dev runs directly on the second pass.</desc>
+
+            <rect class="group" x="12" y="12" width="356" height="212" rx="8"/>
+            <text class="t-label" x="26" y="34">1 · Derived contract (no manual list)</text>
+
+            <rect class="box" x="26" y="48" width="146" height="40" rx="5"/>
+            <text class="t-mono t-soft" x="36" y="72">config/deploy.yml</text>
+
+            <rect class="box" x="26" y="98" width="146" height="40" rx="5"/>
+            <text class="t-mono t-soft" x="36" y="122">.github/workflows</text>
+
+            <rect class="box" x="26" y="148" width="146" height="40" rx="5"/>
+            <text class="t-mono t-soft" x="36" y="172">.env.example</text>
+
+            <path class="line" d="M172,68 H196 V118 H212" marker-end="url(#d-arrow)"/>
+            <path class="line" d="M172,118 H212" marker-end="url(#d-arrow)"/>
+            <path class="line" d="M172,168 H196 V118 H212" marker-end="url(#d-arrow)"/>
+
+            <rect class="box-accent" x="218" y="68" width="136" height="100" rx="6"/>
+            <text class="t-strong" x="230" y="94">scaffold &amp; status</text>
+            <text class="t-soft" x="230" y="116">Adds missing keys</text>
+            <text class="t-soft" x="230" y="134">as bare ""</text>
+            <text class="t-mono t-accent" x="230" y="154">exits 1 on drift</text>
+
+            <rect class="group" x="392" y="12" width="416" height="212" rx="8"/>
+            <text class="t-label" x="406" y="34">2 · Single-pass entry-point re-exec</text>
+
+            <rect class="box" x="406" y="54" width="110" height="66" rx="6"/>
+            <text class="t-head" x="420" y="80">bin/dev</text>
+            <text class="t-mono t-mute" x="420" y="100">SECRETS_ENV</text>
+            <text class="t-mono t-mute" x="420" y="113">unset</text>
+
+            <path class="line-accent" d="M516,87 H548" marker-end="url(#d-arrow-accent)"/>
+
+            <rect class="box-accent" x="554" y="48" width="240" height="78" rx="6"/>
+            <text class="t-strong" x="568" y="72">bin/secrets exec dev</text>
+            <text class="t-soft" x="568" y="92">Decrypt in memory · drop blanks</text>
+            <text class="t-mono t-accent" x="568" y="112">exec(env_hash, "bin/dev")</text>
+
+            <path class="line-accent" d="M674,126 V154 H516" marker-end="url(#d-arrow-accent)"/>
+
+            <rect class="box-soft" x="406" y="140" width="110" height="68" rx="6"/>
+            <text class="t-strong" x="420" y="164">bin/dev runs</text>
+            <text class="t-mono t-accent" x="420" y="184">SECRETS_ENV</text>
+            <text class="t-mono t-soft" x="420" y="198">= development</text>
+
+            <text class="t-mute" x="546" y="176">Second pass skips re-exec;</text>
+            <text class="t-mute" x="546" y="194">app starts with env in RAM only</text>
+          </svg>
+        </div>
+        <figcaption>Figure 3. Contracts stay derived from deploy and workflow files, while entry points load secrets automatically in one <code>exec</code> pass.</figcaption>
+      </figure>
+
+      <h2 id="traps-that-bite">Six operational traps that actually bite</h2>
+
+      <p class="brief-only">Encrypting files at rest does not protect you from losing the private key, skipping rotation when a teammate leaves, macOS key-path drift, Kamal plaintext files on laptops, blank env strings, or forgetting that pushed secrets wait for the next deploy.</p>
+
+      <p>Moving off <code>.env</code> removes one class of mistakes and exposes six sharper ones. Each of these came up while building and running this workflow:</p>
+
+      <ol>
+        <li><strong>Back up the age identity the minute <code>bin/secrets init</code> prints it.</strong> Losing <code>~/.config/sops/age/keys.txt</code> does not take production offline because the live values already sit in GitHub Actions and running containers, but the vaults in Git become permanently unreadable and every secret has to be rotated from scratch. <code>cmd_init</code> refuses to overwrite an existing key file and prints a prominent backup warning before you encrypt a single line.</li>
+        <li><strong>Removing a collaborator is a rotation, not a <code>rekey</code>.</strong> Deleting someone's public key from <code>.sops.yaml</code> and running <code>bin/secrets rekey</code> (<code>sops updatekeys --yes</code>) stops them from decrypting future commits, but it does not un-read anything they saw before leaving, and Git history still contains ciphertext their old key opens. Rotate every value they had access to.</li>
+        <li><strong>Pin <code>SOPS_AGE_KEY_FILE</code> explicitly on macOS.</strong> SOPS defaults to <code>~/Library/Application Support/sops/age/keys.txt</code> on macOS and <code>~/.config/sops/age/keys.txt</code> on Linux. Without pinning the XDG path inside <code>bin/secrets</code> whenever <code>SOPS_AGE_KEY_FILE</code> is unset, the same runbook fails on half your machines.</li>
+        <li><strong>Clean up plaintext that deploy tools materialize.</strong> Kamal writes resolved secrets into plaintext files under <code>.kamal/</code>. On an ephemeral CI runner those disappear when the job ends; on a developer laptop they stay on disk unless local deploy scripts wrap the release in an <code>ensure</code> block and delete them either way.</li>
+        <li><strong>Never pass a secret in <code>argv</code> or export <code>""</code>.</strong> Both <code>exec</code> and <code>push</code> avoid shells and argv, and both treat empty vault entries as absent rather than empty strings.</li>
+        <li><strong>Pushing a rotated secret does nothing until the next deploy.</strong> Kamal injects secrets when it boots a container, so <code>bin/secrets push</code> updates GitHub Actions only. Production keeps the old value until the next release runs. (Similarly, GitHub Actions variables take effect on the next workflow run.)</li>
+      </ol>
+
+      <div class="lesson"><b>What it taught me</b>Encryption solves files at rest. Key backup, offboarding rotation, process boundaries, and deploy-tool cleanup are operational invariants you still have to enforce in code and habits.</div>
+
+      <h2 id="guard-with-tests">Guard the vault with tests that need no key</h2>
+
+      <p class="brief-only">Run a keyless test in CI that reads the committed ciphertext YAML, fails if any non-empty value lacks the <code>ENC[</code> prefix, checks contract coverage, and verifies <code>bin/secrets list</code> works with <code>SOPS_AGE_KEY_FILE=/nonexistent</code>.</p>
+
+      <p>The most useful security property here is also the cheapest to test: <strong>no plaintext value is ever committed to a vault</strong>. Because SOPS leaves keys unencrypted and wraps every encrypted value in <code>ENC[...]</code>, CI can assert that property directly against the committed file with no decryption key at all:</p>
+
+      <pre data-lang="ruby"><code>def test_every_value_in_a_committed_vault_is_encrypted
+  entries = (YAML.safe_load_file(vault_path) || {}).reject { |k, _| k == "sops" }
+  spilled = entries.reject { |_, v| v.to_s.empty? || v.to_s.start_with?("ENC[") }
+  assert_empty spilled.keys
+end</code></pre>
+
+      <p>Alongside that spill test, three companion assertions keep the whole contract honest in CI:</p>
+
+      <ul>
+        <li>Every name required by <code>config/deploy.yml</code> and <code>.github/workflows/*.yml</code> exists in the production vault (or in <code>config/deploy.vars.yml</code> for non-secret variables).</li>
+        <li><code>.sops.yaml</code> matches every vault path and lists at least one <code>age</code> recipient.</li>
+        <li><code>SOPS_AGE_KEY_FILE=/nonexistent bin/secrets list</code> exits zero, which pins "inventory commands never decrypt" as a tested guarantee rather than an assumption.</li>
+      </ul>
+
+      <p>Before trusting the guard, prove it can fail. Add a temporary line such as <code>TEST_LEAK: plaintext_value</code> to a local copy of a vault, run the test suite, watch the test fail naming <code>TEST_LEAK</code>, and revert the line. A spill test you have never seen turn red is not known to work.</p>
+
+      <h2 id="checklist">Adoption checklist and limits worth knowing</h2>
+
+      <p class="brief-only">Adopt this setup in six concrete steps, and keep its boundaries clear: it manages static credentials for small teams, not dynamic short-lived leases or fine-grained per-key RBAC.</p>
+
+      <p>If you want to replace plaintext <code>.env</code> files in an existing Ruby or Rails repository, work through these six steps in order:</p>
+
+      <ol data-brief>
+        <li><strong>Split config into three homes first.</strong> Keep credentials in <code>config/secrets/*.enc.yaml</code>, deploy targets in <code>config/deploy.vars.yml</code>, and app settings in <code>config/integrations.yml</code>.</li>
+        <li><strong>Initialize <code>age</code> and back up the key before encrypting anything.</strong> Store <code>~/.config/sops/age/keys.txt</code> in your password manager immediately, and commit <code>.sops.yaml</code> plus the <code>.gitignore</code> rules blocking <code>/.env*</code> and stray files under <code>/config/secrets/*</code>.</li>
+        <li><strong>Derive required names and split development from production.</strong> Seed development from your existing <code>.env</code>, scaffold production from <code>config/deploy.yml</code> and workflows, and delete <code>.env</code> once <code>bin/secrets exec</code> works.</li>
+        <li><strong>Wire entry points to re-exec once.</strong> Add the <code>SECRETS_ENV</code> guard at the top of <code>bin/dev</code> and local scripts so no one types wrapper prefixes daily.</li>
+        <li><strong>Mirror production to GitHub Actions over <code>stdin</code>.</strong> Keep the age private key off CI runners, skip blank values on push, and run a deploy after any rotation.</li>
+        <li><strong>Add the keyless CI spill test and watch it fail once.</strong> Assert <code>ENC[</code> prefixes, contract coverage, and keyless <code>bin/secrets list</code> on every pull request.</li>
+      </ol>
+
+      <h3 id="limits">Limits worth knowing</h3>
+
+      <ul>
+        <li><strong>Static credentials only:</strong> this workflow is built for solo engineers and small teams running apps with static API keys and database or SMTP passwords. If you need short-lived dynamic credentials, automated rotation, or audit logs of every runtime read, use a dedicated secrets manager instead.</li>
+        <li><strong>GitHub secret values cannot be diffed back:</strong> <code>gh secret list</code> returns names, never values. <code>bin/secrets status</code> catches missing names in GitHub, not a stale value someone hand-edited in the web UI. Treat <code>bin/secrets push</code> as the only write path to GitHub Actions secrets.</li>
+        <li><strong>Per-file recipient granularity:</strong> everyone listed under <code>age:</code> in <code>.sops.yaml</code> for a vault can decrypt every key in that file. If two teams need separate subsets of production credentials, split them into separate encrypted files with separate <code>creation_rules</code>.</li>
+        <li><strong>Permanent ciphertext in Git history:</strong> committing encrypted files means key hygiene is non-negotiable. Keep the age private key in a password manager, never on a CI runner, and rotate every affected secret whenever a recipient loses access.</li>
+      </ul>
+
+      <h2 id="read-with-ai">Read this with an AI</h2>
+
+      <p>This post is structured so you can walk through it with a chat assistant or apply it directly to your own repository with a coding agent. A plain Markdown copy, without the page around it, lives at <a href="/blog/replacing-dotenv-with-sops-and-age.md"><code>/blog/replacing-dotenv-with-sops-and-age.md</code></a>. Chat assistants and coding agents such as Claude Code or Codex can read it straight from that address.</p>
+
+      <p class="brief-only">A Markdown copy of this post, made for chat assistants and coding agents, is at <a href="/blog/replacing-dotenv-with-sops-and-age.md"><code>/blog/replacing-dotenv-with-sops-and-age.md</code></a>. The full post has ready-made prompts for auditing a repository and writing the keyless CI spill test.</p>
+
+      <div class="ai-actions" data-brief>
+        <a class="pill solid" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Freplacing-dotenv-with-sops-and-age.md%20and%20teach%20me%20how%20to%20manage%20project%20secrets%20with%20SOPS%20and%20age%20through%20the%20design%20choices%20and%20traps%20it%20describes%3A%20one%20section%20at%20a%20time%2C%20in%20plain%20words%2C%20with%20one%20question%20for%20me%20after%20each%20section%20before%20you%20move%20on." target="_blank" rel="noopener" data-ai="claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask Claude about this post</a>
+        <a class="pill" href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Freplacing-dotenv-with-sops-and-age.md%20and%20teach%20me%20how%20to%20manage%20project%20secrets%20with%20SOPS%20and%20age%20through%20the%20design%20choices%20and%20traps%20it%20describes%3A%20one%20section%20at%20a%20time%2C%20in%20plain%20words%2C%20with%20one%20question%20for%20me%20after%20each%20section%20before%20you%20move%20on." target="_blank" rel="noopener" data-ai="chatgpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>Ask ChatGPT</a>
+        <button class="pill" type="button" data-copy-url="/blog/replacing-dotenv-with-sops-and-age.md" data-ai="copy_markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-label>Copy as Markdown</span></button>
+      </div>
+
+      <p>Or start from one of these prompts. The first works in any chat. Run the other two inside a coding agent such as Claude Code or Codex in your own repository.</p>
+
+      <ol class="prompts">
+        <li>
+          <div class="prompt-head"><span class="prompt-name">Walk through the design (chat)</span><button class="pill" type="button" data-copy="#prompt-learn" data-ai="copy_prompt_learn"><span data-label>Copy</span></button></div>
+          <p id="prompt-learn">Read https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age.md and teach me how to manage project secrets with SOPS and age through the design choices and traps it describes: one section at a time, in plain words, with one question for me after each section before you move on.</p>
+        </li>
+        <li>
+          <div class="prompt-head"><span class="prompt-name">Audit my repository's secrets and config split (coding agent)</span><button class="pill" type="button" data-copy="#prompt-audit" data-ai="copy_prompt_audit"><span data-label>Copy</span></button></div>
+          <p id="prompt-audit">Read https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age.md. Inspect this repository's deploy config, GitHub Actions workflows, .env.example, and .gitignore without reading or printing any real secret values. Classify every referenced name into secret, deploy variable, or app setting, flag any empty-variable CI skip traps or plaintext deploy artifacts, and propose a migration plan before editing anything.</p>
+        </li>
+        <li>
+          <div class="prompt-head"><span class="prompt-name">Add the keyless CI spill test (coding agent)</span><button class="pill" type="button" data-copy="#prompt-test" data-ai="copy_prompt_test"><span data-label>Copy</span></button></div>
+          <p id="prompt-test">Read https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age.md and write a keyless test in this repository's test framework that asserts every non-empty value in our SOPS vault starts with ENC[, every required secret in deploy and workflow configs is declared, and inventory commands still pass with SOPS_AGE_KEY_FILE=/nonexistent. Prove the spill test fails on a temporary plaintext line, then clean up the temporary line.</p>
+        </li>
+      </ol>
+
+      <h2 id="how-this-was-made">How this post was made</h2>
+
+      <p>I wrote this post with AI, and every post here says how it was made. The workflow, the 641-line <code>bin/secrets</code> script, the configuration split, and the operational guardrails behind it are my own tooling used in my Ruby on Rails projects. Here is who did what:</p>
+
+      <dl class="made" data-brief>
+        <dt>Sources</dt><dd>My local SOPS + age secrets specification, its 641-line Ruby standard-library <code>bin/secrets</code> implementation, and the secrets-and-config contract from my Rails MVP baseline.</dd>
+        <dt>Draft</dt><dd>The text, inline SVG diagrams, share card, and summary image were drafted in English with Gemini 4 Neon in Antigravity from those primary files, then edited for accuracy and plain wording.</dd>
+        <dt>Checks</dt><dd>Every subcommand, code excerpt, environment guard, and operational trap was checked directly against the 641-line <code>bin/secrets</code> source and the official SOPS, age, and GitHub CLI documentation on 8 December 2026.</dd>
+        <dt>Review</dt><dd>Read and approved by me before publishing.</dd>
+      </dl>
+
+      <p>If you find a mistake, tell me on X and I'll fix it here.</p>
+
+      <h2 id="references">References</h2>
+      <p class="brief-only">Official documentation for SOPS, age, GitHub CLI secrets, and Kamal behind the patterns in this post.</p>
+
+      <ul>
+        <li><a href="https://github.com/getsops/sops">SOPS (Secrets OPerationS)</a>: YAML value encryption with plaintext keys, <code>sops edit</code>, <code>sops encrypt</code>, and <code>sops updatekeys</code></li>
+        <li><a href="https://github.com/FiloSottile/age">age</a>: modern file encryption and <code>age-keygen</code></li>
+        <li><a href="https://cli.github.com/manual/gh_secret_set">GitHub CLI <code>gh secret set</code> manual</a>: setting per-name repository secrets from standard input</li>
+        <li><a href="https://kamal-deploy.org/">Kamal</a>: container deployment configuration (<code>config/deploy.yml</code> <code>env.secret</code> and <code>.kamal/</code> secret materialization)</li>
+        <li>Related post on this blog: <a href="/blog/after-the-demo-works-five-ways-ai-built-apps-break">After the demo works: five checks for an AI-built app</a></li>
+      </ul>
+    </div>
+
+    <footer class="post-end" id="discuss">
+      <div class="post-author">
+        <img src="/assets/andy.jpeg" alt="" width="48" height="48" loading="lazy" decoding="async">
+        <div>
+          <div class="name">Andy Wang</div>
+          <div class="role">Senior Rails &amp; AI product engineer</div>
+        </div>
+      </div>
+
+      <!-- Discussion happens on X, not by email. Until this post has an X thread,
+           "Discuss on X" opens a reply to @yorzi with the link; once it's announced,
+           point it at the thread and change the label to "Reply to the thread". -->
+      <section class="x-talk" aria-labelledby="x-talk-title">
+        <span class="x-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></span>
+        <h2 id="x-talk-title">Talk about this post on X</h2>
+        <p>Questions, corrections or a different take? Reply on X. That's where I share new posts and follow-ups.</p>
+        <div class="x-actions">
+          <a class="pill solid" href="https://x.com/intent/post?text=Encrypted%20project%20secrets%20with%20SOPS%20and%20age%3A%20replace%20.env%20with%20committed%20vaults%2C%20derived%20contracts%2C%20and%20per-name%20GitHub%20secrets%20without%20a%20master%20key%20in%20CI.%20By%20%40yorzi&amp;url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Freplacing-dotenv-with-sops-and-age" target="_blank" rel="noopener" data-x="reply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg> Discuss on X</a>
+          <a class="pill" href="https://x.com/intent/follow?screen_name=yorzi" target="_blank" rel="noopener" data-x="follow">Follow @yorzi</a>
+        </div>
+      </section>
+
+      <div class="share-row">
+        <span class="label">Share</span>
+        <a class="pill" href="https://x.com/intent/post?text=Encrypted%20project%20secrets%20with%20SOPS%20and%20age%3A%20replace%20.env%20with%20committed%20vaults%2C%20derived%20contracts%2C%20and%20per-name%20GitHub%20secrets%20without%20a%20master%20key%20in%20CI.%20By%20%40yorzi&amp;url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Freplacing-dotenv-with-sops-and-age" target="_blank" rel="noopener" data-share="x"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg> Share on X</a>
+        <a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.wangyaodi.com%2Fblog%2Freplacing-dotenv-with-sops-and-age" target="_blank" rel="noopener" data-share="linkedin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg> Share on LinkedIn</a>
+        <a class="linked" href="/blog/">All posts →</a>
+      </div>
+    </footer>
+    </div><!-- .post-main -->
+    </div><!-- .post-layout -->
+  </div>
+</article>
+</main>
+
+<!-- ─────────────────────────  FOOTER  ───────────────────────── -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="left">
+      <span>© <span id="yr"></span> Andy Wang</span>
+      <span class="muted">/</span>
+      <span>Remote Worldwide · UTC+8</span>
+    </div>
+    <div class="right">
+      <!--email_off--><a href="mailto:wangyaodi@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a><!--/email_off-->
+      <a href="https://x.com/yorzi" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+      <a href="https://github.com/yorzi" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/yorzi/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="/blog/blog.js"></script>
+</body>
+</html>

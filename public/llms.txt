@@ -30,6 +30,7 @@ Key facts:
 
 Every post is written with AI from Andy's own work, says how it was made, and has a Markdown copy at the same address with `.md` added.
 
+- [Encrypted project secrets with SOPS and age](https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age.md): Replace plaintext .env files with committed SOPS and age vaults, one bin/secrets script, and per-name GitHub Actions secrets without a master key in CI. Web page: https://www.wangyaodi.com/blog/replacing-dotenv-with-sops-and-age
 - [AI-native engineering in open source](https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source.md): How I find broken invariants, pivot when a first fix fails, judge AI review suggestions and prove fixes, shown in five merged open-source pull requests. Web page: https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source
 - [When an AI agent waits six hours for approval](https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval.md): How Rails agents release a worker during an approval wait and recheck permissions and changed records. Examples from RubyLLM, ActiveAgent and Lewsnetter. Web page: https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval
 - [Auditing my own site for WCAG 2.2 AA — and what scanners miss](https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa.md): A WCAG 2.2 AA audit of 10 pages and 3 themes. Two color edits fixed 5 failing contrast pairs. See what the source checks cover and what needs manual testing. Web page: https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa
