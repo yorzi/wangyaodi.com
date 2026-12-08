@@ -207,6 +207,248 @@ document.addEventListener('click', async (e) => {
   setTimeout(() => { label.textContent = original; btn.removeAttribute('data-copied'); }, 1800);
 });
 
+/* syntax highlighting + code header/copy bar for .prose pre > code.
+   Runs after reading-time calculation (so labels never change word counts)
+   and before the horizontal-scroll watcher (so tabindex syncs to final width). */
+(function(){
+  const blocks = [...document.querySelectorAll('.prose pre > code')];
+  if (!blocks.length) return;
+
+  const ALIAS = { rb: 'ruby', yml: 'yaml', bash: 'sh', zsh: 'sh', shell: 'sh', js: 'javascript', ts: 'javascript', typescript: 'javascript', py: 'python', plain: 'text', txt: 'text' };
+  const LABEL = { ruby: 'Ruby', yaml: 'YAML', sh: 'Shell', css: 'CSS', javascript: 'JavaScript', python: 'Python', json: 'JSON', sql: 'SQL', text: 'Text' };
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const span = (cls, s) => cls ? `<span class="tok-${cls}">${esc(s)}</span>` : esc(s);
+
+  function renderTemplate(src, openSeq, innerLang) {
+    let out = '', buf = '', i = 0;
+    const flush = () => { if (buf) { out += span('str', buf); buf = ''; } };
+    while (i < src.length) {
+      if (src[i] === '\\' && i + 1 < src.length) { buf += src.slice(i, i + 2); i += 2; continue; }
+      if (src.startsWith(openSeq, i)) {
+        flush();
+        let j = i + openSeq.length, depth = 1, q = null;
+        while (j < src.length && depth > 0) {
+          const ch = src[j];
+          if (q) {
+            if (ch === '\\') { j += 2; continue; }
+            if (ch === q) q = null;
+          } else {
+            if (ch === '"' || ch === "'") q = ch;
+            else if (ch === '{') depth++;
+            else if (ch === '}') depth--;
+          }
+          j++;
+        }
+        out += span('op', openSeq) + highlight(src.slice(i + openSeq.length, j - 1), innerLang) + span('op', '}');
+        i = j;
+        continue;
+      }
+      buf += src[i++];
+    }
+    flush();
+    return out;
+  }
+
+  function renderShDouble(src) {
+    let out = '', buf = '', i = 0;
+    const flush = () => { if (buf) { out += span('str', buf); buf = ''; } };
+    const varRe = /\$(?:\{[^}]+\}|[A-Za-z_]\w*|[@*#?$!0-9-])/y;
+    while (i < src.length) {
+      if (src[i] === '\\' && i + 1 < src.length) { buf += src.slice(i, i + 2); i += 2; continue; }
+      if (src.startsWith('$(', i)) {
+        flush();
+        let j = i + 2, depth = 1;
+        while (j < src.length && depth > 0) {
+          if (src[j] === '(') depth++;
+          else if (src[j] === ')') depth--;
+          j++;
+        }
+        out += span('op', '$(') + highlight(src.slice(i + 2, j - 1), 'sh') + span('op', ')');
+        i = j;
+        continue;
+      }
+      varRe.lastIndex = i;
+      const m = varRe.exec(src);
+      if (m) { flush(); out += span('var', m[0]); i = varRe.lastIndex; continue; }
+      buf += src[i++];
+    }
+    flush();
+    return out;
+  }
+
+  function lex(src, rules) {
+    let out = '', i = 0, prevKind = 'start', prevChar = '';
+    while (i < src.length) {
+      let matched = false;
+      for (const rule of rules) {
+        if (rule.when && !rule.when(prevKind, prevChar, src, i)) continue;
+        rule.re.lastIndex = i;
+        const m = rule.re.exec(src);
+        if (!m) continue;
+        const next = rule.re.lastIndex;
+        if (next <= i) continue;
+        out += rule.render ? rule.render(m) : span(rule.cls, m[0]);
+        const txt = m[0];
+        if (!/^\s+$/.test(txt)) {
+          prevKind = rule.cls || 'plain';
+          prevChar = txt[txt.length - 1];
+        }
+        i = next;
+        matched = true;
+        break;
+      }
+      if (!matched) {
+        const ch = src[i++];
+        out += esc(ch);
+        if (!/\s/.test(ch)) { prevKind = 'plain'; prevChar = ch; }
+      }
+    }
+    return out;
+  }
+
+  const regexOk = (kind, ch) => kind === 'start' || kind === 'kw' || kind === 'op' || /[(\[,{;\n]/.test(ch);
+
+  const RUBY = [
+    { cls: 'cm',  re: /#[^\n]*/y },
+    { cls: 'str', re: /"(?:\\[\s\S]|#\{[^}]*\}|[^"\\])*"/y, render: (m) => renderTemplate(m[0], '#{', 'ruby') },
+    { cls: 'str', re: /'(?:\\[\s\S]|[^'\\])*'/y },
+    { cls: 'str', re: /\/(?:\\.|[^/\\\n])+\/[imxo]*/y, when: regexOk },
+    { cls: 'fn',  re: /\b(def)(\s+)(?:(self)(\.))?([a-zA-Z_]\w*[!?=]?)/y,
+      render: (m) => span('kw', m[1]) + esc(m[2]) + (m[3] ? span('kw', m[3]) + span('op', m[4]) : '') + span('fn', m[5]) },
+    { cls: 'op',  re: /::|=>|->|==|!=|<=|>=|&&|\|\|/y },
+    { cls: 'var', re: /([a-zA-Z_]\w*)(:)(?!:)/y, render: (m) => span('var', m[1]) + span('op', m[2]) },
+    { cls: 'num', re: /:[a-zA-Z_]\w*[!?]?/y },
+    { cls: 'var', re: /(?:@@?|[$])[a-zA-Z_]\w*/y },
+    { cls: 'kw',  re: /\b(?:defined\?|(?:alias|and|attr_accessor|attr_reader|attr_writer|begin|break|case|class|def|do|else|elsif|end|ensure|extend|fail|for|if|in|include|lambda|module|next|not|or|prepend|private|proc|protected|public|raise|redo|require|require_relative|rescue|retry|return|self|super|then|undef|unless|until|when|while|yield)\b(?![?!]))/y, when: (_, ch) => ch !== '.' },
+    { cls: 'num', re: /\b(?:true|false|nil|__FILE__|__LINE__|__dir__)\b/y },
+    { cls: 'ty',  re: /\b[A-Z][A-Za-z0-9_]*\b/y },
+    { cls: 'num', re: /\b\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?\b/y },
+    { cls: 'op',  re: /[<>|&!?:+\-*=%]/y },
+    { cls: null,  re: /\s+|[a-z_]\w*[!?]?/y },
+  ];
+
+  const YAML = [
+    { cls: 'cm',  re: /#[^\n]*/y },
+    { cls: 'ty',  re: /^([ \t]*(?:-\s+)?)([A-Za-z0-9_.-]+)(:)/my, render: (m) => esc(m[1]) + span('ty', m[2]) + span('op', m[3]) },
+    { cls: 'str', re: /ENC\[[^\]]*\]/y },
+    { cls: 'str', re: /"(?:\\.|[^"\\])*"|'(?:''|[^'])*'/y },
+    { cls: 'num', re: /\b(?:true|false|null|~|\d+(?:\.\d+)?)\b/y },
+    { cls: null,  re: /\s+|[^\s#"'`]+/y },
+  ];
+
+  const SH = [
+    { cls: 'cm',  re: /#[^\n]*/y },
+    { cls: 'str', re: /"(?:\\.|[^"\\$]|\$\([^)]*\)|\$(?!\())*"/y, render: (m) => renderShDouble(m[0]) },
+    { cls: 'str', re: /'[^']*'/y },
+    { cls: 'var', re: /\$(?:\{[^}]+\}|[A-Za-z_]\w*|[@*#?$!0-9-])/y },
+    { cls: 'op',  re: /&&|\|\||[|;&<>]/y },
+    { cls: 'kw',  re: /\b(?:case|do|done|elif|else|esac|exec|exit|export|fi|for|function|if|in|local|return|set|then|unset|until|while)\b/y },
+    { cls: 'num', re: /--?[A-Za-z0-9_-]*/y, when: (_, __, s, i) => i === 0 || /[\s[(]/.test(s[i - 1]) },
+    { cls: 'num', re: /\b\d+\b/y },
+    { cls: null,  re: /\s+|[A-Za-z_][\w./-]*/y },
+  ];
+
+  const CSS = [
+    { cls: 'cm',  re: /\/\*[\s\S]*?\*\//y },
+    { cls: 'kw',  re: /@[a-zA-Z-]+/y },
+    { cls: 'str', re: /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/y },
+    { cls: 'var', re: /--[a-zA-Z0-9-]+/y },
+    { cls: 'kw',  re: /::?[a-zA-Z-]+/y },
+    { cls: 'ty',  re: /([a-zA-Z-]+)(\s*)(:)(?=\s)/y, render: (m) => span('ty', m[1]) + esc(m[2]) + span('op', m[3]) },
+    { cls: 'num', re: /#[0-9a-fA-F]{3,8}\b|-?(?:\d+\.?\d*|\.\d+)(?:px|em|rem|%|vh|vw|s|ms|ch|deg|fr)?\b/y },
+    { cls: 'fn',  re: /\.[a-zA-Z_-][a-zA-Z0-9_-]*/y },
+    { cls: 'fn',  re: /[a-zA-Z-]+(?=\()/y },
+    { cls: null,  re: /\s+|[a-zA-Z_][\w-]*/y },
+  ];
+
+  const JS = [
+    { cls: 'cm',  re: /\/\/[^\n]*|\/\*[\s\S]*?\*\//y },
+    { cls: 'str', re: /`(?:\\[\s\S]|[^`\\])*`/y, render: (m) => renderTemplate(m[0], '${', 'javascript') },
+    { cls: 'str', re: /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/y },
+    { cls: 'str', re: /\/(?:\\.|[^/\\\n])+\/[gimsuy]*/y, when: regexOk },
+    { cls: 'fn',  re: /\b(function)(\s+)([a-zA-Z_$][\w$]*)/y, render: (m) => span('kw', m[1]) + esc(m[2]) + span('fn', m[3]) },
+    { cls: 'kw',  re: /\b(?:async|await|break|case|catch|class|const|continue|default|delete|do|else|export|extends|finally|for|from|function|if|import|in|instanceof|let|new|of|return|static|super|switch|this|throw|try|typeof|var|void|while|yield)\b/y },
+    { cls: 'num', re: /\b(?:true|false|null|undefined|NaN|Infinity)\b/y },
+    { cls: 'ty',  re: /\b[A-Z][A-Za-z0-9_]*\b/y },
+    { cls: 'num', re: /\b\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?\b/y },
+    { cls: 'op',  re: /===|!==|=>|==|!=|<=|>=|&&|\|\||[<>|&!?:+\-*=%]/y },
+    { cls: null,  re: /\s+|[a-zA-Z_$][\w$]*/y },
+  ];
+
+  const PYTHON = [
+    { cls: 'cm',  re: /#[^\n]*/y },
+    { cls: 'str', re: /[rRbBfFuU]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/y },
+    { cls: 'fn',  re: /\b(def|class)(\s+)([a-zA-Z_]\w*)/y, render: (m) => span('kw', m[1]) + esc(m[2]) + span(m[1] === 'class' ? 'ty' : 'fn', m[3]) },
+    { cls: 'kw',  re: /\b(?:and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b/y },
+    { cls: 'num', re: /\b(?:True|False|None)\b/y },
+    { cls: 'fn',  re: /\b(?:len|range|dict|list|set|str|int|float|bool|open|print|sorted|enumerate|zip|any|all)\b(?=\()/y },
+    { cls: 'num', re: /\b\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?\b/y },
+    { cls: 'op',  re: /==|!=|<=|>=|[<>+\-*=%]/y },
+    { cls: null,  re: /\s+|[a-zA-Z_]\w*/y },
+  ];
+
+  const JSON_L = [
+    { cls: 'ty',  re: /("(?:\\.|[^"\\])*")(\s*)(:)/y, render: (m) => span('ty', m[1]) + esc(m[2]) + span('op', m[3]) },
+    { cls: 'str', re: /"(?:\\.|[^"\\])*"/y },
+    { cls: 'num', re: /\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/y },
+    { cls: null,  re: /\s+/y },
+  ];
+
+  const SQL = [
+    { cls: 'cm',  re: /--[^\n]*|\/\*[\s\S]*?\*\//y },
+    { cls: 'str', re: /'(?:''|[^'])*'/y },
+    { cls: 'kw',  re: /\b(?:SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|INDEX|JOIN|LEFT|RIGHT|INNER|OUTER|ON|AND|OR|NOT|NULL|IS|IN|EXISTS|AS|ORDER|BY|GROUP|HAVING|LIMIT|OFFSET|BEGIN|COMMIT|ROLLBACK|RETURNING|CONFLICT|DO|NOTHING|FOR|KEY|PRIMARY|UNIQUE|REFERENCES|DEFAULT|CASE|WHEN|THEN|ELSE|END)\b/iy },
+    { cls: 'num', re: /\b\d+(?:\.\d+)?\b/y },
+    { cls: null,  re: /\s+|[a-zA-Z_]\w*/y },
+  ];
+
+  const GRAMMARS = { ruby: RUBY, yaml: YAML, sh: SH, css: CSS, javascript: JS, python: PYTHON, json: JSON_L, sql: SQL };
+
+  function highlight(src, lang) {
+    const rules = GRAMMARS[lang];
+    return rules ? lex(src, rules) : esc(src);
+  }
+
+  blocks.forEach((code) => {
+    const pre = code.parentElement;
+    if (!pre || pre.parentElement.classList.contains('code-block')) return;
+    const rawLang = (pre.dataset.lang || 'ruby').toLowerCase().trim();
+    const lang = ALIAS[rawLang] || rawLang;
+    const label = LABEL[lang] || rawLang.toUpperCase();
+    const raw = code.textContent;
+
+    if (lang !== 'text') code.innerHTML = highlight(raw, lang);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'code-block';
+    const head = document.createElement('div');
+    head.className = 'code-head';
+    const tag = document.createElement('span');
+    tag.className = 'code-lang';
+    tag.textContent = label;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', `Copy ${label} code`);
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(raw.replace(/\n$/, ''));
+        btn.textContent = 'Copied';
+        btn.setAttribute('data-copied', '');
+        announce(`Copied ${label} code`);
+      } catch (err) {
+        btn.textContent = 'Copy failed';
+        announce('Copy failed');
+      }
+      setTimeout(() => { btn.textContent = 'Copy'; btn.removeAttribute('data-copied'); }, 1800);
+    });
+    head.append(tag, btn);
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.append(head, pre);
+  });
+})();
+
 /* keyboard access to boxes that scroll sideways (WCAG 2.1.1): a figure,
    code sample or table wider than its column takes focus, so arrow keys
    scroll it; it gives focus back up once it fits again */
