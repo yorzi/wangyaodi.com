@@ -282,8 +282,8 @@ def content_changes():
         lines = [l for l in chunk.splitlines() if l.strip()]
         date, *parents = lines[0].split()
         files = lines[1:]
-        top = [f for f in files if f.count("/") == 1 and f.endswith(".html")]
-        if not parents or len(top) >= 4:
+        html_changed = [f for f in files if f.endswith(".html")]
+        if not parents or len(html_changed) >= 4:
             continue
         for f in files:
             last.setdefault(f, datetime.date.fromisoformat(date))
