@@ -325,29 +325,67 @@ h2.display{
 }
 h2.display em{ font-family:var(--f-serif); font-style:italic; font-weight:400; font-size:1.1em; letter-spacing:-0.01em; color:var(--ink); }
 
-/* ─────────────────────────  IMAGE BANDS  ───────────────────────── */
-.has-bg{ isolation:isolate; overflow:hidden; --wash:var(--bg); --bg-pos:center; }
-.has-bg::before,
-.has-bg::after{ content:""; position:absolute; inset:0; pointer-events:none; }
-.has-bg::before{
-  z-index:-2; bottom:auto; height:min(100%, 880px);
-  background:var(--bg-img) var(--bg-pos)/cover no-repeat; filter:grayscale(1) contrast(1.05);
-  -webkit-mask-image:linear-gradient(to bottom, #000 70%, transparent);
-  mask-image:linear-gradient(to bottom, #000 70%, transparent);
+/* ─────────────────────────  SECTION BANDS & IMAGES  ───────────────────────── */
+:root{
+  --band-hero:#1c2c3d; --band-hero-link:#b5d9ff;
+  --band-slate:#e6edf2; --band-paper:#f6f1e7; --band-sage:#e0e9e2;
 }
-.has-bg::after{
-  z-index:-1;
-  background:linear-gradient(100deg,
-    var(--wash) 0%,
-    color-mix(in oklab, var(--wash) 92%, transparent) 44%,
-    color-mix(in oklab, var(--wash) 56%, transparent) 100%);
+html[data-theme="ink"]{
+  --band-hero:#101923; --band-hero-link:var(--accent);
+  --band-slate:#18212c; --band-paper:#211e1a; --band-sage:#192921;
 }
-html[data-theme="ink"] .has-bg::before,
-html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65) contrast(1.1); }
+html[data-theme="terminal"]{
+  --band-hero:#0a1d18; --band-hero-link:var(--accent);
+  --band-slate:#112d25; --band-paper:#101f17; --band-sage:#1b3227;
+}
+html[data-theme="ink"] :is(#proof,#roles,#faq,#contact){ --ink-mute:#aaa599; }
+html[data-theme="terminal"] :is(#proof,#roles,#faq,#contact){ --ink-mute:#a0bdac; }
+
+#top-hero{
+  --ink:#f6f8fa; --ink-soft:#dee7ed; --ink-mute:#c1d0da; --rule:rgb(221 234 244 / 28%);
+  --accent:var(--band-hero-link); --accent-ink:var(--band-hero);
+  padding-top: clamp(40px, 5.2vw, 68px); padding-bottom: clamp(32px, 4.5vw, 52px);
+  background-color:var(--band-hero);
+  background-image:linear-gradient(100deg, var(--band-hero) 5%, color-mix(in srgb, var(--band-hero) 93%, transparent) 46%, color-mix(in srgb, var(--band-hero) 70%, transparent)),
+    url('/assets/bg/hire-me.jpg');
+  background-position:center, center 50%; background-size:cover;
+  color:var(--ink);
+}
+#top-hero h1.display em{ color:var(--ink); }
+#top-hero .btn{ background:#f6f8fa; color:var(--band-hero); border-color:#f6f8fa; }
+#top-hero .btn.ghost{ background:transparent; color:#f6f8fa; border-color:rgb(221 234 244 / 52%); }
+#top-hero .btn.ghost:hover{ background:#f6f8fa; color:var(--band-hero); border-color:#f6f8fa; }
+#top-hero .btn[data-copied],
+#top-hero .btn[data-copied]:hover{ background:transparent; color:var(--accent); border-color:var(--accent); }
+
+#proof{
+  --grid-line:color-mix(in srgb, var(--ink) 5%, transparent);
+  background-color:var(--band-slate);
+  background-image:linear-gradient(100deg, var(--band-slate) 8%, transparent 95%),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px);
+  background-size:auto, 48px 48px, 48px 48px;
+}
+#roles{ background:var(--band-paper); }
+#faq{ background:var(--band-sage); }
+#contact{ background:var(--band-paper); isolation:isolate; }
+#contact::before{
+  content:""; position:absolute; inset:0 0 auto auto; z-index:-1; pointer-events:none;
+  width:min(76%, 1040px); height:min(100%, 340px);
+  background:linear-gradient(to bottom, transparent 35%, var(--band-paper)),
+    linear-gradient(100deg, var(--band-paper) 8%, color-mix(in srgb, var(--band-paper) 90%, transparent) 55%, color-mix(in srgb, var(--band-paper) 74%, transparent)),
+    url('/assets/bg/sea.jpg') center 60%/cover no-repeat;
+}
 @media (max-width:720px){
-  .has-bg::after{ background:color-mix(in oklab, var(--wash) 86%, transparent); }
+  #top-hero{
+    background-image:linear-gradient(115deg, color-mix(in srgb, var(--band-hero) 98%, transparent), color-mix(in srgb, var(--band-hero) 86%, transparent)),
+      url('/assets/bg/hire-me.jpg');
+  }
+  #contact::before{ width:100%; height:220px; opacity:.55; }
 }
-#top-hero.has-bg{ --bg-img:url('/assets/bg/hire-me.jpg'); --bg-pos:center 50%; }
+@media (forced-colors:active){
+  #top-hero, #proof, #contact::before{ background-image:none; }
+}
 
 /* ─────────────────────────  BUTTONS  ───────────────────────── */
 .btn{
@@ -368,7 +406,6 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
 .btn-row{ display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
 
 /* ─────────────────────────  HERO  ───────────────────────── */
-#top-hero{ padding-top: clamp(36px, 5vw, 60px); padding-bottom: clamp(32px, 4.5vw, 52px); }
 #top-hero .section-label{ margin-bottom:16px; }
 h1.display{
   font-family:var(--f-display); font-weight:700;
@@ -464,7 +501,6 @@ h1.display em{ font-family:var(--f-serif); font-style:italic; font-weight:400; f
 /* closing CTA */
 .cta{
   border-top:1px solid var(--rule);
-  background:color-mix(in oklab, var(--card) 55%, var(--bg));
 }
 .cta-grid{ display:grid; grid-template-columns:1fr; gap:28px 56px; align-items:center; }
 @media (min-width:960px){ .cta-grid{ grid-template-columns: 1.15fr 0.85fr; } }
@@ -562,12 +598,12 @@ h1.display em{ font-family:var(--f-serif); font-style:italic; font-weight:400; f
 
 <main id="main">
 <!-- ─────────────────────────  HERO  ───────────────────────── -->
-<section id="top-hero" class="has-bg">
+<section id="top-hero">
   <div class="wrap">
     <p class="section-label">Hire me · Remote Worldwide</p>
     <h1 class="display reveal">Looking for a senior Rails &amp; AI <em>engineer</em>?</h1>
     <p class="lede reveal">Open to a full-time remote role or long-term direct contract building Rails products and production AI workflows.</p>
-    <p class="prose reveal">Based in UTC+8 with agreed US and European overlap. Every claim below links to public code merged by upstream maintainers or live products I shipped.</p>
+    <p class="prose reveal">Based in UTC+8 with agreed US and European overlap. Every claim below links to public code merged by upstream maintainers or production systems I've built.</p>
 
     <div class="btn-row reveal">
       <!--email_off--><a href="mailto:wangyaodi@gmail.com?subject=Role%20enquiry" class="btn">Email about a role <span class="arr">↗</span></a><!--/email_off-->
