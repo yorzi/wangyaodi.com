@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andy Wang — Senior Rails &amp; AI Product Engineer</title>
-<meta name="description" content="Andy Wang builds Ruby on Rails apps and production AI workflows. Explore his merged open-source fixes, remote roles and Rails maintenance services.">
+<meta name="description" content="Senior Ruby on Rails and AI product engineer working remotely from UTC+8. Rails since 2008, production AI workflows, and 278 merged upstream OSS pull requests.">
 <meta name="author" content="Andy Wang">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="Y_fyCuk6GcZ7ZDrghQkBE5wtPFE6z4h866jzff-Z4N4">
@@ -18,20 +18,20 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://www.wangyaodi.com/">
 <meta property="og:title" content="Andy Wang — Senior Rails &amp; AI Product Engineer">
-<meta property="og:description" content="Andy Wang builds Ruby on Rails apps and production AI workflows. Explore his merged open-source fixes, remote roles and Rails maintenance services.">
+<meta property="og:description" content="Senior Ruby on Rails and AI product engineer working remotely from UTC+8. Rails since 2008, production AI workflows, and 278 merged upstream OSS pull requests.">
 <meta property="og:image" content="https://www.wangyaodi.com/assets/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Andy Wang, senior Rails and AI product engineer: I build Rails and AI apps that keep working, for everyone who uses them.">
+<meta property="og:image:alt" content="Andy Wang, senior Rails and AI product engineer building production Rails and AI products.">
 <meta property="profile:first_name" content="Andy">
 <meta property="profile:last_name" content="Wang">
 <meta property="profile:username" content="yorzi">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Andy Wang — Senior Rails &amp; AI Product Engineer">
-<meta name="twitter:description" content="Andy Wang builds Ruby on Rails apps and production AI workflows. Explore his merged open-source fixes, remote roles and Rails maintenance services.">
+<meta name="twitter:description" content="Senior Ruby on Rails and AI product engineer working remotely from UTC+8. Rails since 2008, production AI workflows, and 278 merged upstream OSS pull requests.">
 <meta name="twitter:image" content="https://www.wangyaodi.com/assets/og/home.jpg">
-<meta name="twitter:image:alt" content="Andy Wang, senior Rails and AI product engineer: I build Rails and AI apps that keep working, for everyone who uses them.">
+<meta name="twitter:image:alt" content="Andy Wang, senior Rails and AI product engineer building production Rails and AI products.">
 
 <script type="application/ld+json">
 {
@@ -54,7 +54,7 @@
       "url": "https://www.wangyaodi.com/",
       "image": "https://www.wangyaodi.com/assets/andy.jpeg",
       "jobTitle": "Senior Rails & AI Product Engineer",
-      "description": "Senior Ruby on Rails and AI product engineer building web applications since 2005, on Rails since 2008, remote with US and European teams since 2011. Open to senior roles, AI & codebase audits (architecture, reliability and production hardening), and ongoing Rails maintenance, with accessibility reviews included or standalone.",
+      "description": "Senior Ruby on Rails and AI product engineer building web applications since 2005, on Rails since 2008, remote with US and European teams since 2011. Open to senior and staff remote engineering roles, plus limited scoped AI codebase audits and Rails maintenance.",
       "knowsLanguage": ["en", "zh"],
       "email": "mailto:wangyaodi@gmail.com",
       "sameAs": [
@@ -66,47 +66,21 @@
         "Ruby on Rails",
         "Ruby",
         "Production AI workflows",
-        "LLM integration",
         "RubyLLM",
         "ActiveAgent",
         "Model Context Protocol (MCP)",
-        "Agentic workflows",
-        "Structured outputs",
-        "LLM evaluation",
-        "Production AI reliability",
-        "Codebase audits",
+        "Background job reliability",
         "PostgreSQL",
         "Hotwire",
         "React",
-        "Rails maintenance",
-        "Software maintenance",
-        "Web accessibility",
-        "WCAG 2.2"
+        "TypeScript",
+        "Codebase audits",
+        "Rails maintenance"
       ],
       "alumniOf": {
         "@type": "CollegeOrUniversity",
         "name": "Beijing Technology and Business University"
-      },
-      "makesOffer": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@id": "https://www.wangyaodi.com/ai-audits#service"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@id": "https://www.wangyaodi.com/rails-maintenance#service"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@id": "https://www.wangyaodi.com/accessibility#service"
-          }
-        }
-      ]
+      }
     },
     {
       "@type": "ProfilePage",
@@ -320,7 +294,6 @@ html[data-theme="terminal"] .theme-btn .icon-term { display:inline-block; }
   }
   .nav-links::-webkit-scrollbar{ display:none; }
   .nav-links a{ white-space:nowrap; padding:4px 0; }
-  /* auto margins centre the links when they fit and keep the first one reachable when they scroll */
   .nav-links a:first-child{ margin-left:auto; }
   .nav-links a:last-child{ margin-right:auto; }
   section{ scroll-margin-top:48px; }
@@ -330,11 +303,11 @@ html[data-theme="terminal"] .theme-btn .icon-term { display:inline-block; }
 }
 
 /* ─────────────────────────  SECTION SCAFFOLD  ───────────────────────── */
-section{ padding: clamp(64px, 9vw, 120px) 0; position:relative; }
+section{ padding: clamp(56px, 7.5vw, 96px) 0; position:relative; }
 .section-label{
   font-family:var(--f-mono); font-size:11.5px; color:var(--ink-mute);
   text-transform:uppercase; letter-spacing:.14em;
-  display:flex; align-items:center; gap:14px; margin:0 0 28px;
+  display:flex; align-items:center; gap:14px; margin:0 0 22px;
 }
 .section-label::before{
   content:""; width:28px; height:1px; background:var(--ink-mute);
@@ -342,24 +315,21 @@ section{ padding: clamp(64px, 9vw, 120px) 0; position:relative; }
 h2.display{
   font-family:var(--f-display);
   font-weight:700;
-  font-size: clamp(28px, 3.4vw, 44px);
+  font-size: clamp(26px, 3.2vw, 40px);
   line-height:1.1;
   letter-spacing:-0.035em;
-  margin:0 0 20px;
+  margin:0 0 18px;
   max-width:34ch;
   text-wrap:balance;
 }
 h2.display em{ font-family:var(--f-serif); font-style:italic; font-weight:400; font-size:1.1em; letter-spacing:-0.01em; color:var(--ink); }
 
 /* ─────────────────────────  IMAGE BANDS  ───────────────────────── */
-/* A grayscale photo from assets/bg (credits in assets/bg/CREDITS.md) under a
-   wash of the theme's own colour, strongest on the left where the text sits.
-   Dark themes dim the photo instead of inverting it. */
 .has-bg{ isolation:isolate; overflow:hidden; --wash:var(--bg); --bg-pos:center; }
 .has-bg::before,
 .has-bg::after{ content:""; position:absolute; inset:0; pointer-events:none; }
 .has-bg::before{
-  z-index:-2; bottom:auto; height:min(100%, 880px); /* tall sections keep the photo at the top */
+  z-index:-2; bottom:auto; height:min(100%, 880px);
   background:var(--bg-img) var(--bg-pos)/cover no-repeat; filter:grayscale(1) contrast(1.05);
   -webkit-mask-image:linear-gradient(to bottom, #000 70%, transparent);
   mask-image:linear-gradient(to bottom, #000 70%, transparent);
@@ -378,7 +348,6 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
   .has-bg::after{ background:color-mix(in oklab, var(--wash) 86%, transparent); }
 }
 .hero.has-bg{ --bg-img:url('/assets/bg/desk.jpg'); --bg-pos:center 40%; }
-/* the hero carries the most text, so its wash stays solid further across */
 .hero.has-bg::after{
   background:linear-gradient(100deg,
     var(--wash) 0%,
@@ -386,9 +355,7 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
     color-mix(in oklab, var(--wash) 62%, transparent) 100%);
 }
 @media (max-width:720px){ .hero.has-bg::after{ background:color-mix(in oklab, var(--wash) 88%, transparent); } }
-#services.has-bg{ --bg-img:url('/assets/bg/shavings.jpg'); --wash:var(--bg-soft); }
 #contact.has-bg{ --bg-img:url('/assets/bg/sea.jpg'); --bg-pos:center 60%; }
-/* the contact text sits on the right, so the wash runs the other way */
 #contact.has-bg::after{
   background:linear-gradient(100deg,
     color-mix(in oklab, var(--wash) 50%, transparent) 0%,
@@ -398,7 +365,7 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
 @media (max-width:720px){ #contact.has-bg::after{ background:color-mix(in oklab, var(--wash) 88%, transparent); } }
 
 /* ─────────────────────────  HERO  ───────────────────────── */
-.hero{ padding-top: clamp(36px, 5vw, 72px); padding-bottom: clamp(28px, 4vw, 52px); background:var(--bg); }
+.hero{ padding-top: clamp(36px, 5vw, 68px); padding-bottom: clamp(28px, 4vw, 48px); background:var(--bg); }
 .hero-hello{
   font-family:var(--f-display); font-weight:500;
   font-size: clamp(18px, 1.8vw, 24px); letter-spacing:-0.015em;
@@ -407,19 +374,19 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
 .hero-grid{
   display:grid;
   grid-template-columns: 1fr;
-  gap: clamp(36px, 6vw, 80px);
+  gap: clamp(32px, 5vw, 72px);
   align-items:start;
 }
 @media (min-width: 960px){
   .hero-grid{ grid-template-columns: 1.8fr .8fr; }
-  .portrait{ margin: 6px 0 0 auto; max-width:270px; padding:12px; gap:10px; }
+  .portrait{ margin: 6px 0 0 auto; max-width:260px; padding:12px; gap:10px; }
 }
 
 h1.hero-headline{
   font-family:var(--f-display);
   font-weight:700;
-  font-size: clamp(34px, 4.6vw, 60px);
-  line-height: 1.04;
+  font-size: clamp(34px, 4.5vw, 58px);
+  line-height: 1.05;
   letter-spacing:-0.04em;
   margin: 0 0 16px;
   text-wrap:balance;
@@ -435,9 +402,9 @@ h1.hero-headline em{
 h1.hero-headline .accent{ color:var(--accent); }
 
 .hero-sub{
-  font-size: clamp(15px, 1.2vw, 17px);
+  font-size: clamp(15.5px, 1.2vw, 17.5px);
   color:var(--ink-soft);
-  max-width:54ch;
+  max-width:56ch;
   line-height:1.65;
   margin:0 0 24px;
 }
@@ -445,7 +412,6 @@ h1.hero-headline .accent{ color:var(--accent); }
 
 .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
 @media (max-width:720px){
-  /* small screens: "Hire me" full width, the two secondary buttons side by side under it */
   .hero .hero-cta{ display:grid; grid-template-columns:1fr 1fr; max-width:440px; }
   .hero .hero-cta .btn{ justify-content:center; white-space:nowrap; padding-left:14px; padding-right:14px; }
   .hero .hero-cta .btn:first-child{ grid-column:1 / -1; }
@@ -472,10 +438,10 @@ h1.hero-headline .accent{ color:var(--accent); }
   background:var(--card);
   box-shadow: var(--shadow-md);
   padding:28px 16px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;
   width:100%;
-  max-width:340px;
-  aspect-ratio: 8/11; /* keeps the card the height it had with the old 4:5 photo */
+  max-width:320px;
+  aspect-ratio: 8/11;
   margin:0 auto;
 }
 .portrait .photo{
@@ -508,6 +474,7 @@ h1.hero-headline .accent{ color:var(--accent); }
   padding:14px 0;
   border-right:1px solid var(--rule);
   padding-left: 0;
+  display:block;
 }
 .hero-stats .cell:last-child{ border-right:0; }
 .hero-stats .cell:not(:first-child){ padding-left: clamp(16px, 2vw, 28px); }
@@ -517,6 +484,7 @@ h1.hero-headline .accent{ color:var(--accent); }
   letter-spacing:-0.02em; line-height:1;
   margin-bottom:6px;
 }
+.hero-stats a.cell:hover .num{ color:var(--accent); }
 .hero-stats .lbl{
   font-family:var(--f-mono); font-size:11.5px;
   color:var(--ink-mute); letter-spacing:.04em;
@@ -532,32 +500,52 @@ h1.hero-headline .accent{ color:var(--accent); }
   .hero-stats .cell:nth-child(even){ padding-left: 16px !important; }
 }
 
-/* ─────────────────────────  WORK  ───────────────────────── */
+/* ─────────────────────────  WORK & PRODUCTS  ───────────────────────── */
 #work{ border-top:1px solid var(--rule); }
-.work-list{ border-top:1px solid var(--rule); margin-top:40px; }
+.work-list{ border-top:1px solid var(--rule); margin-top:32px; }
 .work-row{
-  display:grid; grid-template-columns:1fr; gap:14px 48px;
-  padding:30px 0; border-bottom:1px solid var(--rule);
+  display:grid; grid-template-columns:1fr; gap:12px 48px;
+  padding:26px 0; border-bottom:1px solid var(--rule);
 }
 @media (min-width: 860px){ .work-row{ grid-template-columns: minmax(240px, 1fr) 1.9fr; } }
-.work-row h3{ font-family:var(--f-display); font-weight:700; font-size:21px; letter-spacing:-0.025em; line-height:1.2; margin:0 0 10px; }
+.work-row h3{ font-family:var(--f-display); font-weight:700; font-size:20px; letter-spacing:-0.025em; line-height:1.2; margin:0 0 8px; }
 .work-row .who{ font-size:14.5px; color:var(--ink-soft); margin:0 0 4px; }
 .work-row .tags{ font-family:var(--f-mono); font-size:12px; color:var(--ink-mute); letter-spacing:.02em; margin:0; }
-.work-row .story{ font-size: clamp(15.5px, 1.25vw, 17.5px); line-height:1.75; color:var(--ink-soft); margin:0; max-width:64ch; }
+.work-row .story{ font-size: clamp(15px, 1.2vw, 17px); line-height:1.7; color:var(--ink-soft); margin:0; max-width:64ch; }
 
-/* ─────────────────────────  BACKGROUND  ───────────────────────── */
-#background{ border-top:1px solid var(--rule); }
-.bg-grid{ display:grid; grid-template-columns:1fr; gap:8px 64px; align-items:start; }
-@media (min-width: 960px){
-  .bg-grid{ grid-template-columns: 1fr 1.15fr; }
-  .bg-grid h2.display{ position:sticky; top:110px; max-width:18ch; }
+.sub-label{
+  font-family:var(--f-mono); font-size:11.5px; color:var(--ink-mute);
+  text-transform:uppercase; letter-spacing:.12em;
+  margin:36px 0 16px;
 }
-.bg-prose p{ font-size: clamp(15.5px, 1.25vw, 17.5px); line-height:1.75; color:var(--ink-soft); margin:0 0 18px; max-width:62ch; }
-.bg-prose p:last-child{ margin-bottom:0; }
-.bg-prose strong{ color:var(--ink); font-weight:500; }
+.solo-grid{ display:grid; grid-template-columns:1fr; gap:16px; }
+@media (min-width: 820px){ .solo-grid{ grid-template-columns: repeat(3, 1fr); } }
+.solo-card{
+  border:1px solid var(--rule); border-radius:6px; background:var(--card);
+  box-shadow:var(--shadow-sm); padding:20px 22px;
+  display:flex; flex-direction:column; gap:8px;
+  transition: box-shadow .2s, transform .2s, border-color .2s;
+}
+.solo-card:hover{ box-shadow:var(--shadow-md); transform:translateY(-2px); border-color:color-mix(in oklab, var(--accent) 40%, var(--rule)); }
+.solo-card .head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.solo-card h3{ font-family:var(--f-display); font-weight:700; font-size:18px; letter-spacing:-0.02em; margin:0; }
+.solo-card .arr{ color:var(--ink-mute); transition:transform .2s, color .2s; }
+.solo-card:hover .arr{ color:var(--accent); transform:translate(2px,-2px); }
+.solo-card .host{ font-family:var(--f-mono); font-size:11.5px; color:var(--accent); }
+.solo-card p{ font-size:14.5px; color:var(--ink-soft); line-height:1.55; margin:0; }
+
+.career-strip{
+  margin-top:34px; padding-top:26px; border-top:1px solid var(--rule);
+  display:grid; grid-template-columns:1fr; gap:18px 48px; align-items:start;
+}
+@media (min-width: 900px){ .career-strip{ grid-template-columns: 1.25fr 1fr; } }
+.career-strip p{ font-size:15px; line-height:1.68; color:var(--ink-soft); margin:0 0 12px; }
+.career-strip p:last-child{ margin-bottom:0; }
+.career-strip strong{ color:var(--ink); font-weight:500; }
+.stack-line{ font-family:var(--f-mono); font-size:12.5px !important; line-height:1.7 !important; color:var(--ink-mute) !important; }
 .oss-signal{
-  margin-top:24px !important;
-  padding:14px 18px;
+  margin:0 !important;
+  padding:16px 20px;
   border:1px solid var(--rule);
   border-left:2px solid var(--accent);
   border-radius:0 6px 6px 0;
@@ -567,132 +555,68 @@ h1.hero-headline .accent{ color:var(--accent); }
   color:var(--ink-soft);
 }
 
-/* ─────────────────────────  SKILLS  ───────────────────────── */
-/* The core areas sit on one time axis, so a bar's length is the real years in use
-   (--from = start year, --now = today, set by the "stack: today on the axis" script).
-   The rest of the toolkit follows as plain tag groups. */
-#skills{ border-top:1px solid var(--rule); }
-.stack-years{ --y0:2005; --now:2027; margin-top: clamp(28px, 4vw, 44px); }
-.stack-row{
-  display:grid; grid-template-columns:1fr; gap:12px;
-  padding:22px 0; border-top:1px solid var(--rule);
-}
-.stack-row:last-child{ border-bottom:1px solid var(--rule); }
-@media (min-width: 860px){
-  .stack-row{ grid-template-columns: 260px 1fr; column-gap:48px; align-items:start; }
-}
-.stack-row.axis{ padding:0 0 10px; border-top:0; }
-@media (max-width: 859px){ .stack-row.axis > span:first-child{ display:none; } }
-.stack-axis{
-  position:relative; height:16px;
-  font-family:var(--f-mono); font-size:11px; color:var(--ink-mute); letter-spacing:.04em;
-}
-.stack-axis span{
-  position:absolute; top:0; transform:translateX(-50%);
-  left:calc((var(--y) - var(--y0)) / (var(--now) - var(--y0)) * 100%);
-}
-.stack-axis span:first-child{ transform:none; }
-.stack-axis span:last-child{ left:auto; right:0; transform:none; color:var(--accent); }
-.stack-head h3{
-  font-family:var(--f-display); font-weight:700; font-size:clamp(19px, 1.8vw, 22px);
-  letter-spacing:-0.025em; line-height:1.2; margin:0 0 6px;
-}
-.stack-meta{
-  font-family:var(--f-mono); font-size:12px; color:var(--ink-mute);
-  letter-spacing:.04em; margin:0;
-  display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px;
-}
-.stack-meta strong{ color:var(--ink); font-weight:500; }
-.stack-meta .focus{ color:var(--accent); display:inline-flex; align-items:center; gap:7px; }
-.stack-meta .focus::before{ content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
-.stack-body{ display:flex; flex-direction:column; gap:14px; min-width:0; }
-@media (min-width: 860px){ .stack-body{ padding-top:6px; } }
-.stack-track{ position:relative; height:8px; }
-.stack-track::before{ content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:var(--rule); }
-.stack-span{
-  position:absolute; top:0; bottom:0; right:0; border-radius:999px; background:var(--accent);
-  left:calc((var(--from) - var(--y0)) / (var(--now) - var(--y0)) * 100%);
-  transform-origin:left; transform:scaleX(0); transition: transform 1.1s cubic-bezier(.2,.7,.2,1) .15s;
-}
-.stack-years.in .stack-span{ transform:none; }
-@media (prefers-reduced-motion: reduce){ .stack-span{ transition:none; } }
-.chips{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
-.chips li{
-  font-family:var(--f-mono); font-size:12px; line-height:1.3; color:var(--ink-soft);
-  background:var(--card); border:1px solid var(--rule); border-radius:999px; padding:4px 10px;
-}
-.chips li.key{ color:var(--ink); border-color:color-mix(in oklab, var(--accent) 45%, var(--rule)); }
-.stack-more-label{
-  font-family:var(--f-mono); font-size:11.5px; color:var(--ink-mute);
-  text-transform:uppercase; letter-spacing:.14em; margin: clamp(40px, 5vw, 56px) 0 0;
-}
-.stack-more{ display:grid; grid-template-columns:1fr; gap:0 40px; }
-@media (min-width: 860px){ .stack-more{ grid-template-columns: repeat(3, 1fr); } }
-.stack-group{ padding:20px 0 4px; border-top:1px solid var(--rule); margin-top:16px; }
-.stack-group .stack-head{ margin-bottom:14px; }
-.stack-group h3{ font-size:18px; }
-
-/* ─────────────────────────  SERVICES  ───────────────────────── */
-/* a tinted band so the services read as the place to act, apart from the card grids around them */
-#services{ border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); background:var(--bg-soft); }
-.svc-sub{ font-size: clamp(15px, 1.2vw, 17px); color:var(--ink-soft); max-width:72ch; text-wrap:pretty; margin:0 0 32px; }
-.svc-grid{ display:grid; grid-template-columns:1fr; gap:20px; }
-@media (min-width: 860px){ .svc-grid{ grid-template-columns: repeat(2, 1fr); } }
-.svc-card{
+/* ─────────────────────────  WRITING & OSS  ───────────────────────── */
+#writing{ border-top:1px solid var(--rule); }
+.oss-bar{
+  display:flex; flex-wrap:wrap; gap:8px 20px; align-items:baseline;
+  padding:14px 18px; margin-top:20px;
   border:1px solid var(--rule); border-radius:6px; background:var(--card);
-  box-shadow:var(--shadow-sm); padding:28px 26px 26px;
-  display:flex; flex-direction:column; gap:12px;
-  transition: box-shadow .2s, transform .2s, border-color .2s;
+  font-family:var(--f-mono); font-size:12.5px; color:var(--ink-soft);
 }
-.svc-card:hover{ box-shadow:var(--shadow-md); transform:translateY(-2px); border-color:color-mix(in oklab, var(--accent) 35%, var(--rule)); }
-.svc-card .for{ font-family:var(--f-mono); font-size:12px; color:var(--accent); letter-spacing:.04em; }
-.svc-card h3{ font-family:var(--f-display); font-weight:700; font-size:24px; letter-spacing:-0.025em; line-height:1.15; margin:0; }
-.svc-card p{ font-size:15px; color:var(--ink-soft); margin:0; }
-.svc-card ul{ list-style:none; margin:4px 0 0; padding:0; }
-.svc-card li{
-  font-size:14.5px; color:var(--ink-soft); line-height:1.5;
-  padding:8px 0 8px 18px; position:relative;
-  border-top:1px dashed color-mix(in oklab, var(--rule) 80%, transparent);
+.oss-bar strong{ color:var(--ink); font-weight:500; }
+.oss-bar .oss-bar-more{ margin-left:auto; }
+.post-list{ list-style:none; margin: clamp(24px, 3vw, 34px) 0 0; padding:0; border-top:1px solid var(--rule); }
+.post-list li{ border-bottom:1px solid var(--rule); }
+.post-item{ display:grid; grid-template-columns:1fr; gap:6px; padding:22px 0; }
+@media (min-width:760px){
+  .post-item{ grid-template-columns: 140px 1fr auto; gap:0 36px; align-items:baseline; }
 }
-.svc-card li::before{ content:""; position:absolute; left:0; top:1.2em; width:7px; height:1px; background:var(--accent); }
-.svc-card .go{ margin-top:auto; padding-top:14px; }
-.svc-foot{
-  margin-top:26px; padding-top:20px; border-top:1px solid var(--rule);
-  display:flex; flex-wrap:wrap; gap:10px 28px; justify-content:space-between; align-items:baseline;
+.post-item time{ font-family:var(--f-mono); font-size:12px; color:var(--ink-mute); letter-spacing:.03em; }
+.post-item .title{
+  font-family:var(--f-display); font-weight:700;
+  font-size: clamp(18.5px, 1.7vw, 21px); line-height:1.25; letter-spacing:-0.02em;
+  transition: color .2s;
 }
-.svc-foot p{ margin:0; font-size:13px; }
+.post-item .dek{ font-size:15px; color:var(--ink-soft); line-height:1.6; margin:6px 0 0; max-width:64ch; }
+.post-item .arr{ color:var(--ink-mute); transition: transform .2s, color .2s; }
+.post-item:hover .title{ color:var(--accent); }
+.post-item:hover .arr{ color:var(--accent); transform: translateX(3px); }
+@media (max-width:759px){ .post-item .arr{ display:none; } }
 
 /* ─────────────────────────  TESTIMONIALS  ───────────────────────── */
 #words{ border-top:1px solid var(--rule); }
 .quotes{
-  display:grid; gap:24px;
+  display:grid; gap:20px;
   grid-template-columns: 1fr;
 }
 @media (min-width: 900px){
   .quotes{ grid-template-columns: 1fr 1fr; }
+  .quote.featured{ grid-column: 1 / -1; }
 }
 .quote{
   border:1px solid var(--rule);
   background:var(--card);
   border-radius:6px;
   box-shadow: var(--shadow-sm);
-  padding: clamp(24px, 3vw, 36px);
-  display:flex; flex-direction:column; gap:18px;
+  padding: clamp(22px, 2.8vw, 32px);
+  display:flex; flex-direction:column; gap:16px;
   position:relative;
 }
+.quote.featured{ border-left:2px solid var(--accent); }
 .quote .mark{
   font-family:var(--f-serif); font-style:italic;
-  font-size:64px; line-height:.6; color:var(--accent);
-  height:18px;
+  font-size:56px; line-height:.6; color:var(--accent);
+  height:16px;
 }
 .quote blockquote{
-  margin:0; font-size: clamp(15px, 1.2vw, 17px);
-  line-height:1.6; color:var(--ink);
+  margin:0; font-size: clamp(15px, 1.15vw, 16.5px);
+  line-height:1.62; color:var(--ink);
   text-wrap:pretty;
 }
+.quote.featured blockquote{ max-width:74ch; }
 .quote blockquote p{ margin:0; }
-.quote blockquote p + p{ margin-top:0.9em; }
-.quote .by{ display:flex; align-items:center; gap:12px; margin-top:auto; padding-top: 8px; border-top:1px solid var(--rule);}
+.quote blockquote p + p{ margin-top:0.85em; }
+.quote .by{ display:flex; align-items:center; gap:12px; margin-top:auto; padding-top: 10px; border-top:1px solid var(--rule);}
 .avatar{
   width:42px; height:42px; border-radius:50%;
   border:1px solid var(--rule);
@@ -704,53 +628,47 @@ h1.hero-headline .accent{ color:var(--accent); }
 .quote .by .name{ font-family:var(--f-display); font-weight:700; font-size:14.5px; }
 .quote .by .role{ font-family:var(--f-mono); font-size:11.5px; color:var(--ink-mute); }
 
-/* ─────────────────────────  WRITING  ───────────────────────── */
-#writing{ border-top:1px solid var(--rule); }
-.post-list{ list-style:none; margin: clamp(28px, 4vw, 40px) 0 0; padding:0; border-top:1px solid var(--rule); }
-.post-list li{ border-bottom:1px solid var(--rule); }
-.post-item{ display:grid; grid-template-columns:1fr; gap:6px; padding:24px 0; }
-@media (min-width:760px){
-  .post-item{ grid-template-columns: 150px 1fr auto; gap:0 40px; align-items:baseline; }
-}
-.post-item time{ font-family:var(--f-mono); font-size:12px; color:var(--ink-mute); letter-spacing:.03em; }
-.post-item .title{
-  font-family:var(--f-display); font-weight:700;
-  font-size: clamp(19px, 1.8vw, 22px); line-height:1.25; letter-spacing:-0.02em;
-  transition: color .2s;
-}
-.post-item .dek{ font-size:15px; color:var(--ink-soft); line-height:1.6; margin:6px 0 0; max-width:62ch; }
-.post-item .arr{ color:var(--ink-mute); transition: transform .2s, color .2s; }
-.post-item:hover .title{ color:var(--accent); }
-.post-item:hover .arr{ color:var(--accent); transform: translateX(3px); }
-@media (max-width:759px){ .post-item .arr{ display:none; } }
-
-/* ─────────────────────────  CTA / FOOTER  ───────────────────────── */
+/* ─────────────────────────  WORK WITH ME / CONTACT  ───────────────────────── */
 .cta{
-  padding: clamp(72px, 10vw, 140px) 0;
+  padding: clamp(64px, 8.5vw, 112px) 0;
   border-top:1px solid var(--rule);
   background: color-mix(in oklab, var(--card) 70%, var(--bg));
 }
 .cta h2{
   font-family:var(--f-display); font-weight:700;
-  font-size: clamp(32px, 4.4vw, 56px);
-  letter-spacing:-0.04em; line-height:1.04;
-  margin:0 0 22px;
+  font-size: clamp(30px, 4vw, 50px);
+  letter-spacing:-0.04em; line-height:1.06;
+  margin:0 0 18px;
   text-wrap:balance;
 }
 .cta h2 em{ font-family:var(--f-serif); font-style:italic; font-weight:400; font-size:1.1em; letter-spacing:-0.01em; }
 .cta h2 a{ color: var(--accent); border-bottom:2px solid color-mix(in oklab, var(--accent) 40%, transparent); transition:border-color .2s;}
 .cta h2 a:hover{ border-bottom-color: var(--accent); }
-.cta p{ font-size: clamp(15.5px, 1.25vw, 17.5px); line-height:1.7; color:var(--ink-soft); max-width:54ch; margin:0 0 28px; }
-.cta-grid{ display:grid; grid-template-columns:1fr; gap:12px 64px; align-items:start; }
-@media (min-width: 960px){ .cta-grid{ grid-template-columns: 1fr 1fr; } }
-.contact-list{ list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+.cta-lead{ font-size: clamp(15px, 1.2vw, 17px); line-height:1.68; color:var(--ink-soft); max-width:50ch; margin:0 0 26px; }
+.cta-grid{ display:grid; grid-template-columns:1fr; gap:28px 56px; align-items:start; }
+@media (min-width: 960px){ .cta-grid{ grid-template-columns: 1.05fr 1fr; } }
+.ways-stack{ display:grid; gap:14px; }
+.way-card{
+  border:1px solid var(--rule); border-radius:6px; background:var(--card);
+  box-shadow:var(--shadow-sm); padding:20px 22px;
+  display:flex; flex-direction:column; gap:8px;
+  transition:border-color .2s, transform .2s, box-shadow .2s;
+}
+.way-card.primary{ border-left:2px solid var(--accent); }
+.way-card:hover{ border-color:color-mix(in oklab, var(--accent) 45%, var(--rule)); transform:translateY(-1px); box-shadow:var(--shadow-md); }
+.way-card .kicker{ font-family:var(--f-mono); font-size:11.5px; color:var(--accent); letter-spacing:.05em; text-transform:uppercase; }
+.way-card h3{ font-family:var(--f-display); font-weight:700; font-size:19px; letter-spacing:-0.02em; margin:0; }
+.way-card p{ font-size:14.5px; color:var(--ink-soft); line-height:1.58; margin:0; }
+.way-card .go{ font-family:var(--f-mono); font-size:12.5px; color:var(--accent); margin-top:4px; }
+
+.contact-list{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
 .contact-list li{ display:flex; align-items:center; gap:14px; }
 .contact-list svg{ width:18px; height:18px; flex-shrink:0; color:var(--ink-mute); }
-.contact-list a{ color:var(--ink); font-size:17px; border-bottom:1px solid color-mix(in oklab, var(--ink) 30%, transparent); transition:color .2s, border-color .2s; }
+.contact-list a{ color:var(--ink); font-size:16.5px; border-bottom:1px solid color-mix(in oklab, var(--ink) 30%, transparent); transition:color .2s, border-color .2s; }
 .contact-list a:hover{ color:var(--accent); border-bottom-color:var(--accent); }
-.contact-list li.big{ margin-bottom:8px; flex-wrap:wrap; }
+.contact-list li.big{ margin-bottom:6px; flex-wrap:wrap; }
 .contact-list li.big svg{ width:22px; height:22px; color:var(--accent); }
-.contact-list li.big a{ font-family:var(--f-display); font-weight:700; letter-spacing:-0.025em; font-size: clamp(22px, 2.6vw, 32px); color:var(--accent); border-bottom-color:color-mix(in oklab, var(--accent) 40%, transparent); }
+.contact-list li.big a{ font-family:var(--f-display); font-weight:700; letter-spacing:-0.025em; font-size: clamp(21px, 2.4vw, 30px); color:var(--accent); border-bottom-color:color-mix(in oklab, var(--accent) 40%, transparent); }
 .copy-pill{
   display:inline-flex; align-items:center; cursor:pointer;
   font-family:var(--f-mono); font-size:11.5px; letter-spacing:.02em; line-height:1.2;
@@ -762,8 +680,9 @@ h1.hero-headline .accent{ color:var(--accent); }
 .copy-pill[data-copied]{ border-color:var(--accent); color:var(--accent); }
 @media (max-width:400px){ .contact-list li.big a{ font-size:19px; } }
 
+/* ─────────────────────────  FOOTER  ───────────────────────── */
 .foot{
-  padding: 42px 0 56px;
+  padding: 40px 0 52px;
   border-top:1px solid var(--rule);
   font-family:var(--f-mono); font-size:12px; color:var(--ink-mute);
   letter-spacing:.02em;
@@ -780,7 +699,7 @@ h1.hero-headline .accent{ color:var(--accent); }
 .foot .right svg{ width:17px; height:17px; }
 
 /* utility */
-.section-more{ margin-top:28px; text-align:right; }
+.section-more{ margin-top:24px; text-align:right; }
 .muted{ color:var(--ink-mute); }
 .mono{ font-family:var(--f-mono); }
 
@@ -790,7 +709,6 @@ h1.hero-headline .accent{ color:var(--accent); }
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto; }
   .js .reveal{ opacity:1; transform:none; transition:none; }
-  .stack-span{ transition:none; }
 }
 .copy-status{ font-size:.875rem; overflow-wrap:anywhere; user-select:text; }
 .copy-status:not([data-error]){ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -811,10 +729,9 @@ h1.hero-headline .accent{ color:var(--accent); }
     <div style="display:flex; align-items:center; gap:18px;">
       <div class="nav-links">
         <a href="#work">work</a>
-        <a href="#services">services</a>
         <a href="/oss">oss</a>
         <a href="/blog/">blog</a>
-        <!--<a href="/products">products</a>-->
+        <a href="#services">services</a>
       </div>
       <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch color theme">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -839,17 +756,17 @@ h1.hero-headline .accent{ color:var(--accent); }
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <p class="hero-hello reveal">Hi there, I'm Andy Wang.</p>
+        <p class="hero-hello reveal">Hi, I'm Andy Wang.</p>
         <h1 class="hero-headline reveal">
-          I build Rails &amp; AI apps that <span class="accent">keep working</span>, for <em>everyone</em> who uses them.
+          I build <em>Rails &amp; AI</em> products that <span class="accent">hold up</span> in production.
         </h1>
         <p class="hero-sub reveal">
-          I'm a senior <strong>Ruby on Rails and AI product engineer</strong> working remotely from UTC+8. I've used Rails since 2008. Today I build AI workflows and contribute fixes to the libraries they run on.
+          Senior <strong>Ruby on Rails and AI product engineer</strong> working remotely from UTC+8. Rails since 2008, US and European teams since 2011. Today I build production AI workflows and contribute fixes upstream to Rails, RubyLLM and ActiveAgent.
         </p>
         <div class="hero-cta reveal">
           <a href="/hire-me" class="btn">Hire me <span class="arr">→</span></a>
-          <a href="#services" class="btn ghost">See services <span class="arr">→</span></a>
           <a href="/share/Andy-Wang-Resume-2026-12-05.pdf" target="_blank" rel="noopener" type="application/pdf" class="btn ghost">Resume (PDF)</a>
+          <a href="/oss" class="btn ghost">Open source <span class="arr">→</span></a>
         </div>
       </div>
       <aside class="portrait reveal">
@@ -870,189 +787,140 @@ h1.hero-headline .accent{ color:var(--accent); }
     </div>
 
     <div class="hero-stats reveal">
-      <div class="cell"><div class="num">2005</div><div class="lbl">Building for the web since</div></div>
       <div class="cell"><div class="num">2008</div><div class="lbl">Ruby on Rails since</div></div>
       <div class="cell"><div class="num">2011</div><div class="lbl">Remote, US &amp; EU teams</div></div>
+      <a class="cell" href="/oss"><div class="num">278</div><div class="lbl">Merged PRs · 17 in Rails</div></a>
       <div class="cell"><div class="num">2024</div><div class="lbl">Production AI, daily</div></div>
     </div>
   </div>
 </section>
 
-<!-- ─────────────────────────  WORK  ───────────────────────── -->
+<!-- ─────────────────────────  WORK & PRODUCTS  ───────────────────────── -->
 <section id="work">
   <div class="wrap">
     <p class="section-label">Work</p>
-    <h2 class="display reveal">A few things I've <em>built</em> over the years.</h2>
+    <h2 class="display reveal">Commercial systems and <em>shipped solo</em> products.</h2>
 
     <div class="work-list">
       <article class="work-row reveal">
         <div>
-          <h3>Video ads, made with AI</h3>
+          <h3>AI video ad generation</h3>
           <p class="who">Senior Rails &amp; AI Product Engineer, Adwave · 2025–2026</p>
           <p class="tags">Rails · AI workflows · Background jobs · Browser QA</p>
         </div>
-        <p class="story">Adwave is a Rails product for generating video ads and managing campaigns. I worked on the workflows where AI tasks, background jobs, outside services and deterministic media generation all hand work to each other, and on agentic editing and the operations tooling behind it. I paid close attention to the parts users never see: structured state, observability, tests and browser-based QA.</p>
+        <p class="story">Built Rails workflows handing work across AI tasks, background jobs, outside services and deterministic media generation, plus agentic editing and operations tooling with structured state, observability and browser-based QA.</p>
       </article>
       <article class="work-row reveal">
         <div>
-          <h3>Bookings and payments for swimming lessons</h3>
+          <h3>Swim-school bookings &amp; payments</h3>
           <p class="who">Independent product engineer · since 2020</p>
           <p class="tags">Rails · Stripe · Scheduling · Reporting</p>
         </div>
-        <p class="story">A platform for selling swimming lessons and products. I built and maintained it on Rails with Stripe: payments, instructor availability, the scheduling rules that decide what can be booked and when, and the admin and reporting behind it all.</p>
+        <p class="story">Built and maintained a Rails and Stripe platform selling swimming lessons and products: payments, instructor availability, booking rules, administration and reporting running continuously in production.</p>
       </article>
       <article class="work-row reveal">
         <div>
-          <h3>A portal for connected health devices</h3>
+          <h3>Connected health device portal</h3>
           <p class="who">Ruby on Rails Engineer, Spire Health · 2019–2020</p>
           <p class="tags">Rails · Charts · Device data</p>
         </div>
-        <p class="story">Spire Health's clients work with health data from connected hardware. I built the portal where they review that data and manage how each device is configured, working across the Rails back end and the front end on charts, data handling and controls that make the data easy to understand.</p>
+        <p class="story">Built the client portal for reviewing health data from connected hardware and configuring devices, across the Rails backend, data handling, charts and front-end controls.</p>
       </article>
     </div>
 
-    <p class="section-more mono muted reveal"><a class="linked" href="https://www.linkedin.com/in/yorzi/" target="_blank" rel="noopener">More of my work history on LinkedIn →</a></p>
-  </div>
-</section>
-
-<!-- ─────────────────────────  SERVICES  ───────────────────────── -->
-<section id="services" class="has-bg">
-  <div class="wrap">
-    <p class="section-label">Services</p>
-    <h2 class="display reveal">Need a hand with your app? <em>Here's how I help.</em></h2>
-    <p class="svc-sub reveal">Two main ways to work together—one-time audits and hardening, or ongoing Rails care. Direct work, agreed in writing before I start.</p>
-
-    <div class="svc-grid">
-      <article class="svc-card reveal">
-        <span class="for">One-time · Audits, AI architecture &amp; hardening</span>
-        <h3>AI &amp; codebase audits</h3>
-        <p>Shipping an AI feature, MCP integration, or an app built with Cursor or Claude Code? I find what breaks in jobs, tool calls and user flows before your users do.</p>
-        <ul>
-          <li>Codebase &amp; AI reliability audits, backed by my public <a class="linked" href="/oss">OSS work</a></li>
-          <li>AI &amp; MCP architecture reviews before you build or refactor</li>
-          <li>Demo-to-production hardening with tests (plus optional key-flow accessibility)</li>
-          <li>Deepest in Rails &amp; Ruby AI; open to general web and MCP apps</li>
-        </ul>
-        <div class="go"><a href="/ai-audits" class="btn ghost">See AI &amp; codebase audits <span class="arr">→</span></a></div>
-      </article>
-      <article class="svc-card reveal">
-        <span class="for">Ongoing · Stabilize &amp; maintain</span>
-        <h3>Rails maintenance</h3>
-        <p>For Rails and Rails + AI apps with real users—established or freshly hardened—that need a steady senior engineer every month.</p>
-        <ul>
-          <li>Focused assessment and fixed-scope stabilization sprint</li>
-          <li>Monthly care (5 or 10 hours): bugs, upgrades, background jobs &amp; integrations</li>
-          <li>Ongoing AI provider, RubyLLM, ActiveAgent and cost upkeep</li>
-          <li>Optional periodic accessibility checks on sign-up, checkout &amp; key forms</li>
-        </ul>
-        <div class="go"><a href="/rails-maintenance" class="btn ghost">See Rails maintenance <span class="arr">→</span></a></div>
-      </article>
+    <p class="sub-label reveal">Shipped solo — live products</p>
+    <div class="solo-grid">
+      <a class="solo-card reveal" href="https://hexagramcast.com/" target="_blank" rel="noopener">
+        <div class="head"><h3>Hexagram Cast</h3><span class="arr">↗</span></div>
+        <span class="host">hexagramcast.com</span>
+        <p>Cast an I Ching hexagram eight different ways with the step-by-step working shown, not just the result.</p>
+      </a>
+      <a class="solo-card reveal" href="https://oddlyhard.com/" target="_blank" rel="noopener">
+        <div class="head"><h3>Oddly Hard</h3><span class="arr">↗</span></div>
+        <span class="host">oddlyhard.com</span>
+        <p>Short browser skill games—time a reaction, remember a pattern or divide a shape—with zero accounts.</p>
+      </a>
+      <a class="solo-card reveal" href="https://dianji.fyi/" target="_blank" rel="noopener">
+        <div class="head"><h3>DIANJI 典籍</h3><span class="arr">↗</span></div>
+        <span class="host">dianji.fyi</span>
+        <p>Bilingual reader for Chinese classical texts with original, translation and annotation side by side.</p>
+      </a>
     </div>
 
-    <div class="svc-foot reveal">
-      <p class="mono muted">Need a standalone check on sign-up, checkout or key forms? <a class="linked" href="/accessibility">See accessibility reviews →</a></p>
-      <p class="mono muted">Not sure where to start? <!--email_off--><a class="linked" href="mailto:wangyaodi@gmail.com?subject=Which%20service%20fits%3F">Email me a few lines about your app →</a><!--/email_off--></p>
-    </div>
-  </div>
-</section>
-
-<!-- ─────────────────────────  BACKGROUND  ───────────────────────── -->
-<section id="background">
-  <div class="wrap bg-grid">
-    <div>
-      <p class="section-label">Background</p>
-      <h2 class="display reveal">Developer, product manager, remote engineer, <em>open&#8209;source contributor</em>.</h2>
-    </div>
-    <div class="bg-prose reveal">
-      <p>I started in 2005 in Beijing, writing VBScript, C# and Java for Japanese customers. In 2008 I joined <strong>Idapted</strong>, an international English-learning startup, and started building with Ruby on Rails. After it merged with Eleutian in 2010, I was promoted to senior product manager and became the technical bridge for customers in Korea and elsewhere.</p>
-      <p>In 2011 I joined <strong>Intridea</strong> and started working remotely with US teams, on more than ten client projects across Rails, Backbone, Angular and D3.js. I also wrote technical articles and presented our engineering practices.</p>
-      <p>Since 2015 I've mostly worked independently, on Rails and React apps across content, commerce, data and SaaS, with stints at <strong>Spire Health</strong> and, most recently, <strong>Adwave</strong>.</p>
-      <p>These days I build AI features into Rails apps, and I contribute fixes back to the open-source libraries I rely on, like RubyLLM and ActiveAgent.</p>
-      <!-- oss:home:start -->
+    <div class="career-strip reveal">
+      <div>
+        <p><strong>Background:</strong> Started in Beijing in 2005; Rails engineer and senior product manager at <strong>Idapted / Eleutian</strong> (2008–2011); remote senior Rails engineer with US teams at <strong>Intridea</strong> (2011–2015); independent product engineer since 2015 across commerce, health and AI SaaS. <a class="linked" href="https://www.linkedin.com/in/yorzi/" target="_blank" rel="noopener">Full history on LinkedIn →</a></p>
+        <p class="stack-line"><strong>Core stack:</strong> Ruby on Rails (5–8) · PostgreSQL · Solid Queue / Sidekiq · Hotwire · React &amp; TypeScript · RubyLLM · ActiveAgent · MCP · Kamal</p>
+      </div>
+      <div>
+        <!-- oss:home:start -->
         <p class="oss-signal reveal"><strong>278 merged upstream PRs</strong> across 20 Ruby &amp; AI projects — including 86 into RubyLLM and 17 into Rails. <a class="linked" href="/oss">See the open-source record &rarr;</a></p>
         <!-- oss:home:end -->
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ─────────────────────────  SKILLS  ───────────────────────── -->
-<section id="skills">
+<!-- ─────────────────────────  WRITING & OSS  ───────────────────────── -->
+<section id="writing">
   <div class="wrap">
-    <p class="section-label">Stack</p>
-    <h2 class="display reveal">What I've spent <em>the most years</em> building with.</h2>
+    <p class="section-label">Engineering proof &amp; writing</p>
+    <h2 class="display reveal">Deep dives from <em>real codebases</em>.</h2>
 
-    <div class="stack-years reveal" role="list" aria-label="Core areas, by year started">
-      <div class="stack-row axis" aria-hidden="true">
-        <span></span>
-        <div class="stack-axis"><span style="--y:2005">2005</span><span style="--y:2010">2010</span><span style="--y:2015">2015</span><span style="--y:2020">2020</span><span>now</span></div>
-      </div>
-      <div class="stack-row" role="listitem" style="--from:2005">
-        <div class="stack-head">
-          <h3>Backend &amp; data</h3>
-          <p class="stack-meta"><span>since <strong>2005</strong></span></p>
-        </div>
-        <div class="stack-body">
-          <div class="stack-track" aria-hidden="true"><span class="stack-span"></span></div>
-          <ul class="chips"><li class="key">PostgreSQL</li><li>SQLite</li><li>MySQL</li><li>Redis</li><li>100GB+ datasets</li><li>ETL</li><li>Stripe</li><li>Webhooks</li></ul>
-        </div>
-      </div>
-      <div class="stack-row" role="listitem" style="--from:2008">
-        <div class="stack-head">
-          <h3>Ruby on Rails</h3>
-          <p class="stack-meta"><span>since <strong>2008</strong></span><span class="focus">core daily tool</span></p>
-        </div>
-        <div class="stack-body">
-          <div class="stack-track" aria-hidden="true"><span class="stack-span"></span></div>
-          <ul class="chips"><li class="key">Rails 5–8</li><li class="key">Hotwire</li><li>Active Record</li><li>Solid Queue</li><li>Sidekiq</li><li>RSpec</li><li>Minitest</li></ul>
-        </div>
-      </div>
-      <div class="stack-row" role="listitem" style="--from:2024">
-        <div class="stack-head">
-          <h3>Production AI</h3>
-          <p class="stack-meta"><span>since <strong>2024</strong></span><span class="focus">current focus</span></p>
-        </div>
-        <div class="stack-body">
-          <div class="stack-track" aria-hidden="true"><span class="stack-span"></span></div>
-          <ul class="chips"><li class="key">RubyLLM</li><li class="key">ActiveAgent</li><li>Agentic workflows</li><li>Structured outputs</li><li>Tool calls</li><li>Evals</li><li>Cost control</li><li>OpenAI / Claude / Gemini</li></ul>
-        </div>
-      </div>
+    <div class="oss-bar reveal" aria-label="Highlighted upstream pull requests">
+      <span><strong>Rails</strong> 17 PRs</span>
+      <span><strong>RubyLLM</strong> 86 PRs</span>
+      <span><strong>ActiveAgent</strong> 39 PRs</span>
+      <span><strong>MCP Ruby SDK</strong> 26 PRs</span>
+      <span><strong>Lewsnetter</strong> 66 PRs</span>
+      <a class="linked oss-bar-more" href="/oss">All 278 merged PRs →</a>
     </div>
 
-    <p class="stack-more-label reveal">Around the core</p>
-    <div class="stack-more">
-      <div class="stack-group reveal">
-        <div class="stack-head">
-          <h3>AI interfaces</h3>
-          <p class="stack-meta">latest work</p>
-        </div>
-        <ul class="chips"><li>Streaming agent UIs</li><li>AG-UI</li><li>OpenUI</li><li>Approval flows</li><li>Browser tools</li><li>Rails views as tools</li></ul>
-      </div>
-      <div class="stack-group reveal">
-        <div class="stack-head">
-          <h3>Front-end</h3>
-          <p class="stack-meta">where it earns its keep</p>
-        </div>
-        <ul class="chips"><li>Hotwire</li><li>Turbo</li><li>Stimulus</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Vite</li><li>D3.js</li></ul>
-      </div>
-      <div class="stack-group reveal">
-        <div class="stack-head">
-          <h3>Infra &amp; ops</h3>
-          <p class="stack-meta">deploy, run, observe</p>
-        </div>
-        <ul class="chips"><li>Kamal</li><li>Docker</li><li>GitHub Actions</li><li>AWS</li><li>Heroku</li><li>Sentry</li><li>Honeybadger</li></ul>
-      </div>
-    </div>
+    <ol class="post-list reveal">
+      <li>
+        <a class="post-item" href="/blog/ai-native-engineering-in-open-source">
+          <time datetime="2026-12-05">5 Dec 2026</time>
+          <div>
+            <span class="title">AI-native engineering in open source</span>
+            <p class="dek">Five merged fixes across Rails, ActiveAgent, RubyLLM, Lewsnetter and MCP Ruby SDK: tracing broken invariants, pivoting when CI rejects a design, judging AI reviews and proving the fix.</p>
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a class="post-item" href="/blog/production-ai-in-rails-is-background-job-engineering">
+          <time datetime="2026-11-25">25 Nov 2026</time>
+          <div>
+            <span class="title">Production AI in Rails is mostly background-job engineering</span>
+            <p class="dek">What 12 merged pull requests across ActiveAgent and Lewsnetter taught me about atomic claims, expiring leases, server-side tool approvals and replayable evals.</p>
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a class="post-item" href="/blog/learning-mcp-by-fixing-rubyllm">
+          <time datetime="2026-11-09">9 Nov 2026</time>
+          <div>
+            <span class="title">Learning MCP by fixing it</span>
+            <p class="dek">Nine pull requests to RubyLLM's MCP client, and what each bug taught me about sessions, stdio processes, OAuth races and outage backoff.</p>
+          </div>
+          <span class="arr" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ol>
+
+    <p class="section-more mono muted reveal"><a class="linked" href="/blog/">All 7 posts on the blog →</a></p>
   </div>
 </section>
 
 <!-- ─────────────────────────  TESTIMONIALS  ───────────────────────── -->
 <section id="words">
   <div class="wrap">
-    <p class="section-label">Words</p>
-    <h2 class="display reveal">What teammates and clients say, over <em>fifteen</em> years.</h2>
+    <p class="section-label">Endorsements</p>
+    <h2 class="display reveal">What founders and teammates <em>say</em>.</h2>
 
     <div class="quotes">
-      <article class="quote reveal">
+      <article class="quote featured reveal">
         <div class="mark">"</div>
         <blockquote>
           <p>I've had the pleasure of working with Andy twice, first at Intridea many years ago and more recently at Adwave. He's an incredibly smart and talented engineer who is thoughtful in his approach and also able to learn and move quickly.</p>
@@ -1062,22 +930,7 @@ h1.hero-headline .accent{ color:var(--accent); }
           <img class="avatar" src="/assets/avatars/david-naffis.webp" width="42" height="42" alt="" loading="lazy" decoding="async">
           <div>
             <div class="name">David Naffis</div>
-            <div class="role">Co-Founder &amp; CEO, Adwave</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="quote reveal">
-        <div class="mark">"</div>
-        <blockquote>
-          <p>Andy is very intelligent and has a strong understanding of web development principles. He's reliable and consistently meets project deadlines. I've always been comfortable handing him a project and knowing that he'll be able to solve even the most difficult problems.</p>
-          <p>In addition, Andy is a hard worker who is not afraid to put in the extra time and effort to ensure the success of a project. I heartily recommend Andy to anyone looking for an experienced web engineer.</p>
-        </blockquote>
-        <div class="by">
-          <img class="avatar" src="/assets/avatars/chris-selmer.webp" width="42" height="42" alt="" loading="lazy" decoding="async">
-          <div>
-            <div class="name">Chris Selmer</div>
-            <div class="role">Software Engineer · Rails &amp; system architecture</div>
+            <div class="role">Co-Founder &amp; CEO, Adwave · worked together at Intridea &amp; Adwave (2011–2026)</div>
           </div>
         </div>
       </article>
@@ -1086,7 +939,7 @@ h1.hero-headline .accent{ color:var(--accent); }
         <div class="mark">"</div>
         <blockquote>
           <p>Andy is an experienced software engineering professional that excelled at tackling every single challenge thrown at him. He's very independent and doesn't require much direction or active supervision. I had witnessed him pick up several different codebases and be instantly productive.</p>
-          <p>He's an excellent communicator and can interface with both technical and non-technical folks. I look forward to working with Andy for many more years ahead!</p>
+          <p>He's an excellent communicator and can interface with both technical and non-technical folks.</p>
         </blockquote>
         <div class="by">
           <img class="avatar" src="/assets/avatars/andrei-bondarev.webp" width="42" height="42" alt="" loading="lazy" decoding="async">
@@ -1100,14 +953,14 @@ h1.hero-headline .accent{ color:var(--accent); }
       <article class="quote reveal">
         <div class="mark">"</div>
         <blockquote>
-          <p>A superstar with a finely honed ability to deliver well tested and well executed code. Andy and I worked together on many many projects over the course of 4 years and I was consistently amazed with his ability to think creatively to solve hard problems with the resources and requirements on hand, and usually while juggling two or more projects at once.</p>
+          <p>A superstar with a finely honed ability to deliver well tested and well executed code. Andy and I worked together on many projects over the course of 4 years and I was consistently amazed with his ability to think creatively to solve hard problems with the resources and requirements on hand.</p>
           <p>He is reliable, personable, and talented. I'd love to work with him again.</p>
         </blockquote>
         <div class="by">
           <img class="avatar" src="/assets/avatars/maggie-lubberts.webp" width="42" height="42" alt="" loading="lazy" decoding="async">
           <div>
             <div class="name">Maggie Lubberts</div>
-            <div class="role">VP Product, Allovue</div>
+            <div class="role">VP Product, Allovue · 4 years working together</div>
           </div>
         </div>
       </article>
@@ -1117,55 +970,12 @@ h1.hero-headline .accent{ color:var(--accent); }
   </div>
 </section>
 
-<!-- ─────────────────────────  WRITING  ───────────────────────── -->
-<section id="writing">
-  <div class="wrap">
-    <p class="section-label">Writing</p>
-    <h2 class="display reveal">Recent notes on <em>real software</em> and AI.</h2>
-
-    <ol class="post-list reveal" reversed>
-      <li>
-        <a class="post-item" href="/blog/ai-native-engineering-in-open-source">
-          <time datetime="2026-12-05">5 Dec 2026</time>
-          <div>
-            <span class="title">AI-native engineering in open source</span>
-            <p class="dek">Sierra is piloting an interview where engineers improve a draft pull request in an existing codebase with coding agents. Five of my merged open-source fixes show how I do that work, from finding a broken invariant to proving the fix.</p>
-          </div>
-          <span class="arr" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li>
-        <a class="post-item" href="/blog/when-ai-agents-wait-for-approval">
-          <time datetime="2026-12-01">1 Dec 2026</time>
-          <div>
-            <span class="title">When an AI agent waits six hours for approval</span>
-            <p class="dek">Execution leases, durable human approval, and claim-time revalidation in Rails—why releasing compute while waiting is only half the problem.</p>
-          </div>
-          <span class="arr" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li>
-        <a class="post-item" href="/blog/auditing-my-own-site-for-wcag-2-2-aa">
-          <time datetime="2026-11-29">29 Nov 2026</time>
-          <div>
-            <span class="title">Auditing my own site for WCAG 2.2 AA — and what scanners miss</span>
-            <p class="dek">On 25 November 2026 this site had ten HTML pages, including its 404 page, and three color themes. Two edits to muted text colors fixed five failing token pairs. The keyboard and theme controls needed separate checks.</p>
-          </div>
-          <span class="arr" aria-hidden="true">→</span>
-        </a>
-      </li>
-    </ol>
-
-    <p class="section-more mono muted reveal"><a class="linked" href="/blog/">All posts on the blog →</a></p>
-  </div>
-</section>
-
-<!-- ─────────────────────────  CTA  ───────────────────────── -->
+<!-- ─────────────────────────  WORK WITH ME / CONTACT  ───────────────────────── -->
 <section id="contact" class="cta has-bg">
   <div class="wrap cta-grid">
-    <h2 class="reveal">Have something that has to <em>keep working</em>?<br><!--email_off--><a href="mailto:wangyaodi@gmail.com">Let's talk.</a><!--/email_off--></h2>
     <div class="reveal">
-      <p>Whether you're hiring for a senior Rails or AI role or bringing me in for <a class="linked" href="/ai-audits">AI &amp; codebase audits</a> or <a class="linked" href="/rails-maintenance">Rails maintenance</a>, the work is the same—real users, non-trivial workflows and a codebase that has to keep running while it changes. See <a class="linked" href="/hire-me">Hire me</a> for target roles and remote details, or email me directly.</p>
+      <h2>Looking for a senior Rails &amp; AI <em>engineer</em>?<br><!--email_off--><a href="mailto:wangyaodi@gmail.com">Let's talk.</a><!--/email_off--></h2>
+      <p class="cta-lead">Remote from UTC+8 with US and European overlap. Direct email—no form or recruiter intermediary needed.</p>
       <ul class="contact-list">
         <li class="big">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
@@ -1186,6 +996,21 @@ h1.hero-headline .accent{ color:var(--accent); }
           <a href="https://www.linkedin.com/in/yorzi/" target="_blank" rel="noopener">linkedin.com/in/yorzi</a>
         </li>
       </ul>
+    </div>
+
+    <div id="services" class="ways-stack reveal">
+      <a class="way-card primary" href="/hire-me">
+        <span class="kicker">Primary · Join your team</span>
+        <h3>Senior / Staff Rails &amp; AI Product Engineer</h3>
+        <p>Full-time remote role or long-term direct contract. Five-minute evaluation pack, target roles and remote logistics.</p>
+        <span class="go">Go to Hire me →</span>
+      </a>
+      <a class="way-card" href="/ai-audits">
+        <span class="kicker">Secondary · Scoped engagements</span>
+        <h3>AI codebase audits &amp; Rails maintenance</h3>
+        <p>Between full-time commitments, I take on fixed-scope AI/Rails reliability audits, hardening sprints and monthly Rails care.</p>
+        <span class="go">See services →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -1254,21 +1079,12 @@ h1.hero-headline .accent{ color:var(--accent); }
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if(e.isIntersecting){
-        // sections without a nav link (hero, stack, words, writing) clear the highlight
         document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
         if(navMap[e.target.id]) navMap[e.target.id].classList.add('active');
       }
     });
   }, { rootMargin: '-40% 0px -50% 0px' });
   document.querySelectorAll('section').forEach(sec => io.observe(sec));
-})();
-
-/* stack: today on the axis, so the bars end at the current date */
-(function(){
-  const el = document.querySelector('.stack-years');
-  if(!el) return;
-  const d = new Date();
-  el.style.setProperty('--now', (d.getFullYear() + (d.getMonth() + 0.5) / 12).toFixed(2));
 })();
 
 /* reveal-on-scroll */
@@ -1333,11 +1149,10 @@ document.addEventListener('click', async (e) => {
   }
 });
 
-/* analytics: email clicks count as leads (resume downloads and outbound links are GA4 enhanced measurement) */
+/* analytics: email clicks count as leads */
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="mailto:"]');
   if (!a || typeof gtag !== 'function') return;
-  // lead_topic is the mailto subject (e.g. "Accessibility enquiry"), so leads can be split by service
   let topic = 'general';
   try { topic = new URL(a.href).searchParams.get('subject') || 'general'; } catch (err) {}
   gtag('event', 'generate_lead', { lead_source: 'email', lead_topic: topic.slice(0, 100) });
