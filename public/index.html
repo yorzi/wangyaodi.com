@@ -324,7 +324,22 @@ h2.display{
 }
 h2.display em{ font-family:var(--f-serif); font-style:italic; font-weight:400; font-size:1.1em; letter-spacing:-0.01em; color:var(--ink); }
 
-/* ─────────────────────────  IMAGE BANDS  ───────────────────────── */
+/* ─────────────────────────  SECTION BANDS & IMAGES  ───────────────────────── */
+:root{
+  --band-hero:#1c2c3d; --band-hero-link:#b5d9ff;
+  --band-slate:#e6edf2; --band-paper:#f6f1e7; --band-sage:#e0e9e2;
+}
+html[data-theme="ink"]{
+  --band-hero:#101923; --band-hero-link:var(--accent);
+  --band-slate:#18212c; --band-paper:#211e1a; --band-sage:#192921;
+}
+html[data-theme="terminal"]{
+  --band-hero:#0a1d18; --band-hero-link:var(--accent);
+  --band-slate:#112d25; --band-paper:#101f17; --band-sage:#1b3227;
+}
+html[data-theme="ink"] :is(#work,#writing,#words){ --ink-mute:#aaa599; }
+html[data-theme="terminal"] :is(#work,#writing,#words){ --ink-mute:#a0bdac; }
+
 .has-bg{ isolation:isolate; overflow:hidden; --wash:var(--bg); --bg-pos:center; }
 .has-bg::before,
 .has-bg::after{ content:""; position:absolute; inset:0; pointer-events:none; }
@@ -355,14 +370,55 @@ html[data-theme="terminal"] .has-bg::before{ filter:grayscale(1) brightness(.65)
     color-mix(in oklab, var(--wash) 62%, transparent) 100%);
 }
 @media (max-width:720px){ .hero.has-bg::after{ background:color-mix(in oklab, var(--wash) 88%, transparent); } }
-#contact.has-bg{ --bg-img:url('/assets/bg/sea.jpg'); --bg-pos:center 60%; }
-#contact.has-bg::after{
-  background:linear-gradient(100deg,
-    color-mix(in oklab, var(--wash) 50%, transparent) 0%,
-    color-mix(in oklab, var(--wash) 86%, transparent) 50%,
-    var(--wash) 100%);
+
+#work{
+  border-top:1px solid var(--rule);
+  --grid-line:color-mix(in srgb, var(--ink) 5%, transparent);
+  background-color:var(--band-slate);
+  background-image:linear-gradient(100deg, var(--band-slate) 8%, transparent 95%),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px);
+  background-size:auto, 48px 48px, 48px 48px;
 }
-@media (max-width:720px){ #contact.has-bg::after{ background:color-mix(in oklab, var(--wash) 88%, transparent); } }
+#writing{
+  border-top:1px solid var(--rule);
+  background:var(--band-paper);
+}
+#words{
+  border-top:1px solid var(--rule);
+  background:var(--band-sage);
+  isolation:isolate;
+}
+#words::before{
+  content:""; position:absolute; inset:0 0 auto auto; z-index:-1; pointer-events:none;
+  width:min(76%, 1040px); height:min(100%, 340px);
+  background:linear-gradient(to bottom, transparent 35%, var(--band-sage)),
+    linear-gradient(100deg, var(--band-sage) 8%, color-mix(in srgb, var(--band-sage) 90%, transparent) 55%, color-mix(in srgb, var(--band-sage) 74%, transparent)),
+    url('/assets/bg/watch.jpg') center 45%/cover no-repeat;
+}
+#contact{
+  --ink:#f6f8fa; --ink-soft:#dee7ed; --ink-mute:#c1d0da; --rule:rgb(221 234 244 / 26%);
+  --accent:var(--band-hero-link); --accent-ink:var(--band-hero);
+  --card:color-mix(in srgb, #ffffff 6%, var(--band-hero));
+  background-color:var(--band-hero);
+  background-image:linear-gradient(100deg, var(--band-hero) 6%, color-mix(in srgb, var(--band-hero) 93%, transparent) 48%, color-mix(in srgb, var(--band-hero) 72%, transparent)),
+    url('/assets/bg/sea.jpg');
+  background-position:center, center 60%; background-size:cover;
+  color:var(--ink);
+}
+#contact h2 em{ color:var(--ink); }
+#contact .copy-pill{ background:color-mix(in srgb, #ffffff 8%, var(--band-hero)); }
+#contact .way-card:hover{ border-color:color-mix(in oklab, var(--accent) 60%, var(--rule)); }
+@media (max-width:720px){
+  #words::before{ width:100%; height:220px; opacity:.55; }
+  #contact{
+    background-image:linear-gradient(115deg, color-mix(in srgb, var(--band-hero) 97%, transparent), color-mix(in srgb, var(--band-hero) 86%, transparent)),
+      url('/assets/bg/sea.jpg');
+  }
+}
+@media (forced-colors:active){
+  #work, #words::before, #contact{ background-image:none; }
+}
 
 /* ─────────────────────────  HERO  ───────────────────────── */
 .hero{ padding-top: clamp(36px, 5vw, 68px); padding-bottom: clamp(28px, 4vw, 48px); background:var(--bg); }
@@ -501,7 +557,6 @@ h1.hero-headline .accent{ color:var(--accent); }
 }
 
 /* ─────────────────────────  WORK  ───────────────────────── */
-#work{ border-top:1px solid var(--rule); }
 .work-list{ border-top:1px solid var(--rule); margin-top:32px; }
 .work-row{
   display:grid; grid-template-columns:1fr; gap:12px 48px;
@@ -535,7 +590,6 @@ h1.hero-headline .accent{ color:var(--accent); }
 }
 
 /* ─────────────────────────  WRITING & OSS  ───────────────────────── */
-#writing{ border-top:1px solid var(--rule); }
 .oss-bar{
   display:flex; flex-wrap:wrap; gap:8px 20px; align-items:baseline;
   padding:14px 18px; margin-top:20px;
@@ -563,7 +617,6 @@ h1.hero-headline .accent{ color:var(--accent); }
 @media (max-width:759px){ .post-item .arr{ display:none; } }
 
 /* ─────────────────────────  TESTIMONIALS  ───────────────────────── */
-#words{ border-top:1px solid var(--rule); }
 .quotes{
   display:grid; gap:20px;
   grid-template-columns: 1fr;
@@ -611,7 +664,6 @@ h1.hero-headline .accent{ color:var(--accent); }
 .cta{
   padding: clamp(64px, 8.5vw, 112px) 0;
   border-top:1px solid var(--rule);
-  background: color-mix(in oklab, var(--card) 70%, var(--bg));
 }
 .cta h2{
   font-family:var(--f-display); font-weight:700;
@@ -737,7 +789,7 @@ h1.hero-headline .accent{ color:var(--accent); }
       <div>
         <p class="hero-hello reveal">Hi, I'm Andy Wang.</p>
         <h1 class="hero-headline reveal">
-          I build <em>Rails &amp; AI</em> products that <span class="accent">hold up</span> in production.
+          I build <em>Rails &amp; AI</em> products that <span class="accent">hold&nbsp;up</span> in production.
         </h1>
         <p class="hero-sub reveal">
           Senior <strong>Ruby on Rails and AI product engineer</strong> working remotely from UTC+8. Rails since 2008, US and European teams since 2011. Today I build production AI workflows and contribute fixes upstream to Rails, RubyLLM and ActiveAgent.
@@ -931,7 +983,7 @@ h1.hero-headline .accent{ color:var(--accent); }
 </section>
 
 <!-- ─────────────────────────  WORK WITH ME / CONTACT  ───────────────────────── -->
-<section id="contact" class="cta has-bg">
+<section id="contact" class="cta">
   <div class="wrap cta-grid">
     <div class="reveal">
       <h2>Looking for a senior Rails &amp; AI <em>engineer</em>?<br><!--email_off--><a href="mailto:wangyaodi@gmail.com">Let's talk.</a><!--/email_off--></h2>
