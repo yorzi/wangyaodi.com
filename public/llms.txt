@@ -1,34 +1,30 @@
 # Andy Wang
 
-> Andy Wang is a senior Ruby on Rails and AI product engineer. Remote Worldwide · UTC+8. He has built Rails applications since 2008. He is open to senior engineering roles and works directly with teams on AI codebase audits, Rails maintenance and accessibility reviews.
+> Andy Wang is a senior Ruby on Rails and AI product engineer. Remote Worldwide · UTC+8. He has built Rails products since 2008 and worked remotely with US and European teams since 2011. He is primarily open to senior and staff remote engineering roles, and takes on limited fixed-scope AI codebase audits and monthly Rails maintenance.
 
 Key facts:
 
 - Core skills: Ruby on Rails (Rails 5–8, Hotwire, Solid Queue, Sidekiq), production AI in Rails (RubyLLM, ActiveAgent, MCP, structured outputs, tool calls, evals, cost control), PostgreSQL, React and TypeScript, Kamal and Docker.
-- Career: software engineer in Beijing from 2005; Ruby on Rails developer and later senior product manager at Idapted (2008–2011); remote senior Rails engineer at Intridea with US teams (2011–2015); independent Rails and React engineer (2015–2019); Ruby on Rails engineer at Spire Health (2019–2020); independent product engineer since 2020; senior Rails and AI product engineer at Adwave (2025–2026).
-- Selected work: AI video ad generation and campaign workflows at Adwave; a Rails and Stripe booking and payments platform for swimming lessons; a client portal for connected health devices at Spire Health.
+- Career: software engineer in Beijing from 2005; Ruby on Rails developer and later senior product manager at Idapted/Eleutian (2008–2011); remote senior Rails engineer at Intridea with US teams (2011–2015); independent Rails and React engineer (2015–2019); Ruby on Rails engineer at Spire Health (2019–2020); independent product engineer since 2020; senior Rails and AI product engineer at Adwave (2025–2026).
+- Selected work: AI video ad generation and campaign workflows at Adwave; a Rails and Stripe booking and payments platform for swimming lessons (since 2020); a client portal for connected health devices at Spire Health; plus live solo products (Hexagram Cast, Oddly Hard, DIANJI).
 - Open source: 278 pull requests merged upstream as of 8 December 2026, across 20 upstream projects, including 86 into RubyLLM and 17 into Rails. First upstream merge in 2014.
-- Target roles: Senior / Staff Ruby on Rails Engineer, Senior AI Product Engineer (Rails / Full-Stack), Applied AI / Agent Reliability Engineer, Senior Full-Stack Product Engineer (Rails + Hotwire / React). Open to full-time remote roles or long-term direct remote contracts from UTC+8 with US & European overlap.
-- Contact: wangyaodi@gmail.com. He works directly with hiring teams and clients; there is no agency or account manager.
-- To discuss a role or service, email wangyaodi@gmail.com with a few lines about the team or app.
+- Target roles: Senior / Staff Ruby on Rails Engineer, Senior AI Product Engineer (Rails / Full-Stack), Applied AI / Agent Reliability Engineer. Full-time remote employment or long-term direct contract from UTC+8 with US and European overlap.
+- Contact: wangyaodi@gmail.com. Direct work—no agency or recruiter intermediary.
 
 ## Find a source by question
 
-- Which roles fit Andy, and how does he work remotely? See [target roles](https://www.wangyaodi.com/hire-me#roles) and [remote work questions](https://www.wangyaodi.com/hire-me#faq).
-- What does Rails maintenance include? Compare the [assessment and fixed-scope repair](https://www.wangyaodi.com/rails-maintenance#start) with [monthly hours and support limits](https://www.wangyaodi.com/rails-maintenance#care).
-- What will an AI audit deliver? Read the [codebase audit scope](https://www.wangyaodi.com/ai-audits#audit) or the [MCP architecture review scope](https://www.wangyaodi.com/ai-audits#architecture).
-- What public evidence supports the engineering claims? Follow the [upstream pull requests by project](https://www.wangyaodi.com/oss#projects) and the [accessibility audit with its test limits](https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa).
+- Which roles fit Andy, and how can a hiring team evaluate him in 5 minutes? See the [evaluation pack](https://www.wangyaodi.com/hire-me#proof), [target roles](https://www.wangyaodi.com/hire-me#roles) and [remote logistics](https://www.wangyaodi.com/hire-me#faq).
+- What scoped services does Andy offer? Compare [AI & codebase audits](https://www.wangyaodi.com/services#audits) and [Rails & AI maintenance](https://www.wangyaodi.com/services#maintenance), or inspect the [public audit sample](https://www.wangyaodi.com/services#sample).
+- What public evidence supports the engineering claims? Follow the [upstream pull requests by project](https://www.wangyaodi.com/oss#projects) and [AI-native engineering in open source](https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source).
 
 ## Pages
 
-- [Home](https://www.wangyaodi.com/): Profile, selected work, background with open-source summary link, stack, the two core services (plus standalone accessibility), recommendations, latest blog posts and contact details.
-- [Hire me](https://www.wangyaodi.com/hire-me): Living guide to roles Andy fits (Senior/Staff Rails, Senior AI Product, Applied AI/Agent Reliability, Senior Full-Stack Product), remote logistics from UTC+8, how full-time roles and bounded services fit together, and a 5-minute technical evaluation pack.
-- [AI & Codebase Audits](https://www.wangyaodi.com/ai-audits): Fixed-scope Codebase & AI Reliability Audits, AI & MCP Architecture Reviews, and Production Hardening Sprints (including apps built with Cursor, Claude Code, Lovable or Bolt). Deepest in Rails & Ruby AI; open to general web, AI and MCP apps. Optional key-flow accessibility checks included.
-- [Rails Maintenance & AI Integration Support](https://www.wangyaodi.com/rails-maintenance): For established Rails SaaS and production-ready AI-built Rails apps. Focused Assessment (one-time, up to four hours), Stabilization Sprint (an agreed, fixed-scope fix), Essential Care (5 hours/month) and Continuity Care (10 hours/month), including optional AI integration and periodic accessibility upkeep.
-- [Accessibility Reviews & Fixes](https://www.wangyaodi.com/accessibility): Available inside either primary service or as a focused standalone engagement. Makes sure everyone, including keyboard and screen reader users, can finish key tasks such as sign-up, checkout or an important form. Uses WCAG 2.2 as a guide; not a certificate or legal sign-off.
-- [Blog](https://www.wangyaodi.com/blog/): Notes on Ruby on Rails, AI features in production apps and open source.
-- [Open source](https://www.wangyaodi.com/oss): Pull requests merged upstream, grouped by project, and the Rails and RubyLLM extensions he maintains.
-- [Resume (PDF)](https://www.wangyaodi.com/share/Andy-Wang-Resume-2026-12-05.pdf): Full work history.
+- [Home](https://www.wangyaodi.com/): Profile, commercial systems, live solo products, career summary, curated technical writing, endorsements and contact.
+- [Hire me](https://www.wangyaodi.com/hire-me): Five-minute technical evaluation pack, target roles (Senior/Staff Rails, Senior AI Product, Applied AI/Agent Reliability), UTC+8 remote logistics and direct contact.
+- [Services](https://www.wangyaodi.com/services): Fixed-scope AI & Rails codebase audits, AI/MCP architecture reviews, production hardening sprints, and monthly Rails & AI maintenance (5 or 10 hours/month), backed by public audit examples.
+- [Open source](https://www.wangyaodi.com/oss): Pull requests merged upstream across Rails, RubyLLM, ActiveAgent, MCP Ruby SDK and Lewsnetter, plus maintained Rails and RubyLLM extensions.
+- [Blog](https://www.wangyaodi.com/blog/): Engineering notes on Ruby on Rails, production AI, MCP and open source.
+- [Resume (PDF)](https://www.wangyaodi.com/share/Andy-Wang-Resume-2026-12-05.pdf): Full work history (2 pages).
 
 ## Blog
 
@@ -38,13 +34,13 @@ Every post is written with AI from Andy's own work, says how it was made, and ha
 - [When an AI agent waits six hours for approval](https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval.md): How Rails agents release a worker during an approval wait and recheck permissions and changed records. Examples from RubyLLM, ActiveAgent and Lewsnetter. Web page: https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval
 - [Auditing my own site for WCAG 2.2 AA — and what scanners miss](https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa.md): A WCAG 2.2 AA audit of 10 pages and 3 themes. Two color edits fixed 5 failing contrast pairs. See what the source checks cover and what needs manual testing. Web page: https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa
 - [After the demo works: five checks for an AI-built app](https://www.wangyaodi.com/blog/after-the-demo-works-five-ways-ai-built-apps-break.md): Five production checks for an AI-built app, drawn from public fixes for duplicate jobs, permissions, external calls, input handling, and error reporting. Web page: https://www.wangyaodi.com/blog/after-the-demo-works-five-ways-ai-built-apps-break
-- [Production AI in Rails is mostly background-job engineering](https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering.md): What 12 merged pull requests across ActiveAgent and Lewsnetter taught about atomic state claims, expiring leases and fenced writes, claim-time revalidation, server-side tool approvals, and client-side MCP eval capture. Web page: https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering
+- [Production AI in Rails is mostly background-job engineering](https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering.md): What 12 merged pull requests across ActiveAgent and Lewsnetter taught about atomic state claims, expiring leases and fenced writes, claim-time revalidation, server-side OAuth scopes and tool approvals, and MCP eval capture. Web page: https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering
 - [What stays worth doing as AI gets better](https://www.wangyaodi.com/blog/future-work-map-2026-2036.md): A map of AI-era work for 2026–2036: six domains and 24 roles defined by the problem, the responsibility and the proof, labelled established, evolving or unproven; five tests for any career direction; fragile positions and their upgrades; and a 90-day test with real buyers. Web page: https://www.wangyaodi.com/blog/future-work-map-2026-2036
 - [Learning MCP by fixing it](https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm.md): What nine pull requests to RubyLLM's MCP client taught about the Model Context Protocol: legacy sessions, stdio processes and their environment, OAuth races and lock lifetimes, and outage backoff keys. Web page: https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm
 
 ## Optional
 
-- [Detailed site guide](https://www.wangyaodi.com/llms-full.txt): Sourced profile, service scopes, support limits and article summaries.
+- [Detailed site guide](https://www.wangyaodi.com/llms-full.txt): Sourced profile, hiring details, service scopes, open-source summary and article links.
 - [X](https://x.com/yorzi): Posts and updates.
 - [GitHub](https://github.com/yorzi): Code and maintained projects.
 - [LinkedIn](https://www.linkedin.com/in/yorzi/): Work history and recommendations.

@@ -86,6 +86,25 @@ def url_of(path):
     return r[:-5] if r.endswith(".html") else r
 
 
+def load_redirects():
+    """Load permanent redirects from public/_redirects as {source: target}."""
+    path = os.path.join(PUBLIC, "_redirects")
+    rules = {}
+    if not os.path.isfile(path):
+        return rules
+    for line in read(path).splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split()
+        if len(parts) >= 2:
+            rules[parts[0]] = parts[1]
+    return rules
+
+
+REDIRECTS = load_redirects()
+
+
 def file_for(urlpath):
     """The public file Cloudflare Pages serves for a URL path, or None."""
     p = os.path.join(PUBLIC, urlpath.lstrip("/"))
@@ -138,6 +157,10 @@ def check_link(where, target, base_url, html_ok=False):
     if parts.netloc == "wangyaodi.com":
         warn(where, f"{target} uses the apex host; link to www")
     path = parts.path or "/"
+    seen_paths = set()
+    while path not in seen_paths and file_for(path) is None and path in REDIRECTS:
+        seen_paths.add(path)
+        path = REDIRECTS[path]
     found = file_for(path)
     if found is None:
         err(where, f"broken link {target}")
