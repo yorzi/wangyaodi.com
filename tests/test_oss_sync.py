@@ -113,3 +113,47 @@ class ProjectDisplayTest(unittest.TestCase):
         self.assertIn("1 into Core and 7 into Alpha", result["llms_line"])
         self.assertIn("Core and Alpha", result["description"])
         self.assertIn('<details class="other-drawer">', result["projects"])
+
+
+class PageCountSyncTest(unittest.TestCase):
+    def setUp(self):
+        def prs(count):
+            return [{"number": n, "merged": "2026-12-01", "title": f"Change {n}"}
+                    for n in range(1, count + 1)]
+        self.data = {
+            "meta": {"author": "contributor", "last_verified": "2026-12-08"},
+            "projects": [
+                {"repo": "org/rails", "name": "Rails", "prs": prs(3)},
+                {"repo": "org/ruby_llm", "name": "RubyLLM", "prs": prs(2)},
+                {"repo": "org/activeagent", "name": "ActiveAgent", "prs": prs(1)},
+                {"repo": "org/ruby-sdk", "name": "MCP Ruby SDK", "prs": prs(1)},
+                {"repo": "org/lewsnetter", "name": "Lewsnetter", "prs": prs(1)},
+            ],
+        }
+
+    def test_index_updates_share_text_hero_bar_and_all_link(self):
+        meta = 'content="production AI workflows, and 278 merged upstream OSS pull requests."'
+        text = (meta + meta + meta
+                + '<div class="num">278</div><div class="lbl">Merged PRs · 17 in Rails</div>'
+                + '<span><strong>Rails</strong> 17 PRs</span>'
+                + '<span><strong>RubyLLM</strong> 86 PRs</span>'
+                + '<span><strong>ActiveAgent</strong> 39 PRs</span>'
+                + '<span><strong>MCP Ruby SDK</strong> 26 PRs</span>'
+                + '<span><strong>Lewsnetter</strong> 66 PRs</span>'
+                + '<a class="linked oss-bar-more" href="/oss">All 278 merged PRs →</a>')
+        out = sync["sync_index"](text, self.data)
+        self.assertEqual(out.count("and 8 merged upstream OSS pull requests."), 3)
+        self.assertIn('<div class="num">8</div><div class="lbl">Merged PRs · 3 in Rails</div>', out)
+        self.assertIn("<strong>Rails</strong> 3 PRs", out)
+        self.assertIn("<strong>MCP Ruby SDK</strong> 1 PRs", out)
+        self.assertIn("All 8 merged PRs →", out)
+
+    def test_services_updates_both_quoted_counts(self):
+        text = ('<a href="/oss">278 merged upstream PRs</a>'
+                '<a class="linked" href="/oss">Browse all 278 merged upstream PRs →</a>')
+        out = sync["sync_services"](text, self.data)
+        self.assertEqual(out.count("8 merged upstream PRs"), 2)
+
+    def test_drifted_page_fails_instead_of_skipping_the_count(self):
+        with self.assertRaises(SystemExit):
+            sync["sub_n"](r'\d+( merged upstream PRs)', "x", "no count here", "page", "count", 2)
