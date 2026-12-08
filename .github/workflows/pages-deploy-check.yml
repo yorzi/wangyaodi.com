@@ -42,16 +42,16 @@ jobs:
           set -euo pipefail
           body=$(mktemp)
           trap 'rm -f "$body"' EXIT
-          for path in /hire-me /ai-audits; do
+          for path in /hire-me /services /oss /blog/; do
             status=$(curl -sS --retry 2 --max-time 20 -o "$body" -w '%{http_code}' "$SITE$path")
             [[ "$status" == 200 ]]
             grep -Fq "rel=\"canonical\" href=\"$SITE$path\"" "$body"
           done
-          for path in /vibecare /vibecare.html; do
+          for path in /ai-audits /rails-maintenance /accessibility /vibecare /vibecare.html; do
             status=$(curl -sS --retry 2 --max-time 20 -o /dev/null -w '%{http_code}' "$SITE$path")
             [[ "$status" == 301 || "$status" == 308 ]]
             result=$(curl -sSL --retry 2 --max-time 20 -o /dev/null -w '%{http_code} %{url_effective}' "$SITE$path")
-            [[ "$result" == "200 $SITE/ai-audits" ]]
+            [[ "$result" == "200 $SITE/services" ]]
           done
           status=$(curl -sS --retry 2 --max-time 20 -o "$body" -w '%{http_code}' "$SITE/deploy-check-missing-$GITHUB_RUN_ID")
           [[ "$status" == 404 ]]
