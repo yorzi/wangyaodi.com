@@ -105,3 +105,11 @@ class ProjectDisplayTest(unittest.TestCase):
         self.data["meta"]["selected_projects"] = [p["repo"] for p in self.data["projects"]]
         result = sync["render"](self.data)
         self.assertNotIn("other-projects", result["projects"] + result["stats"])
+
+    def test_selected_projects_drive_lead_summary_and_collapsible_other_drawer(self):
+        self.data["meta"]["selected_projects"] = ["org/Core", "org/Alpha"]
+        result = sync["render"](self.data)
+        self.assertIn("1 into Core and 7 into Alpha", result["home"])
+        self.assertIn("1 into Core and 7 into Alpha", result["llms_line"])
+        self.assertIn("Core and Alpha", result["description"])
+        self.assertIn('<details class="other-drawer">', result["projects"])

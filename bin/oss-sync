@@ -458,12 +458,18 @@ def anchor(p):
     return "p-" + re.sub(r"[^a-z0-9]+", "-", p["repo"].split("/")[-1].lower()).strip("-")
 
 
+def lead_projects(data):
+    """Top editorial projects (from selected_projects when set, else by PR count)."""
+    selected, _ = split_projects(data["projects"], data["meta"].get("selected_projects", []))
+    return selected if selected else data["projects"]
+
+
 def fill(template, data):
-    projects = data["projects"]
+    lead = lead_projects(data)
     return template.format(
-        total=total_prs(data), projects=len(projects),
-        first=project_name(projects[0]),
-        second=project_name(projects[1]) if len(projects) > 1 else "Rails gems")
+        total=total_prs(data), projects=len(data["projects"]),
+        first=project_name(lead[0]),
+        second=project_name(lead[1]) if len(lead) > 1 else "Rails gems")
 
 
 def repo_prs_url(p):
@@ -588,22 +594,34 @@ def render(data):
     if others:
         heading = 'Other projects' if selected else 'Upstream projects'
         n_other = sum(len(p["prs"]) for p in others)
+        summary_meta = (f'{len(others)} project{"s" if len(others) != 1 else ""} · '
+                        f'{n_other} merged PR{"s" if n_other != 1 else ""}')
         proj += ['<section class="directory-band" id="other-projects" aria-labelledby="directory-heading">',
                  '  <div class="wrap">',
                  '    <div class="index-heading">',
                  f'      <h2 id="directory-heading">{heading}</h2>',
-                 f'      <p>{len(others)} project{"s" if len(others) != 1 else ""} · '
-                 f'{n_other} merged PR{"s" if n_other != 1 else ""}</p>', '    </div>',
-                 '    <ul class="project-index" role="list">']
-        for p in others:
-            proj += render_index_project(p)
-        proj += ['    </ul>', search_link, '  </div>', '</section>']
+                 f'      <p>{summary_meta}</p>', '    </div>']
+        if selected:
+            proj += ['    <details class="other-drawer">',
+                     f'      <summary><span>Show all {summary_meta}</span></summary>',
+                     '      <ul class="project-index" role="list">']
+            for p in others:
+                proj += ["  " + line for line in render_index_project(p)]
+            proj += ['      </ul>', '    </details>', search_link, '  </div>', '</section>']
+        else:
+            proj += ['    <ul class="project-index" role="list">']
+            for p in others:
+                proj += render_index_project(p)
+            proj += ['    </ul>', search_link, '  </div>', '</section>']
     out_projects = "\n".join(proj)
 
+    lead = lead_projects(data)
+    lead_first = lead[0]
+    lead_second = lead[1] if len(lead) > 1 else None
     llms_line = (f'- Open source: {n_total} pull requests merged upstream as of {verified}, '
                  f'across {n_projects} upstream projects, including '
-                 f'{len(flagship["prs"])} into {project_name(flagship)}'
-                 + (f' and {len(projects[1]["prs"])} into {project_name(projects[1])}' if n_projects > 1 else "")
+                 f'{len(lead_first["prs"])} into {project_name(lead_first)}'
+                 + (f' and {len(lead_second["prs"])} into {project_name(lead_second)}' if lead_second else "")
                  + f'. First upstream merge in {first}.')
 
     full = [f'As of {verified}, Andy has {n_total} pull requests merged upstream by project '
@@ -624,8 +642,8 @@ def render(data):
     home_signal = (
         f'        <p class="oss-signal reveal">'
         f'<strong>{n_total} merged upstream PRs</strong> across {n_projects} Ruby &amp; AI projects — including '
-        f'{len(flagship["prs"])} into {html.escape(project_name(flagship))}'
-        + (f' and {len(projects[1]["prs"])} into {html.escape(project_name(projects[1]))}' if n_projects > 1 else "")
+        f'{len(lead_first["prs"])} into {html.escape(project_name(lead_first))}'
+        + (f' and {len(lead_second["prs"])} into {html.escape(project_name(lead_second))}' if lead_second else "")
         + '. <a class="linked" href="/oss">See the open-source record &rarr;</a></p>'
     )
 
