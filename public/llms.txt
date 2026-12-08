@@ -30,6 +30,13 @@ Key facts:
 - [Open source](https://www.wangyaodi.com/oss): Pull requests merged upstream, grouped by project, and the Rails and RubyLLM extensions he maintains.
 - [Resume (PDF)](https://www.wangyaodi.com/share/Andy-Wang-Resume-2026-12-05.pdf): Full work history.
 
+## PR notes
+
+- [Pull request notes](https://www.wangyaodi.com/pr-notes/): Selected upstream fixes in Rails, ActiveAgent and RubyLLM, with diagrams, regression tests and lessons for other engineers.
+- [The savepoint Rails left open](https://www.wangyaodi.com/pr-notes/rails-59442): Rails #59442 traces an inner write that survived rollback through a Ractor proxy and the database connection that still owned the savepoint.
+- [Which worker owns this run?](https://www.wangyaodi.com/pr-notes/activeagent-664-674): ActiveAgent #664 and #674 use an atomic claim and a renewable lease to prevent duplicate generations and discard a lost worker’s late reply.
+- [One Gemini answer can take two requests](https://www.wangyaodi.com/pr-notes/rubyllm-1248): RubyLLM #1248 follows Gemini continuation tokens to assemble one assistant message, preserve a restart point and account for each provider request.
+
 ## Blog
 
 Every post is written with AI from Andy's own work, says how it was made, and has a Markdown copy at the same address with `.md` added.
