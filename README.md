@@ -136,8 +136,18 @@ git-ignored, so drafts never become public by accident.
 `data/oss.yml` is the record behind `/oss`: one block per upstream project,
 one entry per pull request that project's maintainers merged. Nothing in the
 numbers or lists is hand-written; `bin/oss-sync` reads the file and rewrites
-the generated parts of `public/index.html`, `public/oss.html`, `public/llms.txt`,
-`public/llms-full.txt` and the affected sitemap dates. The homepage date advances when its contribution summary changes.
+every place a live count appears: the share descriptions, hero stat and OSS
+bar on `public/index.html`, the fact strip and evaluation card on
+`public/hire-me.html`, the count in `public/services.html`, the stats and
+project lists on `public/oss.html`, the Open source sections of
+`public/llms.txt` and `public/llms-full.txt`, the live total quoted by the
+AI-native engineering post (with its `.md` copy), and the affected sitemap
+dates. The homepage date advances when its contribution summary changes.
+
+Each quoted count is replaced only when the expected number of matches is
+found, so a hand-added count makes `--check` fail instead of drifting. The
+five projects on the homepage bar and the hire-me card are the `HIGHLIGHTS`
+list in the script; change that list, and those two layouts, together.
 
 ```sh
 bin/oss-sync            # fetch new merged PRs from GitHub, then rebuild

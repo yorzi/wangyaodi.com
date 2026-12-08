@@ -5,11 +5,14 @@ data/oss.yml is the record: one block per upstream project, one entry per pull
 request a project's own maintainers merged. This script refreshes that file
 from GitHub, then regenerates every place the numbers and lists appear:
 
-  public/index.html     contribution summary in Background
+  public/index.html     share descriptions, hero stat, OSS bar, Background summary
+  public/hire-me.html   fact strip and evaluation-card counts
+  public/services.html  the "merged upstream PRs" count in the copy
   public/oss.html       stats and every project with its PRs
   public/llms.txt       the one-line open-source fact
   public/llms-full.txt  the Open source section
   public/sitemap.xml    lastmod for /oss and changes to the homepage summary
+  public/blog/…         a published post's live total, with its .md copy
 
 Usage:
   bin/oss-sync            fetch new merged PRs from GitHub, then render
@@ -33,15 +36,23 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "oss.yml")
 HOME = os.path.join(ROOT, "public", "index.html")
+HIRE = os.path.join(ROOT, "public", "hire-me.html")
+SERVICES = os.path.join(ROOT, "public", "services.html")
 PAGE = os.path.join(ROOT, "public", "oss.html")
 LLMS = os.path.join(ROOT, "public", "llms.txt")
 LLMS_FULL = os.path.join(ROOT, "public", "llms-full.txt")
 SITEMAP = os.path.join(ROOT, "public", "sitemap.xml")
+POST_MD = os.path.join(ROOT, "bin", "post-md")
+# Posts that quote the live /oss total rather than a snapshot of their own.
+# Each entry is the HTML post; its .md copy is regenerated from it.
+BLOG = os.path.join(ROOT, "public", "blog", "ai-native-engineering-in-open-source.html")
+BLOG_MD = BLOG[:-5] + ".md"
 SITE = "https://www.wangyaodi.com"
 
 # A short row of references leaves room for the link to the full record.
@@ -677,10 +688,107 @@ def subst(pattern, repl, text, where, what, flags=re.S):
     return new
 
 
+def sub_n(pattern, repl, text, where, what, n, flags=0):
+    """Replace exactly n matches; any other count means the page drifted."""
+    new, found = re.subn(pattern, repl, text, flags=flags)
+    if found != n:
+        raise SystemExit(f"{where}: expected {n} × {what}, found {found}; update bin/oss-sync")
+    return new
+
+
+# The five projects quoted on the homepage bar and the hire-me card, in the
+# order those pages list them.
+HIGHLIGHTS = ("Rails", "RubyLLM", "ActiveAgent", "MCP Ruby SDK", "Lewsnetter")
+
+
+def highlight_counts(data):
+    counts = {project_name(p): len(p["prs"]) for p in data["projects"]}
+    missing = [name for name in HIGHLIGHTS if name not in counts]
+    if missing:
+        raise SystemExit(f"data/oss.yml: no merges left for {', '.join(missing)}; "
+                         "update the homepage bar and hire-me card in bin/oss-sync")
+    return counts
+
+
+def sync_index(text, data):
+    total = total_prs(data)
+    counts = highlight_counts(data)
+    text = sub_n(r'\d+( merged upstream OSS pull requests)',
+                 lambda m: f'{total}{m.group(1)}',
+                 text, "public/index.html", "the share description", 3)
+    text = sub_n(r'(<div class="num">)\d+(</div><div class="lbl">Merged PRs · )\d+( in Rails</div>)',
+                 lambda m: f'{m.group(1)}{total}{m.group(2)}{counts["Rails"]}{m.group(3)}',
+                 text, "public/index.html", "the hero stats cell", 1)
+    for name in HIGHLIGHTS:
+        text = sub_n(rf'(<strong>{re.escape(name)}</strong> )\d+( PRs)',
+                     lambda m, n=counts[name]: f'{m.group(1)}{n}{m.group(2)}',
+                     text, "public/index.html", f"the {name} OSS bar count", 1)
+    text = sub_n(r'(All )\d+( merged PRs →)',
+                 lambda m: f'{m.group(1)}{total}{m.group(2)}',
+                 text, "public/index.html", 'the "All … merged PRs" link', 1)
+    return text
+
+
+def sync_hire(text, data):
+    total = total_prs(data)
+    counts = highlight_counts(data)
+    text = sub_n(r'(<div class="num">)\d+(</div><div class="lbl">Merged PRs · )\d+( in Rails</div>)',
+                 lambda m: f'{m.group(1)}{total}{m.group(2)}{counts["Rails"]}{m.group(3)}',
+                 text, "public/hire-me.html", "the fact-strip cell", 1)
+    text = sub_n(r'(Open-source record \()\d+( merged PRs\))',
+                 lambda m: f'{m.group(1)}{total}{m.group(2)}',
+                 text, "public/hire-me.html", "the evaluation-card count", 1)
+    sentence = ("Upstream merges across "
+                + ", ".join(f"{name} ({counts[name]})" for name in HIGHLIGHTS[:-1])
+                + f" and {HIGHLIGHTS[-1]} ({counts[HIGHLIGHTS[-1]]}).")
+    text = sub_n(r'Upstream merges across Rails \(\d+\), RubyLLM \(\d+\), ActiveAgent \(\d+\), '
+                 r'MCP Ruby SDK \(\d+\) and Lewsnetter \(\d+\)\.',
+                 lambda m: sentence, text, "public/hire-me.html",
+                 "the project-count sentence", 1)
+    return text
+
+
+def sync_services(text, data):
+    total = total_prs(data)
+    return sub_n(r'\d+( merged upstream PRs)', lambda m: f'{total}{m.group(1)}',
+                 text, "public/services.html", "the merged-PR count", 2)
+
+
+def sync_blog(text, data):
+    total, projects = total_prs(data), len(data["projects"])
+    where = "public/blog/ai-native-engineering-in-open-source.html"
+    text = sub_n(r'(part of the )\d+( merged pull requests across )\d+( projects on my)',
+                 lambda m: f'{m.group(1)}{total}{m.group(2)}{projects}{m.group(3)}',
+                 text, where, "the live total in the opening section", 1)
+    text = sub_n(r'(breaks down all )\d+( merged pull requests by project)',
+                 lambda m: f'{m.group(1)}{total}{m.group(2)}',
+                 text, where, "the live total before the limits section", 1)
+    text = sub_n(r'(my open-source record \(<a href="/oss"><code>/oss</code></a>, )'
+                 r'\d+( merged PRs across )\d+( projects\))',
+                 lambda m: f'{m.group(1)}{total}{m.group(2)}{projects}{m.group(3)}',
+                 text, where, "the live total in How this post was made", 1)
+    text = sub_n(r'(GitHub links for )\d+( merged upstream pull requests across )\d+( projects</li>)',
+                 lambda m: f'{m.group(1)}{total}{m.group(2)}{projects}{m.group(3)}',
+                 text, where, "the live total in References", 1)
+    return text
+
+
+def post_markdown(html_text):
+    """The .md copy bin/post-md would write for this HTML."""
+    with tempfile.TemporaryDirectory() as tmp:
+        source = os.path.join(tmp, "post.html")
+        Path(source).write_text(html_text, encoding="utf-8")
+        run = subprocess.run([sys.executable, POST_MD, source], capture_output=True, text=True)
+        if run.returncode:
+            raise SystemExit(f"bin/post-md failed: {run.stderr.strip()}")
+        return Path(source[:-5] + ".md").read_text(encoding="utf-8")
+
+
 def build(texts, data):
     """Return the expected content of every target file."""
     r = render(data)
     home = replace_region(texts[HOME], "home", r["home"], "public/index.html", indent="        ")
+    home = sync_index(home, data)
     page = texts[PAGE]
     for region in ("stats", "projects"):
         page = replace_region(page, region, r[region], "public/oss.html")
@@ -705,14 +813,27 @@ def build(texts, data):
 
     full = subst(r'(Last updated )(\d{1,2} [A-Za-z]+ \d{4})', full_date,
                  full, "public/llms-full.txt", "the last-updated date")
+    blog = sync_blog(texts[BLOG], data)
     paths = ["/oss"]
     if home != texts[HOME]:
         paths.append("/")
+    if blog != texts[BLOG]:
+        paths.append("/blog/ai-native-engineering-in-open-source")
     sitemap = texts[SITEMAP]
     for path in paths:
         sitemap = subst(rf'(<loc>{re.escape(SITE + path)}</loc>\s*<lastmod>)([^<]+)(</lastmod>)',
                         advance_date, sitemap, "public/sitemap.xml", f"the {path} entry with a lastmod")
-    return {HOME: home, PAGE: page, LLMS: llms, LLMS_FULL: full, SITEMAP: sitemap}
+    return {
+        HOME: home,
+        HIRE: sync_hire(texts[HIRE], data),
+        SERVICES: sync_services(texts[SERVICES], data),
+        PAGE: page,
+        LLMS: llms,
+        LLMS_FULL: full,
+        SITEMAP: sitemap,
+        BLOG: blog,
+        BLOG_MD: post_markdown(blog),
+    }
 
 
 # ─────────────────────────────  main  ─────────────────────────────
@@ -741,7 +862,8 @@ def main():
         found = fetch_merged(data["meta"], known, "--full" in args)
         data = merge_data(data, found, "--full" in args)
 
-    texts = {p: open(p, encoding="utf-8").read() for p in (HOME, PAGE, LLMS, LLMS_FULL, SITEMAP)}
+    texts = {p: Path(p).read_text(encoding="utf-8") if os.path.exists(p) else ""
+             for p in (HOME, HIRE, SERVICES, PAGE, LLMS, LLMS_FULL, SITEMAP, BLOG, BLOG_MD)}
     expected = build(texts, data)
     if not args & {"--check", "--render"}:
         # Validate every generated region before replacing the source record.
