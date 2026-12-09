@@ -756,6 +756,9 @@ projects:
       - number: 60216
         merged: "2026-12-08"
         title: "Preserve nested Active Job deserialization errors"
+      - number: 60176
+        merged: "2026-12-08"
+        title: "Honor literal test paths containing glob characters"
       - number: 60193
         merged: "2026-12-07"
         title: "Remove the requested PostgreSQL unique constraint when given `using_index`"
