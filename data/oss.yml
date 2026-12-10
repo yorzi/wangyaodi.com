@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-10"
+  last_verified: "2026-12-11"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -765,6 +765,9 @@ projects:
     about: "A full-stack Ruby framework for building web applications."
     contribution: "I fixed Active Record query, constraint and savepoint rollback bugs, Active Storage tempfile ownership, and Action Pack and Railties edge cases."
     prs:
+      - number: 60275
+        merged: "2026-12-10"
+        title: "Preserve the storage service in structured events"
       - number: 60216
         merged: "2026-12-08"
         title: "Preserve nested Active Job deserialization errors"
@@ -1056,6 +1059,13 @@ projects:
         merged: "2026-10-17"
         title: "Skip the real Wrangler test when templates are not built"
         summary: "Skip the real Wrangler test when templates aren't built"
+  - repo: "ruby/json"
+    name: "json"
+    about: "JSON implementation for Ruby"
+    prs:
+      - number: 1165
+        merged: "2026-12-10"
+        title: "Document how to preserve large identifiers in RFC 8785 mode"
   - repo: "sparklemotion/sqlite3-ruby"
     name: "sqlite3-ruby"
     about: "Ruby bindings for the SQLite3 embedded database"

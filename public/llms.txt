@@ -7,7 +7,7 @@ Key facts:
 - Core skills: Ruby on Rails (Rails 5–8, Hotwire, Solid Queue, Sidekiq), production AI in Rails (RubyLLM, ActiveAgent, MCP, structured outputs, tool calls, evals, cost control), PostgreSQL, React and TypeScript, Kamal and Docker.
 - Career: software engineer in Beijing from 2005; Ruby on Rails developer and later senior product manager at Idapted/Eleutian (2008–2011); remote senior Rails engineer at Intridea with US teams (2011–2015); independent Rails and React engineer (2015–2019); Ruby on Rails engineer at Spire Health (2019–2020); independent product engineer since 2020; senior Rails and AI product engineer at Adwave (2025–2026).
 - Selected work: AI video ad generation and campaign workflows at Adwave; a Rails and Stripe booking and payments platform for swimming lessons (since 2020); a client portal for connected health devices at Spire Health.
-- Open source: 287 pull requests merged upstream as of 10 December 2026, across 21 upstream projects, including 86 into RubyLLM and 19 into Rails. First upstream merge in 2014.
+- Open source: 289 pull requests merged upstream as of 11 December 2026, across 22 upstream projects, including 86 into RubyLLM and 20 into Rails. First upstream merge in 2014.
 - Target roles: Senior / Staff Ruby on Rails Engineer, Senior AI Product Engineer (Rails / Full-Stack), Applied AI / Agent Reliability Engineer. Full-time remote employment or long-term direct contract from UTC+8 with US and European overlap.
 - Contact: wangyaodi@gmail.com. Direct work—no agency or recruiter intermediary.
 
