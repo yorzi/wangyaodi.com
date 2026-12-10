@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-09"
+  last_verified: "2026-12-10"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -315,6 +315,15 @@ projects:
     about: "A Rails app for sending newsletters and email sequences through Amazon SES."
     contribution: "I fixed contact counts, stopped old clicks from changing a new enrollment, and prevented canceled campaigns from sending."
     prs:
+      - number: 204
+        merged: "2026-12-09"
+        title: "fix(ai): identify untracked engagement in plain-text postmortems"
+      - number: 202
+        merged: "2026-12-09"
+        title: "fix(sequences): honor the exit segment at the end of a finish wait"
+      - number: 200
+        merged: "2026-12-09"
+        title: "fix(api): preserve subscriber attributes in regular writes"
       - number: 197
         merged: "2026-12-07"
         title: "fix(lewsnetter-rails): handle delete connection errors"
@@ -661,6 +670,9 @@ projects:
     about: "The official Ruby library for building Model Context Protocol clients and servers."
     contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
     prs:
+      - number: 773
+        merged: "2026-12-09"
+        title: "fix: preserve string-keyed resource read results"
       - number: 775
         merged: "2026-12-08"
         title: "docs: use symbol keys in prompt template examples"
