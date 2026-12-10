@@ -814,19 +814,20 @@ def build(texts, data):
     full = subst(r'(Last updated )(\d{1,2} [A-Za-z]+ \d{4})', full_date,
                  full, "public/llms-full.txt", "the last-updated date")
     blog = sync_blog(texts[BLOG], data)
-    paths = ["/oss"]
-    if home != texts[HOME]:
-        paths.append("/")
-    if blog != texts[BLOG]:
-        paths.append("/blog/ai-native-engineering-in-open-source")
+    hire = sync_hire(texts[HIRE], data)
+    services = sync_services(texts[SERVICES], data)
+    # Every page that quotes the record moves its sitemap lastmod to this
+    # verification date; advance_date never moves one backwards, so a rerun
+    # on the same record leaves the file unchanged.
+    paths = ["/", "/hire-me", "/services", "/oss", "/blog/ai-native-engineering-in-open-source"]
     sitemap = texts[SITEMAP]
     for path in paths:
         sitemap = subst(rf'(<loc>{re.escape(SITE + path)}</loc>\s*<lastmod>)([^<]+)(</lastmod>)',
                         advance_date, sitemap, "public/sitemap.xml", f"the {path} entry with a lastmod")
     return {
         HOME: home,
-        HIRE: sync_hire(texts[HIRE], data),
-        SERVICES: sync_services(texts[SERVICES], data),
+        HIRE: hire,
+        SERVICES: services,
         PAGE: page,
         LLMS: llms,
         LLMS_FULL: full,
