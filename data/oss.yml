@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-09"
+  last_verified: "2026-12-17"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -35,6 +35,54 @@ projects:
     about: "A Ruby library for calling AI providers through one API and storing conversations in Rails."
     contribution: "I fixed file listings during concurrent writes, made cancellation reach child tasks, and kept long Gemini replies in one chat turn."
     prs:
+      - number: 2027
+        merged: "2026-12-15"
+        title: "Record only tool results actually omitted by compaction"
+      - number: 2025
+        merged: "2026-12-15"
+        title: "Keep saved compaction messages on the next chat turn"
+      - number: 2010
+        merged: "2026-12-13"
+        title: "Match end anchors in CRLF files with search_files"
+      - number: 2008
+        merged: "2026-12-13"
+        title: "Keep the declared MIME type when renaming uploads"
+      - number: 2006
+        merged: "2026-12-13"
+        title: "Keep Mistral usage reported before a tool stream fails"
+      - number: 2004
+        merged: "2026-12-13"
+        title: "Evaluate the answer, not the compaction written after it"
+      - number: 2000
+        merged: "2026-12-13"
+        title: "Encode non-ASCII literals in MCP resource templates"
+      - number: 1998
+        merged: "2026-12-13"
+        title: "Materialize finite lazy evaluation datasets once"
+      - number: 1996
+        merged: "2026-12-13"
+        title: "Read Office attributes with whitespace around equals"
+      - number: 1990
+        merged: "2026-12-13"
+        title: "Pass streamed citation spans to Perplexity's parser"
+      - number: 1988
+        merged: "2026-12-13"
+        title: "Prepare Bedrock Mantle Claude requests like Anthropic"
+      - number: 1977
+        merged: "2026-12-13"
+        title: "Escape NUL before building rich text message content"
+      - number: 1975
+        merged: "2026-12-13"
+        title: "Stop interrupted MCP subscriptions before retrying"
+      - number: 1972
+        merged: "2026-12-13"
+        title: "Keep the content type of pending Rails uploads"
+      - number: 1970
+        merged: "2026-12-13"
+        title: "Keep queued messages when extraction is interrupted"
+      - number: 1968
+        merged: "2026-12-13"
+        title: "Guard converted text by file digest and content type"
       - number: 1955
         merged: "2026-12-05"
         title: "Resume the task that asked a question"
@@ -315,6 +363,81 @@ projects:
     about: "A Rails app for sending newsletters and email sequences through Amazon SES."
     contribution: "I fixed contact counts, stopped old clicks from changing a new enrollment, and prevented canceled campaigns from sending."
     prs:
+      - number: 267
+        merged: "2026-12-17"
+        title: "fix(mcp): report why campaigns_delete keeps a sequence step's email"
+      - number: 265
+        merged: "2026-12-17"
+        title: "fix(mcp): report an unparseable timestamp as invalid arguments"
+      - number: 263
+        merged: "2026-12-17"
+        title: "fix(segments): ignore a preview that a newer one has replaced"
+      - number: 261
+        merged: "2026-12-17"
+        title: "fix(agent): show the new message when it declines a pending call"
+      - number: 259
+        merged: "2026-12-17"
+        title: "fix(segments): clear a date when a rule switches to a day window"
+      - number: 257
+        merged: "2026-12-17"
+        title: "fix(ai): report a failed draft to the editor instead of stub copy"
+      - number: 255
+        merged: "2026-12-17"
+        title: "fix(segments): match numeric list members by their text"
+      - number: 249
+        merged: "2026-12-14"
+        title: "fix(sequences): parse padded delays in base ten"
+      - number: 247
+        merged: "2026-12-14"
+        title: "fix(sequences): require a gap claim before sending"
+      - number: 245
+        merged: "2026-12-14"
+        title: "fix(segments): keep sequences valid when their segment is deleted"
+      - number: 243
+        merged: "2026-12-14"
+        title: "fix(teams): destroy campaigns before their segments"
+      - number: 241
+        merged: "2026-12-14"
+        title: "fix(campaigns): release a reclaimed slot after a failed resume"
+      - number: 239
+        merged: "2026-12-14"
+        title: "fix(subscribers): store blank external IDs as null"
+      - number: 237
+        merged: "2026-12-14"
+        title: "fix(segments): report a blocked segment deletion"
+      - number: 232
+        merged: "2026-12-12"
+        title: "fix(campaigns): order recipients by latest activity"
+      - number: 230
+        merged: "2026-12-12"
+        title: "fix(campaigns): show suppressed deliveries in engagement"
+      - number: 228
+        merged: "2026-12-12"
+        title: "fix(campaigns): use the recorded send count in the heading"
+      - number: 226
+        merged: "2026-12-12"
+        title: "fix(campaigns): recover every send count on resume"
+      - number: 223
+        merged: "2026-12-11"
+        title: "fix(ses): list SES identities from every page"
+      - number: 221
+        merged: "2026-12-11"
+        title: "fix(timeline): rank deliveries by the click the timeline shows"
+      - number: 219
+        merged: "2026-12-11"
+        title: "fix(lewsnetter-rails): keep subscriber settings per model class"
+      - number: 217
+        merged: "2026-12-11"
+        title: "fix(ses): wire SNS events to the team's configuration set"
+      - number: 204
+        merged: "2026-12-09"
+        title: "fix(ai): identify untracked engagement in plain-text postmortems"
+      - number: 202
+        merged: "2026-12-09"
+        title: "fix(sequences): honor the exit segment at the end of a finish wait"
+      - number: 200
+        merged: "2026-12-09"
+        title: "fix(api): preserve subscriber attributes in regular writes"
       - number: 197
         merged: "2026-12-07"
         title: "fix(lewsnetter-rails): handle delete connection errors"
@@ -661,6 +784,33 @@ projects:
     about: "The official Ruby library for building Model Context Protocol clients and servers."
     contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
     prs:
+      - number: 817
+        merged: "2026-12-17"
+        title: "fix: validate the JSON-RPC envelope of subscriptions/listen"
+      - number: 801
+        merged: "2026-12-17"
+        title: "fix: report current server info after it is changed"
+      - number: 797
+        merged: "2026-12-16"
+        title: "fix: honor string keys in declared server capabilities"
+      - number: 803
+        merged: "2026-12-14"
+        title: "docs: use keyword arguments in tool block examples"
+      - number: 799
+        merged: "2026-12-14"
+        title: "fix: release pending requests when cancellation delivery fails"
+      - number: 788
+        merged: "2026-12-13"
+        title: "fix: normalize Symbol tool and prompt names"
+      - number: 786
+        merged: "2026-12-13"
+        title: "fix: require a prompt name at registration"
+      - number: 784
+        merged: "2026-12-12"
+        title: "fix: require a tool name at registration"
+      - number: 773
+        merged: "2026-12-09"
+        title: "fix: preserve string-keyed resource read results"
       - number: 775
         merged: "2026-12-08"
         title: "docs: use symbol keys in prompt template examples"
@@ -753,6 +903,36 @@ projects:
     about: "A full-stack Ruby framework for building web applications."
     contribution: "I fixed Active Record query, constraint and savepoint rollback bugs, Active Storage tempfile ownership, and Action Pack and Railties edge cases."
     prs:
+      - number: 60636
+        merged: "2026-12-16"
+        title: "Discard variant jobs when the blob's file is missing"
+      - number: 60635
+        merged: "2026-12-16"
+        title: "Schedule jobs by the calendar when wait: is a calendar duration"
+      - number: 60498
+        merged: "2026-12-16"
+        title: "Run directories and globs given along with a test line"
+      - number: 60559
+        merged: "2026-12-15"
+        title: "Return early from in_batches when the limit is zero"
+      - number: 60497
+        merged: "2026-12-15"
+        title: "Compose blobs on the service of the given blobs"
+      - number: 60194
+        merged: "2026-12-15"
+        title: "Preserve explicit `nil` for default-function columns with partial inserts"
+      - number: 60167
+        merged: "2026-12-15"
+        title: "Skip unrelated source files when filtering tests by line"
+      - number: 60499
+        merged: "2026-12-14"
+        title: "Keep every column of a SQL list when emulating DISTINCT ON"
+      - number: 59440
+        merged: "2026-12-14"
+        title: "Return falsy from save when before_commit rolls back"
+      - number: 60275
+        merged: "2026-12-10"
+        title: "Preserve the storage service in structured events"
       - number: 60216
         merged: "2026-12-08"
         title: "Preserve nested Active Job deserialization errors"
@@ -819,6 +999,9 @@ projects:
     about: "A Ruby library that lets a method use either Ruby code or an LLM to produce the same type of result."
     contribution: "I fixed label validation and request tracking in the Coolhand integration and capped timeouts for OpenAI-compatible providers."
     prs:
+      - number: 178
+        merged: "2026-12-11"
+        title: "Check reserved judgment params in custom harnesses"
       - number: 192
         merged: "2026-12-07"
         title: "Accept Ruby challengers when verifying pure LLM methods"
@@ -1008,6 +1191,13 @@ projects:
         merged: "2014-08-26"
         title: "fix admin file uploading issue by adding params filter"
         summary: "Fix admin file uploads by filtering params"
+  - repo: "docling-project/docling"
+    name: "docling"
+    about: "Get your documents ready for gen AI"
+    prs:
+      - number: 5859
+        merged: "2026-12-11"
+        title: "fix(latex): decode a source with a byte-order mark in its encoding"
   - repo: "kreeti/kt-paperclip"
     name: "kt-paperclip"
     about: "A Rails library for attaching files to Active Record models."
@@ -1044,6 +1234,13 @@ projects:
         merged: "2026-10-17"
         title: "Skip the real Wrangler test when templates are not built"
         summary: "Skip the real Wrangler test when templates aren't built"
+  - repo: "ruby/json"
+    name: "json"
+    about: "JSON implementation for Ruby"
+    prs:
+      - number: 1165
+        merged: "2026-12-10"
+        title: "Document how to preserve large identifiers in RFC 8785 mode"
   - repo: "sparklemotion/sqlite3-ruby"
     name: "sqlite3-ruby"
     about: "Ruby bindings for the SQLite3 embedded database"
