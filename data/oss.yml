@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-11"
+  last_verified: "2026-12-12"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -315,6 +315,18 @@ projects:
     about: "A Rails app for sending newsletters and email sequences through Amazon SES."
     contribution: "I fixed contact counts, stopped old clicks from changing a new enrollment, and prevented canceled campaigns from sending."
     prs:
+      - number: 223
+        merged: "2026-12-11"
+        title: "fix(ses): list SES identities from every page"
+      - number: 221
+        merged: "2026-12-11"
+        title: "fix(timeline): rank deliveries by the click the timeline shows"
+      - number: 219
+        merged: "2026-12-11"
+        title: "fix(lewsnetter-rails): keep subscriber settings per model class"
+      - number: 217
+        merged: "2026-12-11"
+        title: "fix(ses): wire SNS events to the team's configuration set"
       - number: 204
         merged: "2026-12-09"
         title: "fix(ai): identify untracked engagement in plain-text postmortems"
@@ -834,6 +846,9 @@ projects:
     about: "A Ruby library that lets a method use either Ruby code or an LLM to produce the same type of result."
     contribution: "I fixed label validation and request tracking in the Coolhand integration and capped timeouts for OpenAI-compatible providers."
     prs:
+      - number: 178
+        merged: "2026-12-11"
+        title: "Check reserved judgment params in custom harnesses"
       - number: 192
         merged: "2026-12-07"
         title: "Accept Ruby challengers when verifying pure LLM methods"
@@ -1023,6 +1038,13 @@ projects:
         merged: "2014-08-26"
         title: "fix admin file uploading issue by adding params filter"
         summary: "Fix admin file uploads by filtering params"
+  - repo: "docling-project/docling"
+    name: "docling"
+    about: "Get your documents ready for gen AI"
+    prs:
+      - number: 5859
+        merged: "2026-12-11"
+        title: "fix(latex): decode a source with a byte-order mark in its encoding"
   - repo: "kreeti/kt-paperclip"
     name: "kt-paperclip"
     about: "A Rails library for attaching files to Active Record models."
