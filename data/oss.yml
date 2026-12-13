@@ -35,6 +35,48 @@ projects:
     about: "A Ruby library for calling AI providers through one API and storing conversations in Rails."
     contribution: "I fixed file listings during concurrent writes, made cancellation reach child tasks, and kept long Gemini replies in one chat turn."
     prs:
+      - number: 2010
+        merged: "2026-12-13"
+        title: "Match end anchors in CRLF files with search_files"
+      - number: 2008
+        merged: "2026-12-13"
+        title: "Keep the declared MIME type when renaming uploads"
+      - number: 2006
+        merged: "2026-12-13"
+        title: "Keep Mistral usage reported before a tool stream fails"
+      - number: 2004
+        merged: "2026-12-13"
+        title: "Evaluate the answer, not the compaction written after it"
+      - number: 2000
+        merged: "2026-12-13"
+        title: "Encode non-ASCII literals in MCP resource templates"
+      - number: 1998
+        merged: "2026-12-13"
+        title: "Materialize finite lazy evaluation datasets once"
+      - number: 1996
+        merged: "2026-12-13"
+        title: "Read Office attributes with whitespace around equals"
+      - number: 1990
+        merged: "2026-12-13"
+        title: "Pass streamed citation spans to Perplexity's parser"
+      - number: 1988
+        merged: "2026-12-13"
+        title: "Prepare Bedrock Mantle Claude requests like Anthropic"
+      - number: 1977
+        merged: "2026-12-13"
+        title: "Escape NUL before building rich text message content"
+      - number: 1975
+        merged: "2026-12-13"
+        title: "Stop interrupted MCP subscriptions before retrying"
+      - number: 1972
+        merged: "2026-12-13"
+        title: "Keep the content type of pending Rails uploads"
+      - number: 1970
+        merged: "2026-12-13"
+        title: "Keep queued messages when extraction is interrupted"
+      - number: 1968
+        merged: "2026-12-13"
+        title: "Guard converted text by file digest and content type"
       - number: 1955
         merged: "2026-12-05"
         title: "Resume the task that asked a question"
@@ -694,6 +736,9 @@ projects:
     about: "The official Ruby library for building Model Context Protocol clients and servers."
     contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
     prs:
+      - number: 788
+        merged: "2026-12-13"
+        title: "fix: normalize Symbol tool and prompt names"
       - number: 784
         merged: "2026-12-12"
         title: "fix: require a tool name at registration"
