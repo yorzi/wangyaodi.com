@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-12"
+  last_verified: "2026-12-13"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -315,6 +315,18 @@ projects:
     about: "A Rails app for sending newsletters and email sequences through Amazon SES."
     contribution: "I fixed contact counts, stopped old clicks from changing a new enrollment, and prevented canceled campaigns from sending."
     prs:
+      - number: 232
+        merged: "2026-12-12"
+        title: "fix(campaigns): order recipients by latest activity"
+      - number: 230
+        merged: "2026-12-12"
+        title: "fix(campaigns): show suppressed deliveries in engagement"
+      - number: 228
+        merged: "2026-12-12"
+        title: "fix(campaigns): use the recorded send count in the heading"
+      - number: 226
+        merged: "2026-12-12"
+        title: "fix(campaigns): recover every send count on resume"
       - number: 223
         merged: "2026-12-11"
         title: "fix(ses): list SES identities from every page"
@@ -682,6 +694,9 @@ projects:
     about: "The official Ruby library for building Model Context Protocol clients and servers."
     contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
     prs:
+      - number: 784
+        merged: "2026-12-12"
+        title: "fix: require a tool name at registration"
       - number: 773
         merged: "2026-12-09"
         title: "fix: preserve string-keyed resource read results"
