@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-13"
+  last_verified: "2026-12-14"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -736,9 +736,18 @@ projects:
     about: "The official Ruby library for building Model Context Protocol clients and servers."
     contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
     prs:
+      - number: 803
+        merged: "2026-12-14"
+        title: "docs: use keyword arguments in tool block examples"
+      - number: 799
+        merged: "2026-12-14"
+        title: "fix: release pending requests when cancellation delivery fails"
       - number: 788
         merged: "2026-12-13"
         title: "fix: normalize Symbol tool and prompt names"
+      - number: 786
+        merged: "2026-12-13"
+        title: "fix: require a prompt name at registration"
       - number: 784
         merged: "2026-12-12"
         title: "fix: require a tool name at registration"
@@ -837,6 +846,12 @@ projects:
     about: "A full-stack Ruby framework for building web applications."
     contribution: "I fixed Active Record query, constraint and savepoint rollback bugs, Active Storage tempfile ownership, and Action Pack and Railties edge cases."
     prs:
+      - number: 60499
+        merged: "2026-12-14"
+        title: "Keep every column of a SQL list when emulating DISTINCT ON"
+      - number: 59440
+        merged: "2026-12-14"
+        title: "Return falsy from save when before_commit rolls back"
       - number: 60275
         merged: "2026-12-10"
         title: "Preserve the storage service in structured events"
