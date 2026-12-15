@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-14"
+  last_verified: "2026-12-15"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -357,6 +357,27 @@ projects:
     about: "A Rails app for sending newsletters and email sequences through Amazon SES."
     contribution: "I fixed contact counts, stopped old clicks from changing a new enrollment, and prevented canceled campaigns from sending."
     prs:
+      - number: 249
+        merged: "2026-12-14"
+        title: "fix(sequences): parse padded delays in base ten"
+      - number: 247
+        merged: "2026-12-14"
+        title: "fix(sequences): require a gap claim before sending"
+      - number: 245
+        merged: "2026-12-14"
+        title: "fix(segments): keep sequences valid when their segment is deleted"
+      - number: 243
+        merged: "2026-12-14"
+        title: "fix(teams): destroy campaigns before their segments"
+      - number: 241
+        merged: "2026-12-14"
+        title: "fix(campaigns): release a reclaimed slot after a failed resume"
+      - number: 239
+        merged: "2026-12-14"
+        title: "fix(subscribers): store blank external IDs as null"
+      - number: 237
+        merged: "2026-12-14"
+        title: "fix(segments): report a blocked segment deletion"
       - number: 232
         merged: "2026-12-12"
         title: "fix(campaigns): order recipients by latest activity"
