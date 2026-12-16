@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-15"
+  last_verified: "2026-12-16"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -35,6 +35,12 @@ projects:
     about: "A Ruby library for calling AI providers through one API and storing conversations in Rails."
     contribution: "I fixed file listings during concurrent writes, made cancellation reach child tasks, and kept long Gemini replies in one chat turn."
     prs:
+      - number: 2027
+        merged: "2026-12-15"
+        title: "Record only tool results actually omitted by compaction"
+      - number: 2025
+        merged: "2026-12-15"
+        title: "Keep saved compaction messages on the next chat turn"
       - number: 2010
         merged: "2026-12-13"
         title: "Match end anchors in CRLF files with search_files"
@@ -867,6 +873,18 @@ projects:
     about: "A full-stack Ruby framework for building web applications."
     contribution: "I fixed Active Record query, constraint and savepoint rollback bugs, Active Storage tempfile ownership, and Action Pack and Railties edge cases."
     prs:
+      - number: 60559
+        merged: "2026-12-15"
+        title: "Return early from in_batches when the limit is zero"
+      - number: 60497
+        merged: "2026-12-15"
+        title: "Compose blobs on the service of the given blobs"
+      - number: 60194
+        merged: "2026-12-15"
+        title: "Preserve explicit `nil` for default-function columns with partial inserts"
+      - number: 60167
+        merged: "2026-12-15"
+        title: "Skip unrelated source files when filtering tests by line"
       - number: 60499
         merged: "2026-12-14"
         title: "Keep every column of a SQL list when emulating DISTINCT ON"
