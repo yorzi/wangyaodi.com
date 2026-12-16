@@ -873,6 +873,9 @@ projects:
     about: "A full-stack Ruby framework for building web applications."
     contribution: "I fixed Active Record query, constraint and savepoint rollback bugs, Active Storage tempfile ownership, and Action Pack and Railties edge cases."
     prs:
+      - number: 60498
+        merged: "2026-12-16"
+        title: "Run directories and globs given along with a test line"
       - number: 60559
         merged: "2026-12-15"
         title: "Return early from in_batches when the limit is zero"
