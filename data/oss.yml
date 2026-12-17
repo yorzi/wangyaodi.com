@@ -784,6 +784,12 @@ projects:
     about: "The official Ruby library for building Model Context Protocol clients and servers."
     contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
     prs:
+      - number: 817
+        merged: "2026-12-17"
+        title: "fix: validate the JSON-RPC envelope of subscriptions/listen"
+      - number: 801
+        merged: "2026-12-17"
+        title: "fix: report current server info after it is changed"
       - number: 797
         merged: "2026-12-16"
         title: "fix: honor string keys in declared server capabilities"
