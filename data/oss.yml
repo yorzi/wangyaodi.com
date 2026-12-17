@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-16"
+  last_verified: "2026-12-17"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -363,6 +363,27 @@ projects:
     about: "A Rails app for sending newsletters and email sequences through Amazon SES."
     contribution: "I fixed contact counts, stopped old clicks from changing a new enrollment, and prevented canceled campaigns from sending."
     prs:
+      - number: 267
+        merged: "2026-12-17"
+        title: "fix(mcp): report why campaigns_delete keeps a sequence step's email"
+      - number: 265
+        merged: "2026-12-17"
+        title: "fix(mcp): report an unparseable timestamp as invalid arguments"
+      - number: 263
+        merged: "2026-12-17"
+        title: "fix(segments): ignore a preview that a newer one has replaced"
+      - number: 261
+        merged: "2026-12-17"
+        title: "fix(agent): show the new message when it declines a pending call"
+      - number: 259
+        merged: "2026-12-17"
+        title: "fix(segments): clear a date when a rule switches to a day window"
+      - number: 257
+        merged: "2026-12-17"
+        title: "fix(ai): report a failed draft to the editor instead of stub copy"
+      - number: 255
+        merged: "2026-12-17"
+        title: "fix(segments): match numeric list members by their text"
       - number: 249
         merged: "2026-12-14"
         title: "fix(sequences): parse padded delays in base ten"
@@ -763,6 +784,9 @@ projects:
     about: "The official Ruby library for building Model Context Protocol clients and servers."
     contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
     prs:
+      - number: 797
+        merged: "2026-12-16"
+        title: "fix: honor string keys in declared server capabilities"
       - number: 803
         merged: "2026-12-14"
         title: "docs: use keyword arguments in tool block examples"
@@ -873,6 +897,12 @@ projects:
     about: "A full-stack Ruby framework for building web applications."
     contribution: "I fixed Active Record query, constraint and savepoint rollback bugs, Active Storage tempfile ownership, and Action Pack and Railties edge cases."
     prs:
+      - number: 60636
+        merged: "2026-12-16"
+        title: "Discard variant jobs when the blob's file is missing"
+      - number: 60635
+        merged: "2026-12-16"
+        title: "Schedule jobs by the calendar when wait: is a calendar duration"
       - number: 60498
         merged: "2026-12-16"
         title: "Run directories and globs given along with a test line"
