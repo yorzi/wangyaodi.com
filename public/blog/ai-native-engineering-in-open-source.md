@@ -207,7 +207,7 @@ You don't need to contribute to open source to practice this. Each habit carries
 5. **Mutation-test every guard you add.** Revert each condition and side effect one by one; if nothing fails, strengthen the test or delete the code. (All five PRs)
 6. **State trade-offs and untested gaps in the PR description.** Honest limits speed up review more than a claim of total coverage. (Rails #59442, MCP Ruby SDK #709)
 
-Sierra's redesign reflects what teams now need from senior engineers: someone who can drop into an existing system, use AI tools with discipline, change course when reality disagrees with the first plan, and leave changes that are smaller, clearer and better tested than what was there. My [open-source page](https://www.wangyaodi.com/oss) breaks down all 346 merged pull requests by project. If you're hiring for that kind of role, start with [my hire-me page](https://www.wangyaodi.com/hire-me); if you want this kind of review on your own codebase, see [AI & codebase audits](https://www.wangyaodi.com/ai-audits).
+Sierra's redesign reflects what teams now need from senior engineers: someone who can drop into an existing system, use AI tools with discipline, change course when reality disagrees with the first plan, and leave changes that are smaller, clearer and better tested than what was there. My [open-source page](https://www.wangyaodi.com/oss) breaks down all 346 merged pull requests by project. If you're hiring for that kind of role, start with [my hire-me page](https://www.wangyaodi.com/hire-me); if you want this kind of review on your own codebase, see [AI & codebase audits](https://www.wangyaodi.com/services#audits).
 
 ## Limits worth knowing
 

@@ -10,7 +10,7 @@ This is the Markdown copy of the post, for AI tools and agents. The web page has
 
 ---
 
-I offer an [accessibility audit and remediation service](https://www.wangyaodi.com/accessibility) on this site. On 25 November 2026 I reviewed all ten HTML pages that existed on `wangyaodi.com`, including the 404 page, across three themes. I started with normal-text contrast, then checked the markup and scripts for barriers to keyboard navigation and reading.
+On 25 November 2026 I reviewed all ten HTML pages that existed on `wangyaodi.com`, including the 404 page, across three themes. I started with normal-text contrast, then checked the markup and scripts for barriers to keyboard navigation and reading.
 
 Five foreground-and-background color pairs failed the 4.5:1 contrast threshold. Six of ten pages had no `<main>` landmark. Two pages had no `<h1>` at all. None had a skip link. The change also introduced a shared `:focus-visible` style. Scroll-reveal sections stayed invisible without JavaScript and ignored `prefers-reduced-motion`. And the theme switcher cycled through three themes while showing only two icons and announcing a static label.
 
@@ -221,7 +221,7 @@ If you are running this same pass on your own site today, here is the 15-minute 
 2. **Text resizing and reflow:** For [SC 1.4.4](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), enlarge text to 200% and check that you can still read the content and use the controls. Separately, for [SC 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), test a vertically scrolling page at 320 CSS pixels wide (equivalent to a 1280-pixel viewport at 400% zoom). A diagram or data table that needs two dimensions can scroll within its own region. The surrounding text should reflow.
 3. **Screen-reader spot check:** Turn on VoiceOver (macOS) or NVDA (Windows), jump by landmarks (`main`, `nav`), walk the heading outline (`h1` → `h2` → `h3`), and activate stateful buttons like the theme toggle or Full/Brief switch to confirm the spoken state matches what changed visually.
 
-That exact split—practical code-level fixes, concrete WCAG 2.2 AA references, regression tests in your repo, and clear boundaries about what is and isn't tested—is how I run [web accessibility audits](https://www.wangyaodi.com/accessibility) for Rails and web teams.
+For a Rails app, I can include accessibility checks on a flow like sign-up or checkout in [monthly maintenance](https://www.wangyaodi.com/services#maintenance). If you already know where users get stuck, we can scope fixes for that flow as part of a [production hardening sprint](https://www.wangyaodi.com/services#audits).
 
 ## Read this with an AI
 
@@ -258,12 +258,13 @@ I wrote this post with AI, and every post here says how it was made:
 - **Checks:** On 27 November 2026 Codex compared both Git trees, recalculated 36 solid-token ratios per revision without rounding before comparison, and checked the criteria against WCAG 2.2.
 - **Original publication:** Reviewed and approved for publication by Andy Wang.
 - **Revision:** 1 December 2026. Recomputed the 36 solid-color pairs from the historical commit and its parent. Clarified the contrast axis, use of unrounded ratios, and separate W3C checks for text resizing and reflow.
+- **Service update:** 18 December 2026. Updated the links and scope for accessibility work now offered as part of production hardening and Rails maintenance.
 
 If you spot an accessibility issue on this site—especially with a screen reader or keyboard setup I haven't tested yet—tell me on X and I will fix it.
 
 ## References
 
-**In short:** W3C WCAG 2.2 criteria cited in this post and the site's [accessibility service page](https://www.wangyaodi.com/accessibility).
+**In short:** See the [WCAG 2.2 criteria](https://www.w3.org/TR/WCAG22/) and the [options for accessibility checks and fixes](https://www.wangyaodi.com/services#offers).
 
 - [W3C Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/)
 - [Understanding SC 1.4.3: Contrast (Minimum) (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
@@ -271,7 +272,7 @@ If you spot an accessibility issue on this site—especially with a screen reade
 - [Understanding SC 2.4.7: Focus Visible (Level AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)
 - [Understanding SC 4.1.2: Name, Role, Value (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html)
 - [Understanding SC 2.3.3: Animation from Interactions (Level AAA)](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
-- [Web Accessibility Audits & Remediation](https://www.wangyaodi.com/accessibility) — how I run code-level audits for web and Rails teams
+- [Production hardening and Rails maintenance](https://www.wangyaodi.com/services#offers) include optional accessibility work on specific user flows.
 
 ---
 

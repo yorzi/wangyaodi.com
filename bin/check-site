@@ -161,6 +161,8 @@ def check_link(where, target, base_url, html_ok=False):
     while path not in seen_paths and file_for(path) is None and path in REDIRECTS:
         seen_paths.add(path)
         path = REDIRECTS[path]
+    if seen_paths and path == "/services":
+        warn(where, f"{target} redirects to /services; link directly to the relevant service section")
     found = file_for(path)
     if found is None:
         err(where, f"broken link {target}")

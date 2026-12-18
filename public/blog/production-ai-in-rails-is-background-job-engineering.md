@@ -256,7 +256,7 @@ Across all twelve pull requests there are about 2.5 lines of tests and documenta
 5. **Keep permissions and approvals on the server, fail closed.** Enforce OAuth scopes before dispatch, require human approval with a clear record label on destructive tools, and expose MCP hints honestly. (Lewsnetter #35, #53, #54)
 6. **Capture at the real dispatch boundary.** If your evals miss client-side MCP tools or silent `isError` results, your suite is grading a partial trace. (ActiveAgent #665)
 
-None of these requires a new infrastructure stack. They are ordinary Active Record, Active Job, and authorization habits applied where AI makes mistakes louder and more expensive. If you run a Rails app with background workflows or AI integrations that need this kind of hardening, my [open-source record](https://www.wangyaodi.com/oss) has the full history and my [Rails maintenance](https://www.wangyaodi.com/rails-maintenance) page explains how I work with teams.
+None of these requires a new infrastructure stack. They are ordinary Active Record, Active Job, and authorization habits applied where AI makes mistakes louder and more expensive. If you run a Rails app with background workflows or AI integrations that need this kind of hardening, my [open-source record](https://www.wangyaodi.com/oss) has the full history and my [Rails maintenance](https://www.wangyaodi.com/services#maintenance) section explains how I work with teams.
 
 For a job that parks until a person answers, see [what to recheck when an agent resumes after approval](https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval).
 

@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Production AI in Rails is mostly background-job engineering: 12 merged pull requests across ActiveAgent and Lewsnetter">
 <meta property="article:published_time" content="2026-11-25">
-<meta property="article:modified_time" content="2026-12-01">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="https://www.wangyaodi.com/">
 
 <meta name="twitter:card" content="summary_large_image">
@@ -48,7 +48,7 @@
       "headline": "Production AI in Rails is mostly background-job engineering",
       "description": "What 12 merged pull requests in ActiveAgent and Lewsnetter taught me about atomic claims, expiring leases, tool approvals, and replayable evals.",
       "datePublished": "2026-11-25",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-18",
       "image": [
         "https://www.wangyaodi.com/assets/og/blog-production-ai-in-rails-is-background-job-engineering.jpg?v=2",
         "https://www.wangyaodi.com/assets/blog/production-ai-in-rails-is-background-job-engineering/summary.jpg?v=2"
@@ -703,7 +703,7 @@ end</code></pre>
         <li><strong>Capture at the real dispatch boundary.</strong> If your evals miss client-side MCP tools or silent <code>isError</code> results, your suite is grading a partial trace. (ActiveAgent #665)</li>
       </ol>
 
-      <p>None of these requires a new infrastructure stack. They are ordinary Active Record, Active Job, and authorization habits applied where AI makes mistakes louder and more expensive. If you run a Rails app with background workflows or AI integrations that need this kind of hardening, my <a href="/oss">open-source record</a> has the full history and my <a href="/rails-maintenance">Rails maintenance</a> page explains how I work with teams.</p>
+      <p>None of these requires a new infrastructure stack. They are ordinary Active Record, Active Job, and authorization habits applied where AI makes mistakes louder and more expensive. If you run a Rails app with background workflows or AI integrations that need this kind of hardening, my <a href="/oss">open-source record</a> has the full history and my <a href="/services#maintenance">Rails maintenance</a> section explains how I work with teams.</p>
 
       <p>For a job that parks until a person answers, see <a href="/blog/when-ai-agents-wait-for-approval">what to recheck when an agent resumes after approval</a>.</p>
 

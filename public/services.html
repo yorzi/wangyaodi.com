@@ -415,8 +415,9 @@ h1.display em{ font-family:var(--f-serif); font-style:italic; font-weight:400; f
   border:1px solid var(--rule); border-radius:6px; background:var(--card);
   box-shadow:var(--shadow-sm); padding:26px;
   display:flex; flex-direction:column; gap:12px;
-  scroll-margin-top:88px;
 }
+/* Leave room for the sticky navigation, which wraps on narrow screens. */
+.offer, #architecture, #offers{ scroll-margin-top:7rem; }
 .offer .num{ font-family:var(--f-mono); font-size:11.5px; color:var(--accent); letter-spacing:.06em; text-transform:uppercase; }
 .offer h3{ font-family:var(--f-display); font-weight:700; font-size:22px; letter-spacing:-0.025em; line-height:1.18; margin:0; }
 .offer p{ font-size:15px; color:var(--ink-soft); line-height:1.6; margin:0; }
@@ -580,11 +581,11 @@ h1.display em{ font-family:var(--f-serif); font-style:italic; font-weight:400; f
     <div class="offer-grid">
       <article class="offer reveal" id="audits">
         <span class="num">01 · Fixed scope</span>
-        <h3 id="architecture">AI &amp; codebase audits, architecture and hardening</h3>
+        <h3>AI &amp; codebase audits, architecture and hardening</h3>
         <p>For teams launching an AI feature, MCP integration, or an app built quickly with AI coding tools that needs to hold up under real users.</p>
         <ul>
           <li><strong>Codebase &amp; AI reliability audit:</strong> Cold read of background jobs, webhooks, billing, auth/tenant boundaries, LLM &amp; MCP tool calls, error tracking and tests.</li>
-          <li><strong>AI &amp; MCP architecture review:</strong> Pre-build or refactor review covering job state, atomic claims, retries, timeouts, tool permissions, human approvals, evals and token visibility.</li>
+          <li id="architecture"><strong>AI &amp; MCP architecture review:</strong> Pre-build or refactor review covering job state, atomic claims, retries, timeouts, tool permissions, human approvals, evals and token visibility.</li>
           <li><strong>Production hardening sprint:</strong> Agreed blockers fixed on reviewable branches in your repo with regression tests and handover—plus optional key-flow accessibility fixes on sign-up or checkout.</li>
         </ul>
         <p class="meta-note">Deliverables: findings with file paths, line numbers and repro steps, prioritized fix plan and a walkthrough call.</p>

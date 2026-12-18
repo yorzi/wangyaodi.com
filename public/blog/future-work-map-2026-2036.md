@@ -299,7 +299,7 @@ Five skills carry across every role on the map, and they're the ones worth pract
 
 ### Where I sit on the map
 
-I ran the tests on my own work. Most of it sits in domain B. The nine fixes in [my last post](https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm) were role 06 work: sessions that end mid-request, a token refresh racing a user's disconnect, one tenant's outage hiding tools from everyone else. I originally used VibeCare as my service example. Today my [AI and codebase audits](https://www.wangyaodi.com/ai-audits) cover this reliability work, and [Rails maintenance](https://www.wangyaodi.com/rails-maintenance) covers ongoing care. In both, I use regression tests to show whether the repair holds.
+I ran the tests on my own work. Most of it sits in domain B. The nine fixes in [my last post](https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm) were role 06 work: sessions that end mid-request, a token refresh racing a user's disconnect, one tenant's outage hiding tools from everyone else. I originally used VibeCare as my service example. Today my [AI and codebase audits](https://www.wangyaodi.com/services#audits) cover this reliability work, and [Rails maintenance](https://www.wangyaodi.com/services#maintenance) covers ongoing care. In both, I use regression tests to show whether the repair holds.
 
 The five tests, answered honestly for that service:
 
@@ -397,7 +397,7 @@ Outside data used in this post:
 On this site:
 
 - [Learning MCP by fixing it](https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm): the reliability work mentioned in "Where I sit on the map".
-- [AI & codebase audits](https://www.wangyaodi.com/ai-audits) (formerly VibeCare): audits, architecture reviews and hardening for AI features and AI-built apps.
+- [AI & codebase audits](https://www.wangyaodi.com/services#audits) (formerly VibeCare): audits, architecture reviews and hardening for AI features and AI-built apps.
 
 ---
 

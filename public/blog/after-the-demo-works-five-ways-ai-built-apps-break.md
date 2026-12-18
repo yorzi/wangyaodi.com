@@ -123,7 +123,7 @@ If you are trying to decide what kind of help your app actually needs, use this 
 | The app works for real users, but updates feel risky and small bugs pile up | **Monthly care** | Tested package updates, regular error-tracker reviews, prioritized bug fixes, and a short monthly note on what changed |
 | The core data model cannot support multi-tenancy or compliance, or the prototype was built on throwaway mock storage | **Planned rewrite** (separate project) | An explicit scope and migration plan, keeping the old app running while real users move over safely |
 
-The same questions guide my [codebase reviews](https://www.wangyaodi.com/ai-audits) and [Rails maintenance work](https://www.wangyaodi.com/rails-maintenance).
+The same questions guide my [codebase reviews](https://www.wangyaodi.com/services#audits) and [Rails maintenance work](https://www.wangyaodi.com/services#maintenance).
 
 ## Limits worth knowing
 
@@ -163,7 +163,7 @@ Read https://www.wangyaodi.com/blog/after-the-demo-works-five-ways-ai-built-apps
 
 I wrote this post with AI, and every post here says how it was made:
 
-- **Sources:** My [AI & codebase audits](https://www.wangyaodi.com/ai-audits) service framework and my merged public pull requests across RubyLLM, ActiveAgent, Lewsnetter, MCP Ruby SDK, Chatwoot, Sure, and Rails, listed under [References](#references).
+- **Sources:** My [AI & codebase audits](https://www.wangyaodi.com/services#audits) service framework and my merged public pull requests across RubyLLM, ActiveAgent, Lewsnetter, MCP Ruby SDK, Chatwoot, Sure, and Rails, listed under [References](#references).
 - **Draft:** The article text, inline SVG diagrams, decision table, and share cards, drafted with Antigravity from those sources.
 - **Checks:** Codex compared the examples with the original GitHub PRs and checked Stripe’s delivery guidance on 27 November 2026.
 - **Original publication:** Reviewed and approved for publication by Andy Wang.
@@ -174,7 +174,7 @@ If you find a mistake, tell me on X and I'll fix it here.
 
 ## References
 
-**In short:** Every bug example links to a real merged pull request on GitHub, alongside the [AI & codebase audits](https://www.wangyaodi.com/ai-audits) and [open-source](https://www.wangyaodi.com/oss) pages.
+**In short:** Every bug example links to a real merged pull request on GitHub, alongside my [audit scope](https://www.wangyaodi.com/services#audits) and [open-source record](https://www.wangyaodi.com/oss).
 
 Public merged pull requests referenced in this post:
 
@@ -198,8 +198,8 @@ Public merged pull requests referenced in this post:
 
 Related pages on this site:
 
-- [AI & codebase audits](https://www.wangyaodi.com/ai-audits): audits, AI & MCP architecture reviews, and production hardening
-- [Rails maintenance](https://www.wangyaodi.com/rails-maintenance): for established Rails SaaS applications
+- [AI & codebase audits](https://www.wangyaodi.com/services#audits): audits, AI & MCP architecture reviews, and production hardening
+- [Rails maintenance](https://www.wangyaodi.com/services#maintenance): for established Rails SaaS applications
 - [Open-source record](https://www.wangyaodi.com/oss): counts by project, selected pull requests and GitHub searches for every merged contribution
 
 ---
