@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Auditing my own site for WCAG 2.2 AA: 5 failing contrast pairs across 2 of 3 themes, 6 missing landmarks, keyboard and motion gaps, and a CI gate">
 <meta property="article:published_time" content="2026-11-29">
-<meta property="article:modified_time" content="2026-12-01">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="https://www.wangyaodi.com/">
 
 <meta name="twitter:card" content="summary_large_image">
@@ -48,7 +48,7 @@
       "headline": "Auditing my own site for WCAG 2.2 AA — and what scanners miss",
       "description": "A WCAG 2.2 AA audit of 10 pages and 3 themes. Two color edits fixed 5 failing contrast pairs. See what the source checks cover and what needs manual testing.",
       "datePublished": "2026-11-29",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-18",
       "image": [
         "https://www.wangyaodi.com/assets/og/blog-auditing-my-own-site-for-wcag-2-2-aa.jpg",
         "https://www.wangyaodi.com/assets/blog/auditing-my-own-site-for-wcag-2-2-aa/summary.jpg"
@@ -190,7 +190,7 @@
     </pattern>
   </defs>
 </svg>
-      <p>I offer an <a href="/accessibility">accessibility audit and remediation service</a> on this site. On 25 November 2026 I reviewed all ten HTML pages that existed on <code>wangyaodi.com</code>, including the 404 page, across three themes. I started with normal-text contrast, then checked the markup and scripts for barriers to keyboard navigation and reading.</p>
+      <p>On 25 November 2026 I reviewed all ten HTML pages that existed on <code>wangyaodi.com</code>, including the 404 page, across three themes. I started with normal-text contrast, then checked the markup and scripts for barriers to keyboard navigation and reading.</p>
 
       <p>Five foreground-and-background color pairs failed the 4.5:1 contrast threshold. Six of ten pages had no <code>&lt;main&gt;</code> landmark. Two pages had no <code>&lt;h1&gt;</code> at all. None had a skip link. The change also introduced a shared <code>:focus-visible</code> style. Scroll-reveal sections stayed invisible without JavaScript and ignored <code>prefers-reduced-motion</code>. And the theme switcher cycled through three themes while showing only two icons and announcing a static label.</p>
 
@@ -613,7 +613,7 @@ if 'class="skip-link"' not in source:
         <li><strong>Screen-reader spot check:</strong> Turn on VoiceOver (macOS) or NVDA (Windows), jump by landmarks (<code>main</code>, <code>nav</code>), walk the heading outline (<code>h1</code> → <code>h2</code> → <code>h3</code>), and activate stateful buttons like the theme toggle or Full/Brief switch to confirm the spoken state matches what changed visually.</li>
       </ol>
 
-      <p>That exact split—practical code-level fixes, concrete WCAG 2.2 AA references, regression tests in your repo, and clear boundaries about what is and isn't tested—is how I run <a href="/accessibility">web accessibility audits</a> for Rails and web teams.</p>
+      <p>For a Rails app, I can include accessibility checks on a flow like sign-up or checkout in <a href="/services#maintenance">monthly maintenance</a>. If you already know where users get stuck, we can scope fixes for that flow as part of a <a href="/services#audits">production hardening sprint</a>.</p>
 
       <h2 id="read-with-ai">Read this with an AI</h2>
 
@@ -654,12 +654,13 @@ if 'class="skip-link"' not in source:
         <dt>Checks</dt><dd>On 27 November 2026 Codex compared both Git trees, recalculated 36 solid-token ratios per revision without rounding before comparison, and checked the criteria against WCAG 2.2.</dd>
         <dt>Original publication</dt><dd>Reviewed and approved for publication by Andy Wang.</dd>
         <dt>Revision</dt><dd>1 December 2026. Recomputed the 36 solid-color pairs from the historical commit and its parent. Clarified the contrast axis, use of unrounded ratios, and separate W3C checks for text resizing and reflow.</dd>
+        <dt>Service update</dt><dd>18 December 2026. Updated the links and scope for accessibility work now offered as part of production hardening and Rails maintenance.</dd>
       </dl>
 
       <p>If you spot an accessibility issue on this site—especially with a screen reader or keyboard setup I haven't tested yet—tell me on X and I will fix it.</p>
 
       <h2 id="references">References</h2>
-      <p class="brief-only">W3C WCAG 2.2 criteria cited in this post and the site's <a href="/accessibility">accessibility service page</a>.</p>
+      <p class="brief-only">See the <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 criteria</a> and the <a href="/services#offers">options for accessibility checks and fixes</a>.</p>
 
       <ul>
         <li><a href="https://www.w3.org/TR/WCAG22/">W3C Web Content Accessibility Guidelines (WCAG) 2.2</a></li>
@@ -668,7 +669,7 @@ if 'class="skip-link"' not in source:
         <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html">Understanding SC 2.4.7: Focus Visible (Level AA)</a></li>
         <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html">Understanding SC 4.1.2: Name, Role, Value (Level A)</a></li>
         <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">Understanding SC 2.3.3: Animation from Interactions (Level AAA)</a></li>
-        <li><a href="/accessibility">Web Accessibility Audits &amp; Remediation</a> — how I run code-level audits for web and Rails teams</li>
+        <li><a href="/services#offers">Production hardening and Rails maintenance</a> include optional accessibility work on specific user flows.</li>
       </ul>
     </div>
 

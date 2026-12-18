@@ -427,7 +427,7 @@ For a Rails application that parks tool calls, I would make two decisions explic
 
 An agent can remember what a person approved. It must still establish whether doing it now is allowed—and whether it is still the same action.
 
-If your team is designing durable human approvals or long-running Rails agent workflows and wants a focused review of those boundaries, see [AI & MCP architecture reviews](https://www.wangyaodi.com/ai-audits#architecture) or [Rails maintenance](https://www.wangyaodi.com/rails-maintenance).
+If your team is designing durable human approvals or long-running Rails agent workflows and wants a focused review of those boundaries, see [AI & MCP architecture reviews](https://www.wangyaodi.com/services#architecture) or [Rails maintenance](https://www.wangyaodi.com/services#maintenance).
 
 ## Read this with an AI
 

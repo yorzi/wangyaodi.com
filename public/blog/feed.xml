@@ -5,7 +5,7 @@
   <link href="https://www.wangyaodi.com/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://www.wangyaodi.com/blog/" rel="alternate" type="text/html"/>
   <id>https://www.wangyaodi.com/blog/</id>
-  <updated>2026-12-08T15:30:00+08:00</updated>
+  <updated>2026-12-18T17:05:00+08:00</updated>
   <author>
     <name>Andy Wang</name>
     <uri>https://www.wangyaodi.com/</uri>
@@ -25,7 +25,7 @@
     <link href="https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source" rel="alternate" type="text/html"/>
     <id>https://www.wangyaodi.com/blog/ai-native-engineering-in-open-source</id>
     <published>2026-12-05T00:00:00+08:00</published>
-    <updated>2026-12-05T14:30:00+08:00</updated>
+    <updated>2026-12-18T17:05:00+08:00</updated>
     <summary>How I find broken invariants, pivot when a first fix fails, judge AI review suggestions and prove fixes, shown in five merged open-source pull requests.</summary>
   </entry>
   <entry>
@@ -33,7 +33,7 @@
     <link href="https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval" rel="alternate" type="text/html"/>
     <id>https://www.wangyaodi.com/blog/when-ai-agents-wait-for-approval</id>
     <published>2026-12-01T00:00:00+08:00</published>
-    <updated>2026-12-05T14:30:00+08:00</updated>
+    <updated>2026-12-18T17:05:00+08:00</updated>
     <summary>How Rails agents release a worker during an approval wait and recheck permissions and changed records. Examples from RubyLLM, ActiveAgent and Lewsnetter.</summary>
   </entry>
   <entry>
@@ -41,7 +41,7 @@
     <link href="https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa" rel="alternate" type="text/html"/>
     <id>https://www.wangyaodi.com/blog/auditing-my-own-site-for-wcag-2-2-aa</id>
     <published>2026-11-29T00:00:00+08:00</published>
-    <updated>2026-12-01T18:49:00+08:00</updated>
+    <updated>2026-12-18T17:05:00+08:00</updated>
     <summary>A WCAG 2.2 AA audit of 10 pages and 3 themes. Two color edits fixed 5 failing contrast pairs. See what the source checks cover and what needs manual testing.</summary>
   </entry>
   <entry>
@@ -49,7 +49,7 @@
     <link href="https://www.wangyaodi.com/blog/after-the-demo-works-five-ways-ai-built-apps-break" rel="alternate" type="text/html"/>
     <id>https://www.wangyaodi.com/blog/after-the-demo-works-five-ways-ai-built-apps-break</id>
     <published>2026-11-27T00:00:00+08:00</published>
-    <updated>2026-12-05T14:30:00+08:00</updated>
+    <updated>2026-12-18T17:05:00+08:00</updated>
     <summary>Five production checks for an AI-built app, drawn from public fixes for duplicate jobs, permissions, external calls, input handling, and error reporting.</summary>
   </entry>
   <entry>
@@ -57,7 +57,7 @@
     <link href="https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering" rel="alternate" type="text/html"/>
     <id>https://www.wangyaodi.com/blog/production-ai-in-rails-is-background-job-engineering</id>
     <published>2026-11-25T00:00:00Z</published>
-    <updated>2026-12-01T18:49:00+08:00</updated>
+    <updated>2026-12-18T17:05:00+08:00</updated>
     <summary>What 12 merged pull requests in ActiveAgent and Lewsnetter taught me about atomic claims, expiring leases, tool approvals, and replayable evals.</summary>
   </entry>
   <entry>
@@ -65,7 +65,7 @@
     <link href="https://www.wangyaodi.com/blog/future-work-map-2026-2036" rel="alternate" type="text/html"/>
     <id>https://www.wangyaodi.com/blog/future-work-map-2026-2036</id>
     <published>2026-11-12T00:00:00Z</published>
-    <updated>2026-12-01T18:49:00+08:00</updated>
+    <updated>2026-12-18T17:05:00+08:00</updated>
     <summary>An AI career map for 2026–2036 with 24 proposed roles, five questions about demand and a 90-day pilot. Compare the framework with WEF, BLS and Microsoft data.</summary>
   </entry>
   <entry>
@@ -73,7 +73,7 @@
     <link href="https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm" rel="alternate" type="text/html"/>
     <id>https://www.wangyaodi.com/blog/learning-mcp-by-fixing-rubyllm</id>
     <published>2026-11-09T00:00:00Z</published>
-    <updated>2026-12-05T14:30:00+08:00</updated>
+    <updated>2026-12-18T17:05:00+08:00</updated>
     <summary>What nine pull requests to RubyLLM's MCP client taught me about the Model Context Protocol: sessions, stdio, OAuth races and outages, with diagrams.</summary>
   </entry>
 </feed>
