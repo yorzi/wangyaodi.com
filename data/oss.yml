@@ -921,6 +921,15 @@ projects:
     about: "A full-stack Ruby framework for building web applications."
     contribution: "I fixed Active Record query, constraint and savepoint rollback bugs, Active Storage tempfile ownership, and Action Pack and Railties edge cases."
     prs:
+      - number: 60740
+        merged: "2026-12-19"
+        title: "Serialize the value of durations passed as job arguments"
+      - number: 60739
+        merged: "2026-12-19"
+        title: "Apply the shared database config to nil environments"
+      - number: 59885
+        merged: "2026-12-19"
+        title: "Continue flushing idle connections after a disconnect fails"
       - number: 60704
         merged: "2026-12-18"
         title: "Allow FileStore to replace expired entries with unless_exist"
