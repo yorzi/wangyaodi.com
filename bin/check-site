@@ -36,7 +36,7 @@ GA_ID = "G-10DB1YDXR8"
 SITEMAP_PATH = "public/sitemap.xml"
 SITEMAP_NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 # Indexable pages deliberately left out of sitemap.xml and llms.txt.
-UNLISTED = {"/products"}
+UNLISTED = set()
 
 errors, warnings = [], []
 
