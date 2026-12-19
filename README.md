@@ -15,7 +15,6 @@ public/            everything that is deployed, served as the site root
   oss.html         open-source work, served at /oss
   ai-audits.html, rails-maintenance.html, accessibility.html  services
   _redirects       Cloudflare Pages redirects (/vibecare -> /ai-audits)
-  products.html    products (not linked from the nav yet)
   blog/            the blog, served at /blog/
     index.html     list of posts (newest first)
     <slug>.html    one file per post, served at /blog/<slug>
