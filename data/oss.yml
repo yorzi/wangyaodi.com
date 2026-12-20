@@ -17,7 +17,7 @@
 # Verify before commit: bin/oss-sync --check   (also run by bin/check-site)
 meta:
   author: "yorzi"
-  last_verified: "2026-12-19"
+  last_verified: "2026-12-26"
   description: "{total} pull requests merged upstream across {projects} Ruby and AI projects, including {first} and {second} — reliability and integration work."
   llms_intro: "Most of the work is reliability: cancellation and concurrency, MCP sessions and transports, provider protocols, tool calls, attachments, structured output, tracing, evals, caching and cost accounting, and Rails integration."
   selected_projects:
@@ -35,6 +35,27 @@ projects:
     about: "A Ruby library for calling AI providers through one API and storing conversations in Rails."
     contribution: "I fixed file listings during concurrent writes, made cancellation reach child tasks, and kept long Gemini replies in one chat turn."
     prs:
+      - number: 2112
+        merged: "2026-12-23"
+        title: "Deliver background results before follow-up requests"
+      - number: 2108
+        merged: "2026-12-22"
+        title: "Stream UI replies on Rails 7 and Rack 2"
+      - number: 2106
+        merged: "2026-12-22"
+        title: "Announce earlier tool calls before their results"
+      - number: 2093
+        merged: "2026-12-22"
+        title: "Keep persisted tool calls on the transaction connection"
+      - number: 2091
+        merged: "2026-12-21"
+        title: "Isolate MCP stdio outages with dynamic environments"
+      - number: 2089
+        merged: "2026-12-21"
+        title: "Preserve Rails connection switches in tool workers"
+      - number: 2083
+        merged: "2026-12-21"
+        title: "Preserve errors raised in Copilot stream callbacks"
       - number: 2047
         merged: "2026-12-18"
         title: "Return a copy of converted text kept in memory"
@@ -375,6 +396,39 @@ projects:
     about: "A Rails app for sending newsletters and email sequences through Amazon SES."
     contribution: "I fixed contact counts, stopped old clicks from changing a new enrollment, and prevented canceled campaigns from sending."
     prs:
+      - number: 317
+        merged: "2026-12-25"
+        title: "fix(campaigns): keep an imported column from replacing the unsubscribe link"
+      - number: 315
+        merged: "2026-12-25"
+        title: "fix(campaigns): treat a missing attribute as missing inside lookups and loops"
+      - number: 313
+        merged: "2026-12-25"
+        title: "fix(developers): show the team id the API accepts in the setup snippet"
+      - number: 311
+        merged: "2026-12-25"
+        title: "fix(teams): let a team with OAuth applications be deleted"
+      - number: 297
+        merged: "2026-12-23"
+        title: "fix(unsubscribe): unsubscribe every team row for the address"
+      - number: 292
+        merged: "2026-12-22"
+        title: "fix(campaigns): report a blocked sequence campaign deletion"
+      - number: 290
+        merged: "2026-12-22"
+        title: "fix(ses): encode non-ASCII sender names in the From address"
+      - number: 285
+        merged: "2026-12-20"
+        title: "fix(api): reject non-object subscriber attributes"
+      - number: 282
+        merged: "2026-12-20"
+        title: "fix(ses): continue SNS setup after configuration set errors"
+      - number: 280
+        merged: "2026-12-20"
+        title: "fix(ses): escape quotes and backslashes in sender display names"
+      - number: 278
+        merged: "2026-12-20"
+        title: "fix(ses): show the domain form again for an unverified domain"
       - number: 267
         merged: "2026-12-17"
         title: "fix(mcp): report why campaigns_delete keeps a sequence step's email"
@@ -654,11 +708,352 @@ projects:
       - number: 33
         merged: "2026-11-14"
         title: "fix(agent): preserve MCP tool argument schemas"
+  - repo: "modelcontextprotocol/ruby-sdk"
+    name: "MCP Ruby SDK"
+    about: "The official Ruby library for building Model Context Protocol clients and servers."
+    contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
+    prs:
+      - number: 902
+        merged: "2026-12-24"
+        title: "fix(client): reopen the listening stream after a new token"
+      - number: 900
+        merged: "2026-12-24"
+        title: "fix(client): keep listening after open streams drop"
+      - number: 871
+        merged: "2026-12-23"
+        title: "fix(oauth): wait for in-flight JWKS refetch on unknown kid"
+      - number: 855
+        merged: "2026-12-22"
+        title: "fix: send the published OAuth resource unchanged"
+      - number: 853
+        merged: "2026-12-22"
+        title: "fix: route stdio client replies to the request they answer"
+      - number: 847
+        merged: "2026-12-21"
+        title: "fix: keep later stdio responses from a cancelled request"
+      - number: 845
+        merged: "2026-12-21"
+        title: "fix: refuse deferred subscription streams after transport close"
+      - number: 843
+        merged: "2026-12-21"
+        title: "fix: enforce the stdio deadline while reading a response frame"
+      - number: 837
+        merged: "2026-12-20"
+        title: "fix: omit extra arguments for parameterless tools"
+      - number: 833
+        merged: "2026-12-19"
+        title: "fix: share the stdio read timeout across response frames"
+      - number: 831
+        merged: "2026-12-19"
+        title: "fix: release streamed modern requests on transport close"
+      - number: 829
+        merged: "2026-12-19"
+        title: "fix: propagate transport failures from cancellable requests"
+      - number: 815
+        merged: "2026-12-18"
+        title: "fix: require HTTPS for the ID-JAG token exchange endpoint"
+      - number: 817
+        merged: "2026-12-17"
+        title: "fix: validate the JSON-RPC envelope of subscriptions/listen"
+      - number: 814
+        merged: "2026-12-17"
+        title: "fix: surface unreachable legacy authorization server metadata"
+      - number: 801
+        merged: "2026-12-17"
+        title: "fix: report current server info after it is changed"
+      - number: 797
+        merged: "2026-12-16"
+        title: "fix: honor string keys in declared server capabilities"
+      - number: 803
+        merged: "2026-12-14"
+        title: "docs: use keyword arguments in tool block examples"
+      - number: 799
+        merged: "2026-12-14"
+        title: "fix: release pending requests when cancellation delivery fails"
+      - number: 788
+        merged: "2026-12-13"
+        title: "fix: normalize Symbol tool and prompt names"
+      - number: 786
+        merged: "2026-12-13"
+        title: "fix: require a prompt name at registration"
+      - number: 784
+        merged: "2026-12-12"
+        title: "fix: require a tool name at registration"
+      - number: 773
+        merged: "2026-12-09"
+        title: "fix: preserve string-keyed resource read results"
+      - number: 775
+        merged: "2026-12-08"
+        title: "docs: use symbol keys in prompt template examples"
+      - number: 771
+        merged: "2026-12-08"
+        title: "fix: match HTTP response media types case-insensitively"
+      - number: 768
+        merged: "2026-12-06"
+        title: "fix: isolate subscription listener reporting failures"
+      - number: 766
+        merged: "2026-12-06"
+        title: "fix: validate stdio arguments before starting the process"
+      - number: 764
+        merged: "2026-12-06"
+        title: "fix: preserve explicit null structured tool results"
+      - number: 759
+        merged: "2026-12-06"
+        title: "fix: isolate default completion results"
+      - number: 757
+        merged: "2026-12-06"
+        title: "fix: read sampling and roots capabilities through the shared lookup"
+      - number: 756
+        merged: "2026-12-05"
+        title: "fix: guard optional discovery identity metadata"
+      - number: 758
+        merged: "2026-12-04"
+        title: "fix: reject false pagination cursors"
+      - number: 755
+        merged: "2026-12-04"
+        title: "fix: forward metadata when defining a server prompt"
+      - number: 754
+        merged: "2026-12-04"
+        title: "fix: validate tool definitions before registration"
+      - number: 753
+        merged: "2026-12-04"
+        title: "fix: forward template arguments in get_prompt"
+      - number: 736
+        merged: "2026-12-03"
+        title: "fix: validate transport timeouts and input round limits"
+      - number: 740
+        merged: "2026-12-01"
+        title: "fix: start the Timeout thread before the tests run"
+      - number: 738
+        merged: "2026-12-01"
+        title: "fix: validate object results before reading client responses"
+      - number: 731
+        merged: "2026-12-01"
+        title: "fix: enforce declared client capabilities and modes"
+        featured: true
+      - number: 730
+        merged: "2026-12-01"
+        title: "fix: honor cancellation in the input-required loop"
+        featured: true
+      - number: 729
+        merged: "2026-12-01"
+        title: "fix: handle malformed JSON-RPC errors in the client"
+      - number: 716
+        merged: "2026-11-30"
+        title: "fix: answer a server request whose client reply is malformed"
+      - number: 718
+        merged: "2026-11-29"
+        title: "fix: check the ids of SSE messages in the HTTP client"
+      - number: 714
+        merged: "2026-11-28"
+        title: "fix: unseal requestState tokens sealed with a fractional ttl"
+      - number: 707
+        merged: "2026-11-25"
+        title: "fix: honor cancellation throughout the legacy input_required shim"
+      - number: 709
+        merged: "2026-11-23"
+        title: "fix: cancel a terminated session's requests before closing its streams"
+      - number: 705
+        merged: "2026-11-22"
+        title: "fix: refuse a request whose session ends while it is admitted"
+      - number: 699
+        merged: "2026-11-21"
+        title: "fix: refuse a duplicate SSE request that loses the stream claim"
+      - number: 698
+        merged: "2026-11-21"
+        title: "fix: cancel a request that reaches a session as it ends"
+      - number: 697
+        merged: "2026-11-21"
+        title: "fix: send no error response to a cancelled request"
+      - number: 692
+        merged: "2026-11-20"
+        title: "fix: cancel in-flight requests when their session ends"
+        featured: true
+  - repo: "rails/rails"
+    name: "Rails"
+    about: "A full-stack Ruby framework for building web applications."
+    contribution: "I fixed Active Record query, constraint and savepoint rollback bugs, Active Storage tempfile ownership, and Action Pack and Railties edge cases."
+    prs:
+      - number: 61035
+        merged: "2026-12-25"
+        title: "Fix has_json redeclared in a subclass"
+      - number: 61034
+        merged: "2026-12-25"
+        title: "Don't mark an encrypted has_json attribute changed when it's NULL"
+      - number: 60967
+        merged: "2026-12-24"
+        title: "Keep the links of a limited `:through` association out of other joins"
+      - number: 60966
+        merged: "2026-12-24"
+        title: "Keep the owner's table visible in a `limits_per_record` subquery"
+      - number: 60921
+        merged: "2026-12-24"
+        title: "Keep the current `has_one` inverse when a `belongs_to` changes"
+      - number: 60853
+        merged: "2026-12-24"
+        title: "Limit eager loaded models with composite primary keys to the right rows"
+      - number: 60804
+        merged: "2026-12-24"
+        title: "Read request bodies without Content-Length"
+      - number: 60851
+        merged: "2026-12-22"
+        title: "Visit every record in batches when eager loading matches several rows"
+      - number: 60836
+        merged: "2026-12-22"
+        title: "Stop all Action Cable streams from the same broadcasting"
+      - number: 60833
+        merged: "2026-12-22"
+        title: "Alias associations with a `:class_name` again in `where.associated`"
+      - number: 60829
+        merged: "2026-12-22"
+        title: "Keep the current locale when a job enqueue is deferred"
+      - number: 60771
+        merged: "2026-12-20"
+        title: "Match NULL rows for array values normalized to nil"
+      - number: 60770
+        merged: "2026-12-20"
+        title: "Deserialize generated columns returned by UPDATE"
+      - number: 60740
+        merged: "2026-12-19"
+        title: "Serialize the value of durations passed as job arguments"
+      - number: 60739
+        merged: "2026-12-19"
+        title: "Apply the shared database config to nil environments"
+      - number: 59885
+        merged: "2026-12-19"
+        title: "Continue flushing idle connections after a disconnect fails"
+      - number: 60704
+        merged: "2026-12-18"
+        title: "Allow FileStore to replace expired entries with unless_exist"
+      - number: 60703
+        merged: "2026-12-18"
+        title: "Skip MemoryStore eviction when cleanup meets the prune target"
+      - number: 60702
+        merged: "2026-12-18"
+        title: "Don't deserialize arguments of unrelated jobs in job assertions"
+      - number: 60669
+        merged: "2026-12-18"
+        title: "Let expires_in override an earlier expires_now"
+      - number: 60668
+        merged: "2026-12-17"
+        title: "Don't mutate the options passed to expires_in"
+      - number: 60636
+        merged: "2026-12-16"
+        title: "Discard variant jobs when the blob's file is missing"
+      - number: 60635
+        merged: "2026-12-16"
+        title: "Schedule jobs by the calendar when wait: is a calendar duration"
+      - number: 60498
+        merged: "2026-12-16"
+        title: "Run directories and globs given along with a test line"
+      - number: 60559
+        merged: "2026-12-15"
+        title: "Return early from in_batches when the limit is zero"
+      - number: 60497
+        merged: "2026-12-15"
+        title: "Compose blobs on the service of the given blobs"
+      - number: 60194
+        merged: "2026-12-15"
+        title: "Preserve explicit `nil` for default-function columns with partial inserts"
+      - number: 60167
+        merged: "2026-12-15"
+        title: "Skip unrelated source files when filtering tests by line"
+      - number: 60499
+        merged: "2026-12-14"
+        title: "Keep every column of a SQL list when emulating DISTINCT ON"
+      - number: 59440
+        merged: "2026-12-14"
+        title: "Return falsy from save when before_commit rolls back"
+      - number: 60275
+        merged: "2026-12-10"
+        title: "Preserve the storage service in structured events"
+      - number: 60216
+        merged: "2026-12-08"
+        title: "Preserve nested Active Job deserialization errors"
+      - number: 60176
+        merged: "2026-12-08"
+        title: "Honor literal test paths containing glob characters"
+      - number: 60193
+        merged: "2026-12-07"
+        title: "Remove the requested PostgreSQL unique constraint when given `using_index`"
+      - number: 60192
+        merged: "2026-12-07"
+        title: "Honor MySQL `algorithm:` and `lock:` when removing multiple columns"
+      - number: 60175
+        merged: "2026-12-07"
+        title: "Isolate engine generator callbacks and hidden namespaces"
+      - number: 60173
+        merged: "2026-12-07"
+        title: "Build test rerun paths from literal directory prefixes"
+      - number: 60164
+        merged: "2026-12-07"
+        title: "Match route inspector paths literally in fuzzy searches"
+      - number: 60123
+        merged: "2026-12-07"
+        title: "Clarify how SQLite handles named row-lock strengths"
+      - number: 60093
+        merged: "2026-12-06"
+        title: "Preserve an empty alt on Action Text attachments"
+      - number: 60152
+        merged: "2026-12-05"
+        title: "Return an enumerator for blockless inherited options iteration"
+      - number: 60135
+        merged: "2026-12-05"
+        title: "Return an owned tempfile when opening local blob IO"
+      - number: 60134
+        merged: "2026-12-05"
+        title: "Clean up tempfiles when opening a blob fails"
+      - number: 60133
+        merged: "2026-12-05"
+        title: "Avoid counting scoped associations for default async jobs"
+      - number: 60099
+        merged: "2026-12-04"
+        title: "Generate scaffold partials where model rendering looks"
+        featured: true
+      - number: 60098
+        merged: "2026-12-04"
+        title: "Align scaffold route helpers with the selected model"
+      - number: 60097
+        merged: "2026-12-03"
+        title: "Reset the JS fallback when view formats change"
+      - number: 60096
+        merged: "2026-12-02"
+        title: "Fix first(n) on ordered disable_joins association scopes"
+        featured: true
+      - number: 59853
+        merged: "2026-11-18"
+        title: "Fix numericality parity checks raising for non-finite values"
+      - number: 59442
+        merged: "2026-11-01"
+        title: "Fix Ractor proxy savepoint rollback after before_commit"
+        summary: "Fix savepoint rollback through the Ractor connection proxy after `before_commit`"
+        featured: true
   - repo: "activeagents/activeagent"
     name: "ActiveAgent"
     about: "A Rails framework for building, running and evaluating AI agents."
     contribution: "I recorded client-side tool calls for replay and stopped duplicate jobs from running an agent or scoring a result twice."
     prs:
+      - number: 816
+        merged: "2026-12-25"
+        title: "Send OpenAI tools through ruby_llm 2.3"
+      - number: 814
+        merged: "2026-12-25"
+        title: "Resolve schema tool id types when listing tools"
+      - number: 793
+        merged: "2026-12-25"
+        title: "Fill in an observed agent from later OTLP batches"
+      - number: 767
+        merged: "2026-12-25"
+        title: "Pick the scorecard's evaluation run the way headline_run does"
+      - number: 765
+        merged: "2026-12-25"
+        title: "Restore the calling action after a tool method runs"
+      - number: 763
+        merged: "2026-12-25"
+        title: "Count daily analytics on the application's calendar day"
+      - number: 761
+        merged: "2026-12-25"
+        title: "Raise when an MCP server answers tools/list with a JSON-RPC error"
       - number: 756
         merged: "2026-12-07"
         title: "Start from the new provider's options when a subclass switches `embed_with`"
@@ -791,256 +1186,26 @@ projects:
       - number: 503
         merged: "2026-09-29"
         title: "Fix RubyLLM tool-call replay and structured output; require ruby_llm 1.x"
-  - repo: "modelcontextprotocol/ruby-sdk"
-    name: "MCP Ruby SDK"
-    about: "The official Ruby library for building Model Context Protocol clients and servers."
-    contribution: "I made servers respect clients’ input modes and fixed cancellation during input handling and session shutdown."
-    prs:
-      - number: 815
-        merged: "2026-12-18"
-        title: "fix: require HTTPS for the ID-JAG token exchange endpoint"
-      - number: 817
-        merged: "2026-12-17"
-        title: "fix: validate the JSON-RPC envelope of subscriptions/listen"
-      - number: 814
-        merged: "2026-12-17"
-        title: "fix: surface unreachable legacy authorization server metadata"
-      - number: 801
-        merged: "2026-12-17"
-        title: "fix: report current server info after it is changed"
-      - number: 797
-        merged: "2026-12-16"
-        title: "fix: honor string keys in declared server capabilities"
-      - number: 803
-        merged: "2026-12-14"
-        title: "docs: use keyword arguments in tool block examples"
-      - number: 799
-        merged: "2026-12-14"
-        title: "fix: release pending requests when cancellation delivery fails"
-      - number: 788
-        merged: "2026-12-13"
-        title: "fix: normalize Symbol tool and prompt names"
-      - number: 786
-        merged: "2026-12-13"
-        title: "fix: require a prompt name at registration"
-      - number: 784
-        merged: "2026-12-12"
-        title: "fix: require a tool name at registration"
-      - number: 773
-        merged: "2026-12-09"
-        title: "fix: preserve string-keyed resource read results"
-      - number: 775
-        merged: "2026-12-08"
-        title: "docs: use symbol keys in prompt template examples"
-      - number: 771
-        merged: "2026-12-08"
-        title: "fix: match HTTP response media types case-insensitively"
-      - number: 768
-        merged: "2026-12-06"
-        title: "fix: isolate subscription listener reporting failures"
-      - number: 766
-        merged: "2026-12-06"
-        title: "fix: validate stdio arguments before starting the process"
-      - number: 764
-        merged: "2026-12-06"
-        title: "fix: preserve explicit null structured tool results"
-      - number: 759
-        merged: "2026-12-06"
-        title: "fix: isolate default completion results"
-      - number: 757
-        merged: "2026-12-06"
-        title: "fix: read sampling and roots capabilities through the shared lookup"
-      - number: 756
-        merged: "2026-12-05"
-        title: "fix: guard optional discovery identity metadata"
-      - number: 758
-        merged: "2026-12-04"
-        title: "fix: reject false pagination cursors"
-      - number: 755
-        merged: "2026-12-04"
-        title: "fix: forward metadata when defining a server prompt"
-      - number: 754
-        merged: "2026-12-04"
-        title: "fix: validate tool definitions before registration"
-      - number: 753
-        merged: "2026-12-04"
-        title: "fix: forward template arguments in get_prompt"
-      - number: 736
-        merged: "2026-12-03"
-        title: "fix: validate transport timeouts and input round limits"
-      - number: 740
-        merged: "2026-12-01"
-        title: "fix: start the Timeout thread before the tests run"
-      - number: 738
-        merged: "2026-12-01"
-        title: "fix: validate object results before reading client responses"
-      - number: 731
-        merged: "2026-12-01"
-        title: "fix: enforce declared client capabilities and modes"
-        featured: true
-      - number: 730
-        merged: "2026-12-01"
-        title: "fix: honor cancellation in the input-required loop"
-        featured: true
-      - number: 729
-        merged: "2026-12-01"
-        title: "fix: handle malformed JSON-RPC errors in the client"
-      - number: 716
-        merged: "2026-11-30"
-        title: "fix: answer a server request whose client reply is malformed"
-      - number: 718
-        merged: "2026-11-29"
-        title: "fix: check the ids of SSE messages in the HTTP client"
-      - number: 714
-        merged: "2026-11-28"
-        title: "fix: unseal requestState tokens sealed with a fractional ttl"
-      - number: 707
-        merged: "2026-11-25"
-        title: "fix: honor cancellation throughout the legacy input_required shim"
-      - number: 709
-        merged: "2026-11-23"
-        title: "fix: cancel a terminated session's requests before closing its streams"
-      - number: 705
-        merged: "2026-11-22"
-        title: "fix: refuse a request whose session ends while it is admitted"
-      - number: 699
-        merged: "2026-11-21"
-        title: "fix: refuse a duplicate SSE request that loses the stream claim"
-      - number: 698
-        merged: "2026-11-21"
-        title: "fix: cancel a request that reaches a session as it ends"
-      - number: 697
-        merged: "2026-11-21"
-        title: "fix: send no error response to a cancelled request"
-      - number: 692
-        merged: "2026-11-20"
-        title: "fix: cancel in-flight requests when their session ends"
-        featured: true
-  - repo: "rails/rails"
-    name: "Rails"
-    about: "A full-stack Ruby framework for building web applications."
-    contribution: "I fixed Active Record query, constraint and savepoint rollback bugs, Active Storage tempfile ownership, and Action Pack and Railties edge cases."
-    prs:
-      - number: 60740
-        merged: "2026-12-19"
-        title: "Serialize the value of durations passed as job arguments"
-      - number: 60739
-        merged: "2026-12-19"
-        title: "Apply the shared database config to nil environments"
-      - number: 59885
-        merged: "2026-12-19"
-        title: "Continue flushing idle connections after a disconnect fails"
-      - number: 60704
-        merged: "2026-12-18"
-        title: "Allow FileStore to replace expired entries with unless_exist"
-      - number: 60703
-        merged: "2026-12-18"
-        title: "Skip MemoryStore eviction when cleanup meets the prune target"
-      - number: 60702
-        merged: "2026-12-18"
-        title: "Don't deserialize arguments of unrelated jobs in job assertions"
-      - number: 60669
-        merged: "2026-12-18"
-        title: "Let expires_in override an earlier expires_now"
-      - number: 60668
-        merged: "2026-12-17"
-        title: "Don't mutate the options passed to expires_in"
-      - number: 60636
-        merged: "2026-12-16"
-        title: "Discard variant jobs when the blob's file is missing"
-      - number: 60635
-        merged: "2026-12-16"
-        title: "Schedule jobs by the calendar when wait: is a calendar duration"
-      - number: 60498
-        merged: "2026-12-16"
-        title: "Run directories and globs given along with a test line"
-      - number: 60559
-        merged: "2026-12-15"
-        title: "Return early from in_batches when the limit is zero"
-      - number: 60497
-        merged: "2026-12-15"
-        title: "Compose blobs on the service of the given blobs"
-      - number: 60194
-        merged: "2026-12-15"
-        title: "Preserve explicit `nil` for default-function columns with partial inserts"
-      - number: 60167
-        merged: "2026-12-15"
-        title: "Skip unrelated source files when filtering tests by line"
-      - number: 60499
-        merged: "2026-12-14"
-        title: "Keep every column of a SQL list when emulating DISTINCT ON"
-      - number: 59440
-        merged: "2026-12-14"
-        title: "Return falsy from save when before_commit rolls back"
-      - number: 60275
-        merged: "2026-12-10"
-        title: "Preserve the storage service in structured events"
-      - number: 60216
-        merged: "2026-12-08"
-        title: "Preserve nested Active Job deserialization errors"
-      - number: 60176
-        merged: "2026-12-08"
-        title: "Honor literal test paths containing glob characters"
-      - number: 60193
-        merged: "2026-12-07"
-        title: "Remove the requested PostgreSQL unique constraint when given `using_index`"
-      - number: 60192
-        merged: "2026-12-07"
-        title: "Honor MySQL `algorithm:` and `lock:` when removing multiple columns"
-      - number: 60175
-        merged: "2026-12-07"
-        title: "Isolate engine generator callbacks and hidden namespaces"
-      - number: 60173
-        merged: "2026-12-07"
-        title: "Build test rerun paths from literal directory prefixes"
-      - number: 60164
-        merged: "2026-12-07"
-        title: "Match route inspector paths literally in fuzzy searches"
-      - number: 60123
-        merged: "2026-12-07"
-        title: "Clarify how SQLite handles named row-lock strengths"
-      - number: 60093
-        merged: "2026-12-06"
-        title: "Preserve an empty alt on Action Text attachments"
-      - number: 60152
-        merged: "2026-12-05"
-        title: "Return an enumerator for blockless inherited options iteration"
-      - number: 60135
-        merged: "2026-12-05"
-        title: "Return an owned tempfile when opening local blob IO"
-      - number: 60134
-        merged: "2026-12-05"
-        title: "Clean up tempfiles when opening a blob fails"
-      - number: 60133
-        merged: "2026-12-05"
-        title: "Avoid counting scoped associations for default async jobs"
-      - number: 60099
-        merged: "2026-12-04"
-        title: "Generate scaffold partials where model rendering looks"
-        featured: true
-      - number: 60098
-        merged: "2026-12-04"
-        title: "Align scaffold route helpers with the selected model"
-      - number: 60097
-        merged: "2026-12-03"
-        title: "Reset the JS fallback when view formats change"
-      - number: 60096
-        merged: "2026-12-02"
-        title: "Fix first(n) on ordered disable_joins association scopes"
-        featured: true
-      - number: 59853
-        merged: "2026-11-18"
-        title: "Fix numericality parity checks raising for non-finite values"
-      - number: 59442
-        merged: "2026-11-01"
-        title: "Fix Ractor proxy savepoint rollback after before_commit"
-        summary: "Fix savepoint rollback through the Ractor connection proxy after `before_commit`"
-        featured: true
   - repo: "Coolhand-Labs/squishling"
     name: "squishling"
     about: "A Ruby library that lets a method use either Ruby code or an LLM to produce the same type of result."
     contribution: "I fixed label validation and request tracking in the Coolhand integration and capped timeouts for OpenAI-compatible providers."
     prs:
+      - number: 245
+        merged: "2026-12-20"
+        title: "Keep the schema class alive in the redeclared-field spec"
+      - number: 244
+        merged: "2026-12-20"
+        title: "Coerce integer fields in symbol-keyed adapter replies"
+      - number: 242
+        merged: "2026-12-20"
+        title: "Normalize outcome person IDs before checking their text"
+      - number: 240
+        merged: "2026-12-20"
+        title: "Compare experiment handoff params by their normalized keys"
+      - number: 238
+        merged: "2026-12-20"
+        title: "Type array prefixes separately from the remaining items"
       - number: 178
         merged: "2026-12-11"
         title: "Check reserved judgment params in custom harnesses"
